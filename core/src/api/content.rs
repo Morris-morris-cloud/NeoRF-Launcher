@@ -11,10 +11,11 @@ use url::Url;
 use zip::ZipArchive;
 
 use super::types::NeoRFLaunchEventView;
-use crate::neorf::chinese_aliases;
 use crate::frb_generated::StreamSink;
+use crate::neorf::chinese_aliases;
 
 const NEORF_API_ROOT: &str = "https://api.modrinth.com/v2";
+const NEORF_CURSEFORGE_API_ROOT: &str = "https://mod.mcimirror.top/curseforge";
 const NEORF_MAX_PACK_FILES: usize = 4000;
 const NEORF_MAX_OVERRIDE_BYTES: u64 = 512 * 1024 * 1024;
 
@@ -46,11 +47,27 @@ impl NeoRFContentKind {
             Self::ResourcePack => "resourcepacks",
         }
     }
+
+    fn curseforge_class_id(self) -> u32 {
+        match self {
+            Self::Mod => 6,
+            Self::Modpack => 4471,
+            Self::Shader => 6552,
+            Self::ResourcePack => 12,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum NeoRFContentSource {
+    Modrinth,
+    CurseForge,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct NeoRFContentProject {
     pub id: String,
+    pub source: NeoRFContentSource,
     pub slug: String,
     pub title: String,
     pub localized_title: Option<String>,
@@ -125,6 +142,13 @@ pub struct NeoRFContentInstallResult {
     pub warnings: Vec<String>,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub enum NeoRFContentStreamEvent {
+    Event { event: NeoRFLaunchEventView },
+    Completed { result: NeoRFContentInstallResult },
+    Failed { message: String },
+}
+
 #[derive(Debug, Deserialize)]
 struct NeoRFSearchResponse {
     hits: Vec<NeoRFSearchHit>,
@@ -194,6 +218,7 @@ impl From<NeoRFSearchHit> for NeoRFContentProject {
     fn from(hit: NeoRFSearchHit) -> Self {
         Self {
             id: hit.project_id,
+            source: NeoRFContentSource::Modrinth,
             slug: hit.slug,
             title: hit.title,
             localized_title: None,
@@ -295,6 +320,273 @@ impl From<NeoRFRawVersion> for NeoRFContentVersionInfo {
     }
 }
 
+#[derive(Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+#[frb(ignore)]
+struct NeoRFCurseForgePagination {
+    #[serde(default)]
+    total_count: u64,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct NeoRFCurseForgeCategory {
+    id: u32,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct NeoRFCurseForgeLogo {
+    #[serde(default)]
+    thumbnail_url: Option<String>,
+    #[serde(default)]
+    url: Option<String>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct NeoRFCurseForgeAuthor {
+    #[serde(default)]
+    name: String,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct NeoRFCurseForgeFileIndex {
+    #[serde(default)]
+    game_version: String,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct NeoRFCurseForgeMod {
+    id: u64,
+    #[serde(default)]
+    name: String,
+    #[serde(default)]
+    slug: String,
+    #[serde(default)]
+    summary: String,
+    #[serde(default)]
+    download_count: u64,
+    #[serde(default)]
+    favorite_count: u64,
+    #[serde(default)]
+    class_id: u32,
+    #[serde(default)]
+    categories: Vec<NeoRFCurseForgeCategory>,
+    #[serde(default)]
+    latest_files_indexes: Vec<NeoRFCurseForgeFileIndex>,
+    #[serde(default)]
+    logo: Option<NeoRFCurseForgeLogo>,
+    #[serde(default)]
+    authors: Vec<NeoRFCurseForgeAuthor>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct NeoRFCurseForgeSearchResponse {
+    #[serde(default)]
+    data: Vec<NeoRFCurseForgeMod>,
+    #[serde(default)]
+    pagination: NeoRFCurseForgePagination,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct NeoRFCurseForgeModResponse {
+    data: NeoRFCurseForgeMod,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct NeoRFCurseForgeHash {
+    value: String,
+    algo: u32,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct NeoRFCurseForgeDependency {
+    #[serde(default)]
+    mod_id: u64,
+    #[serde(default)]
+    relation_type: u32,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct NeoRFCurseForgeFile {
+    id: u64,
+    mod_id: u64,
+    #[serde(default)]
+    display_name: String,
+    #[serde(default)]
+    file_name: String,
+    #[serde(default)]
+    release_type: u32,
+    #[serde(default)]
+    file_date: String,
+    #[serde(default)]
+    file_length: u64,
+    #[serde(default)]
+    download_count: u64,
+    #[serde(default)]
+    download_url: Option<String>,
+    #[serde(default)]
+    game_versions: Vec<String>,
+    #[serde(default)]
+    hashes: Vec<NeoRFCurseForgeHash>,
+    #[serde(default)]
+    dependencies: Vec<NeoRFCurseForgeDependency>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct NeoRFCurseForgeFilesResponse {
+    #[serde(default)]
+    data: Vec<NeoRFCurseForgeFile>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct NeoRFCurseForgeFileResponse {
+    data: NeoRFCurseForgeFile,
+}
+
+fn neorf_curseforge_game_versions(values: &[String]) -> Vec<String> {
+    values
+        .iter()
+        .filter(|value| {
+            value
+                .chars()
+                .next()
+                .is_some_and(|value| value.is_ascii_digit())
+        })
+        .cloned()
+        .collect()
+}
+
+fn neorf_curseforge_loaders(values: &[String]) -> Vec<String> {
+    let mut loaders = Vec::new();
+    for value in values {
+        let loader = match value.to_ascii_lowercase().as_str() {
+            "forge" => "forge",
+            "neoforge" => "neoforge",
+            "fabric" => "fabric",
+            "quilt" => "quilt",
+            "liteloader" => "liteloader",
+            "iris" => "iris",
+            "optifine" => "optifine",
+            _ => continue,
+        };
+        if !loaders.iter().any(|item| item == loader) {
+            loaders.push(loader.to_owned());
+        }
+    }
+    loaders
+}
+
+fn neorf_curseforge_version_type(release_type: u32) -> &'static str {
+    match release_type {
+        2 => "beta",
+        3 => "alpha",
+        _ => "release",
+    }
+}
+
+fn neorf_curseforge_file_version(file: NeoRFCurseForgeFile) -> NeoRFContentVersionInfo {
+    let loaders = neorf_curseforge_loaders(&file.game_versions);
+    let game_versions = neorf_curseforge_game_versions(&file.game_versions);
+    let name = if file.display_name.trim().is_empty() {
+        file.file_name.clone()
+    } else {
+        file.display_name.clone()
+    };
+    let files = file
+        .download_url
+        .clone()
+        .filter(|value| !value.trim().is_empty())
+        .map(|url| NeoRFContentDownloadFile {
+            filename: file.file_name.clone(),
+            url,
+            sha1: file
+                .hashes
+                .iter()
+                .find(|hash| hash.algo == 1)
+                .map(|hash| hash.value.clone()),
+            sha512: None,
+            size: Some(file.file_length),
+            primary: true,
+        })
+        .into_iter()
+        .collect();
+    NeoRFContentVersionInfo {
+        id: file.id.to_string(),
+        project_id: file.mod_id.to_string(),
+        name,
+        version_number: file.file_name,
+        version_type: neorf_curseforge_version_type(file.release_type).to_owned(),
+        game_versions,
+        loaders,
+        downloads: file.download_count,
+        date_published: file.file_date,
+        files,
+        dependencies: file
+            .dependencies
+            .into_iter()
+            .map(|dependency| NeoRFContentDependency {
+                version_id: None,
+                project_id: (dependency.mod_id != 0).then(|| dependency.mod_id.to_string()),
+                dependency_type: match dependency.relation_type {
+                    3 => "required".to_owned(),
+                    2 => "optional".to_owned(),
+                    5 => "incompatible".to_owned(),
+                    _ => "embedded".to_owned(),
+                },
+            })
+            .collect(),
+    }
+}
+
+fn neorf_curseforge_project(
+    raw: NeoRFCurseForgeMod,
+    kind: NeoRFContentKind,
+) -> NeoRFContentProject {
+    let mut versions = Vec::new();
+    for version in raw.latest_files_indexes {
+        let value = version.game_version;
+        if !value.trim().is_empty() && !versions.contains(&value) {
+            versions.push(value);
+        }
+    }
+    let icon_url = raw.logo.and_then(|logo| logo.thumbnail_url.or(logo.url));
+    NeoRFContentProject {
+        id: raw.id.to_string(),
+        source: NeoRFContentSource::CurseForge,
+        slug: raw.slug,
+        title: raw.name,
+        localized_title: None,
+        description: raw.summary,
+        author: raw
+            .authors
+            .into_iter()
+            .find(|author| !author.name.trim().is_empty())
+            .map(|author| author.name)
+            .unwrap_or_default(),
+        project_type: kind.api_name().to_owned(),
+        icon_url,
+        downloads: raw.download_count,
+        follows: raw.favorite_count,
+        categories: raw
+            .categories
+            .into_iter()
+            .map(|category| category.id.to_string())
+            .collect(),
+        versions,
+    }
+}
+
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
 struct NeoRFPackIndex {
@@ -357,6 +649,7 @@ fn neorf_modrinth_search_url(
     kind: NeoRFContentKind,
     game_version: Option<&str>,
     loader: Option<&str>,
+    category: Option<&str>,
     offset: u32,
     limit: u32,
 ) -> Result<Url, String> {
@@ -372,6 +665,9 @@ fn neorf_modrinth_search_url(
             "categories:{}",
             loader.trim().to_ascii_lowercase()
         )]);
+    }
+    if let Some(category) = category.filter(|value| !value.trim().is_empty()) {
+        facets.push(vec![format!("categories:{}", category.trim())]);
     }
     {
         let mut pairs = url.query_pairs_mut();
@@ -392,10 +688,12 @@ async fn neorf_search_modrinth(
     kind: NeoRFContentKind,
     game_version: Option<&str>,
     loader: Option<&str>,
+    category: Option<&str>,
     offset: u32,
     limit: u32,
 ) -> Result<NeoRFContentSearchPage, String> {
-    let url = neorf_modrinth_search_url(query, kind, game_version, loader, offset, limit)?;
+    let url =
+        neorf_modrinth_search_url(query, kind, game_version, loader, category, offset, limit)?;
     let response: NeoRFSearchResponse = neorf_get_json(http, &url).await?;
     Ok(NeoRFContentSearchPage {
         hits: response
@@ -415,29 +713,230 @@ pub async fn neorf_search_content(
     loader: Option<String>,
     offset: u32,
 ) -> Result<NeoRFContentSearchPage, String> {
-    let http = NeoRFHttpClient::new().map_err(|error| error.to_string())?;
-    let query = query.trim();
-    if kind == NeoRFContentKind::Mod && chinese_aliases::neorf_contains_han(query) {
-        return neorf_search_chinese_mods(
-            &http,
-            query,
-            kind,
-            game_version.as_deref(),
-            loader.as_deref(),
-            offset,
-        )
-        .await;
-    }
-    neorf_search_modrinth(
-        &http,
+    neorf_search_content_ext(
         query,
         kind,
-        game_version.as_deref(),
-        loader.as_deref(),
+        game_version,
+        loader,
         offset,
-        20,
+        NeoRFContentSource::Modrinth,
+        None,
     )
     .await
+}
+
+#[derive(Default)]
+#[frb(ignore)]
+struct NeoRFContentCategoryFilter {
+    curseforge: Option<u32>,
+    modrinth: Option<String>,
+    curseforge_disabled: bool,
+    modrinth_disabled: bool,
+}
+
+fn neorf_parse_content_category(value: Option<&str>) -> NeoRFContentCategoryFilter {
+    let Some(value) = value.map(str::trim).filter(|value| !value.is_empty()) else {
+        return NeoRFContentCategoryFilter::default();
+    };
+    let (curseforge, modrinth) = value.split_once('/').unwrap_or(("", value));
+    let curseforge = curseforge
+        .trim()
+        .parse::<u32>()
+        .ok()
+        .filter(|value| *value != 0);
+    let modrinth = Some(modrinth.trim())
+        .filter(|value| !value.is_empty())
+        .map(str::to_owned);
+    NeoRFContentCategoryFilter {
+        curseforge_disabled: curseforge.is_none(),
+        modrinth_disabled: modrinth.is_none(),
+        curseforge,
+        modrinth,
+    }
+}
+
+fn neorf_empty_content_page(offset: u32) -> NeoRFContentSearchPage {
+    NeoRFContentSearchPage {
+        hits: Vec::new(),
+        total_hits: 0,
+        offset,
+    }
+}
+
+fn neorf_curseforge_url(path: &[&str]) -> Result<Url, String> {
+    let mut url = Url::parse(NEORF_CURSEFORGE_API_ROOT).map_err(|error| error.to_string())?;
+    url.path_segments_mut()
+        .map_err(|_| "Invalid CurseForge API URL".to_owned())?
+        .extend(path);
+    Ok(url)
+}
+
+async fn neorf_curseforge_get_json<T: serde::de::DeserializeOwned>(
+    http: &NeoRFHttpClient,
+    url: &Url,
+) -> Result<T, String> {
+    let mut last_error = String::new();
+    for attempt in 0..4 {
+        match http.get(url.as_str(), None).await {
+            Ok(response) if response.is_success() => {
+                return serde_json::from_str(&response.body)
+                    .map_err(|error| format!("CurseForge 数据格式异常：{error}"));
+            }
+            Ok(response) => {
+                last_error = format!("CurseForge 镜像返回状态 {}", response.status);
+                if response.status < 500 {
+                    return Err(last_error);
+                }
+            }
+            Err(_) => {
+                last_error = "无法连接 CurseForge 镜像，请稍后重试".to_owned();
+            }
+        }
+        if attempt < 3 {
+            tokio::time::sleep(std::time::Duration::from_millis(250 << attempt)).await;
+        }
+    }
+    Err(last_error)
+}
+
+fn neorf_curseforge_loader_id(loader: &str) -> Option<u32> {
+    match loader.trim().to_ascii_lowercase().as_str() {
+        "forge" => Some(1),
+        "liteloader" => Some(2),
+        "fabric" | "legacyfabric" => Some(4),
+        "quilt" => Some(5),
+        "neoforge" => Some(6),
+        _ => None,
+    }
+}
+
+fn neorf_curseforge_search_url(
+    query: &str,
+    kind: NeoRFContentKind,
+    game_version: Option<&str>,
+    loader: Option<&str>,
+    category_id: Option<u32>,
+    offset: u32,
+    limit: u32,
+) -> Result<Url, String> {
+    let mut url = neorf_curseforge_url(&["v1", "mods", "search"])?;
+    {
+        let mut pairs = url.query_pairs_mut();
+        pairs.append_pair("gameId", "432");
+        pairs.append_pair("classId", &kind.curseforge_class_id().to_string());
+        pairs.append_pair("sortField", "2");
+        pairs.append_pair("sortOrder", "desc");
+        pairs.append_pair("pageSize", &limit.to_string());
+        pairs.append_pair("index", &offset.to_string());
+        if !query.trim().is_empty() {
+            pairs.append_pair("searchFilter", query.trim());
+        }
+        if let Some(version) = game_version.filter(|value| !value.trim().is_empty()) {
+            pairs.append_pair("gameVersion", version.trim());
+        }
+        if matches!(kind, NeoRFContentKind::Mod | NeoRFContentKind::Modpack)
+            && let Some(loader) = loader.and_then(neorf_curseforge_loader_id)
+        {
+            pairs.append_pair("modLoaderType", &loader.to_string());
+        }
+        if let Some(category_id) = category_id {
+            pairs.append_pair("categoryId", &category_id.to_string());
+        }
+    }
+    Ok(url)
+}
+
+async fn neorf_search_curseforge(
+    http: &NeoRFHttpClient,
+    query: &str,
+    kind: NeoRFContentKind,
+    game_version: Option<&str>,
+    loader: Option<&str>,
+    category_id: Option<u32>,
+    offset: u32,
+    limit: u32,
+) -> Result<NeoRFContentSearchPage, String> {
+    let url = neorf_curseforge_search_url(
+        query,
+        kind,
+        game_version,
+        loader,
+        category_id,
+        offset,
+        limit,
+    )?;
+    let response: NeoRFCurseForgeSearchResponse = neorf_curseforge_get_json(http, &url).await?;
+    Ok(NeoRFContentSearchPage {
+        hits: response
+            .data
+            .into_iter()
+            .map(|project| neorf_curseforge_project(project, kind))
+            .collect(),
+        total_hits: response.pagination.total_count,
+        offset,
+    })
+}
+
+pub async fn neorf_search_content_ext(
+    query: String,
+    kind: NeoRFContentKind,
+    game_version: Option<String>,
+    loader: Option<String>,
+    offset: u32,
+    source: NeoRFContentSource,
+    category: Option<String>,
+) -> Result<NeoRFContentSearchPage, String> {
+    let http = NeoRFHttpClient::new().map_err(|error| error.to_string())?;
+    let query = query.trim();
+    let filter = neorf_parse_content_category(category.as_deref());
+    match source {
+        NeoRFContentSource::Modrinth => {
+            if filter.modrinth_disabled {
+                return Ok(neorf_empty_content_page(offset));
+            }
+            if kind == NeoRFContentKind::Mod
+                && filter.modrinth.is_none()
+                && chinese_aliases::neorf_contains_han(query)
+            {
+                return neorf_search_chinese_mods(
+                    &http,
+                    query,
+                    kind,
+                    game_version.as_deref(),
+                    loader.as_deref(),
+                    offset,
+                )
+                .await;
+            }
+            neorf_search_modrinth(
+                &http,
+                query,
+                kind,
+                game_version.as_deref(),
+                loader.as_deref(),
+                filter.modrinth.as_deref(),
+                offset,
+                20,
+            )
+            .await
+        }
+        NeoRFContentSource::CurseForge => {
+            if filter.curseforge_disabled {
+                return Ok(neorf_empty_content_page(offset));
+            }
+            neorf_search_curseforge(
+                &http,
+                query,
+                kind,
+                game_version.as_deref(),
+                loader.as_deref(),
+                filter.curseforge,
+                offset,
+                20,
+            )
+            .await
+        }
+    }
 }
 
 fn neorf_project_from_raw(raw: NeoRFRawProject) -> (NeoRFContentProject, HashSet<String>) {
@@ -457,6 +956,7 @@ fn neorf_project_from_raw(raw: NeoRFRawProject) -> (NeoRFContentProject, HashSet
     (
         NeoRFContentProject {
             id: raw.id,
+            source: NeoRFContentSource::Modrinth,
             slug: raw.slug,
             title: raw.title,
             localized_title: local_title,
@@ -473,7 +973,10 @@ fn neorf_project_from_raw(raw: NeoRFRawProject) -> (NeoRFContentProject, HashSet
     )
 }
 
-async fn neorf_fetch_projects(http: &NeoRFHttpClient, slugs: &[String]) -> Result<Vec<NeoRFRawProject>, String> {
+async fn neorf_fetch_projects(
+    http: &NeoRFHttpClient,
+    slugs: &[String],
+) -> Result<Vec<NeoRFRawProject>, String> {
     let mut url = neorf_api_url(&["projects"])?;
     url.query_pairs_mut().append_pair(
         "ids",
@@ -580,7 +1083,8 @@ async fn neorf_search_chinese_mods(
 
     let alias_matches = chinese_aliases::neorf_search(query, NEORF_DIRECT_LIMIT);
     if alias_matches.is_empty() {
-        return neorf_search_modrinth(http, query, kind, game_version, loader, offset, 20).await;
+        return neorf_search_modrinth(http, query, kind, game_version, loader, None, offset, 20)
+            .await;
     }
 
     let local_scores: HashMap<String, f32> = alias_matches
@@ -597,7 +1101,9 @@ async fn neorf_search_chinese_mods(
     {
         let client = http.clone();
         let slugs = slugs.clone();
-        jobs.spawn(async move { NeoRFSearchFetch::Projects(neorf_fetch_projects(&client, &slugs).await) });
+        jobs.spawn(async move {
+            NeoRFSearchFetch::Projects(neorf_fetch_projects(&client, &slugs).await)
+        });
     }
     for (keyword_index, keyword) in keywords.iter().cloned().enumerate() {
         let client = http.clone();
@@ -610,6 +1116,7 @@ async fn neorf_search_chinese_mods(
                 kind,
                 game_version.as_deref(),
                 loader.as_deref(),
+                None,
                 0,
                 NEORF_KEYWORD_PAGE_SIZE,
             )
@@ -810,7 +1317,31 @@ pub async fn neorf_list_content_versions(
     game_version: Option<String>,
     loader: Option<String>,
 ) -> Result<Vec<NeoRFContentVersionInfo>, String> {
+    neorf_list_content_versions_ext(
+        project_id,
+        game_version,
+        loader,
+        NeoRFContentSource::Modrinth,
+    )
+    .await
+}
+
+pub async fn neorf_list_content_versions_ext(
+    project_id: String,
+    game_version: Option<String>,
+    loader: Option<String>,
+    source: NeoRFContentSource,
+) -> Result<Vec<NeoRFContentVersionInfo>, String> {
     let http = NeoRFHttpClient::new().map_err(|error| error.to_string())?;
+    if source == NeoRFContentSource::CurseForge {
+        return neorf_list_curseforge_versions(
+            &http,
+            project_id.trim(),
+            game_version.as_deref(),
+            loader.as_deref(),
+        )
+        .await;
+    }
     let mut url = neorf_api_url(&["project", &project_id, "version"])?;
     {
         let mut pairs = url.query_pairs_mut();
@@ -829,14 +1360,85 @@ pub async fn neorf_list_content_versions(
         }
     }
     let versions: Vec<NeoRFRawVersion> = neorf_get_json(&http, &url).await?;
-    Ok(versions.into_iter().map(NeoRFContentVersionInfo::from).collect())
+    Ok(versions
+        .into_iter()
+        .map(NeoRFContentVersionInfo::from)
+        .collect())
 }
 
-async fn neorf_fetch_version(http: &NeoRFHttpClient, version_id: &str) -> Result<NeoRFRawVersion, String> {
+async fn neorf_list_curseforge_versions(
+    http: &NeoRFHttpClient,
+    project_id: &str,
+    game_version: Option<&str>,
+    loader: Option<&str>,
+) -> Result<Vec<NeoRFContentVersionInfo>, String> {
+    let project_id = project_id
+        .parse::<u64>()
+        .map_err(|_| "CurseForge 项目编号无效".to_owned())?;
+    let mut url = neorf_curseforge_url(&["v1", "mods", &project_id.to_string(), "files"])?;
+    {
+        let mut pairs = url.query_pairs_mut();
+        pairs.append_pair("pageSize", "1000");
+        if let Some(version) = game_version.filter(|value| !value.trim().is_empty()) {
+            pairs.append_pair("gameVersion", version.trim());
+        }
+        if let Some(loader) = loader.and_then(neorf_curseforge_loader_id) {
+            pairs.append_pair("modLoaderType", &loader.to_string());
+        }
+    }
+    let response: NeoRFCurseForgeFilesResponse = neorf_curseforge_get_json(http, &url).await?;
+    Ok(response
+        .data
+        .into_iter()
+        .map(neorf_curseforge_file_version)
+        .collect())
+}
+
+async fn neorf_fetch_curseforge_mod(
+    http: &NeoRFHttpClient,
+    project_id: &str,
+) -> Result<NeoRFCurseForgeMod, String> {
+    let project_id = project_id
+        .parse::<u64>()
+        .map_err(|_| "CurseForge 项目编号无效".to_owned())?;
+    let url = neorf_curseforge_url(&["v1", "mods", &project_id.to_string()])?;
+    let response: NeoRFCurseForgeModResponse = neorf_curseforge_get_json(http, &url).await?;
+    Ok(response.data)
+}
+
+async fn neorf_fetch_curseforge_file(
+    http: &NeoRFHttpClient,
+    project_id: &str,
+    file_id: &str,
+) -> Result<NeoRFCurseForgeFile, String> {
+    let project_id = project_id
+        .parse::<u64>()
+        .map_err(|_| "CurseForge 项目编号无效".to_owned())?;
+    let file_id = file_id
+        .parse::<u64>()
+        .map_err(|_| "CurseForge 文件编号无效".to_owned())?;
+    let url = neorf_curseforge_url(&[
+        "v1",
+        "mods",
+        &project_id.to_string(),
+        "files",
+        &file_id.to_string(),
+    ])?;
+    let response: NeoRFCurseForgeFileResponse = neorf_curseforge_get_json(http, &url).await?;
+    Ok(response.data)
+}
+
+async fn neorf_fetch_version(
+    http: &NeoRFHttpClient,
+    version_id: &str,
+) -> Result<NeoRFRawVersion, String> {
     neorf_get_json(http, &neorf_api_url(&["version", version_id])?).await
 }
 
-async fn neorf_fetch_project(http: &NeoRFHttpClient, project_id: &str) -> Result<NeoRFProjectInfo, String> {
+async fn neorf_fetch_project(
+    http: &NeoRFHttpClient,
+    project_id: &str,
+) -> Result<NeoRFProjectInfo, String> {
     neorf_get_json(http, &neorf_api_url(&["project", project_id])?).await
 }
 
@@ -916,7 +1518,10 @@ struct NeoRFInstanceBinding {
     loader_kind: Option<String>,
 }
 
-fn neorf_read_instance_binding(root: &Path, instance: &str) -> Result<NeoRFInstanceBinding, String> {
+fn neorf_read_instance_binding(
+    root: &Path,
+    instance: &str,
+) -> Result<NeoRFInstanceBinding, String> {
     let path = root
         .join("instances")
         .join(instance)
@@ -1235,6 +1840,177 @@ fn neorf_extract_pack_overrides(
     Ok((count, total, written))
 }
 
+pub async fn neorf_install_curseforge_content_stream(
+    request: NeoRFContentInstallRequest,
+    sink: StreamSink<NeoRFContentStreamEvent>,
+) {
+    let event_sink = sink.clone();
+    let events: NeoRFContentEventSink = Arc::new(move |event| {
+        let _ = event_sink.add(NeoRFContentStreamEvent::Event { event });
+    });
+    let result = neorf_install_curseforge_with_events(request, events).await;
+    let _ = sink.add(match result {
+        Ok(result) => NeoRFContentStreamEvent::Completed { result },
+        Err(message) => NeoRFContentStreamEvent::Failed { message },
+    });
+}
+
+#[frb(ignore)]
+pub async fn neorf_install_curseforge_content_plain(
+    request: NeoRFContentInstallRequest,
+) -> Result<NeoRFContentInstallResult, String> {
+    neorf_install_curseforge_with_events(request, Arc::new(|_| {})).await
+}
+
+async fn neorf_install_curseforge_with_events(
+    mut request: NeoRFContentInstallRequest,
+    sink: NeoRFContentEventSink,
+) -> Result<NeoRFContentInstallResult, String> {
+    if request.project_id.trim().is_empty() || request.version_id.trim().is_empty() {
+        return Err("缺少项目或版本信息".to_owned());
+    }
+    let (root, game_dir) = neorf_content_dir(&request.root, request.instance.as_deref())?;
+    if let Some(instance) = request
+        .instance
+        .as_deref()
+        .map(str::trim)
+        .filter(|value| !value.is_empty())
+    {
+        let binding = neorf_read_instance_binding(&root, instance)?;
+        request.game_version = Some(binding.version.trim().to_owned());
+        request.loader = binding
+            .loader_kind
+            .map(|value| value.trim().to_ascii_lowercase())
+            .filter(|value| !value.is_empty());
+    }
+    let _instance_lock = if let Some(version) = request
+        .game_version
+        .as_deref()
+        .map(str::trim)
+        .filter(|value| !value.is_empty())
+    {
+        let key = format!(
+            "{}|{}|{}",
+            request.root.trim().to_ascii_lowercase(),
+            request
+                .instance
+                .as_deref()
+                .unwrap_or_default()
+                .trim()
+                .to_ascii_lowercase(),
+            version.to_ascii_lowercase()
+        );
+        Some(
+            crate::neorf::game_session::NeoRFInstanceLock::acquire(&key)
+                .map_err(|_| "该实例正在运行或正在被其他任务占用".to_owned())?,
+        )
+    } else {
+        None
+    };
+    let http = NeoRFHttpClient::new().map_err(|error| error.to_string())?;
+    let raw_project = neorf_fetch_curseforge_mod(&http, request.project_id.trim()).await?;
+    if raw_project.id.to_string() != request.project_id.trim() {
+        return Err("CurseForge 项目不匹配".to_owned());
+    }
+    if raw_project.class_id != 0 && raw_project.class_id != request.kind.curseforge_class_id() {
+        return Err("所选项目类型与安装类型不匹配".to_owned());
+    }
+    if request.kind == NeoRFContentKind::Modpack {
+        return Err("CurseForge 整合包安装暂未支持，请先选择 Modrinth 来源的整合包".to_owned());
+    }
+    let raw_file =
+        neorf_fetch_curseforge_file(&http, request.project_id.trim(), request.version_id.trim())
+            .await?;
+    if raw_file.mod_id.to_string() != request.project_id.trim() {
+        return Err("所选版本不属于这个项目".to_owned());
+    }
+    let project = neorf_curseforge_project(raw_project, request.kind);
+    let version = neorf_curseforge_file_version(raw_file);
+    if let Some(expected) = request
+        .game_version
+        .as_deref()
+        .filter(|value| !value.trim().is_empty())
+    {
+        if !version.game_versions.is_empty()
+            && !version.game_versions.iter().any(|value| value == expected)
+        {
+            return Err(format!("该版本不支持 Minecraft {expected}"));
+        }
+    }
+    if matches!(
+        request.kind,
+        NeoRFContentKind::Mod | NeoRFContentKind::Modpack
+    ) {
+        if let Some(loader) = request
+            .loader
+            .as_deref()
+            .filter(|value| !value.trim().is_empty())
+        {
+            let lower = loader.to_ascii_lowercase();
+            let requested_loader = match lower.as_str() {
+                "legacyfabric" => "fabric",
+                other => other,
+            };
+            if !version
+                .loaders
+                .iter()
+                .any(|value| value.eq_ignore_ascii_case(requested_loader))
+            {
+                return Err(format!("该版本不支持 {loader} 加载器"));
+            }
+        }
+    }
+    let Some(file) = version.files.first().cloned() else {
+        return Err("这个 CurseForge 文件没有可用的下载地址".to_owned());
+    };
+    let filename = neorf_safe_filename(&file.filename)?;
+    let folder = request.kind.folder();
+    let target = game_dir.join(folder).join(&filename);
+    neorf_announce(&sink, "content-download");
+    let item = neorf_file_item(
+        &file.url,
+        target.clone(),
+        file.sha1.as_deref(),
+        file.size,
+        &filename,
+    )?;
+    let required = version
+        .dependencies
+        .iter()
+        .filter(|dependency| dependency.dependency_type == "required")
+        .count();
+    let warnings = if required == 0 {
+        Vec::new()
+    } else {
+        vec![format!(
+            "此版本声明了 {required} 个必需依赖，请确认已安装；NeoRF 暂不自动解析模组依赖。"
+        )]
+    };
+    let bytes = file.size.unwrap_or(0);
+    let downloader = NeoRFDownloader::new(
+        http.clone(),
+        request.download_concurrency.clamp(1, 64) as usize,
+    )
+    .with_root(root.clone());
+    let mut transaction = NeoRFInstallTransaction::new(&root);
+    transaction.prepare(&target)?;
+    neorf_download_items(downloader, vec![item], sink.clone()).await?;
+    transaction.commit();
+    for warning in &warnings {
+        sink(NeoRFLaunchEventView::Patch {
+            line: warning.clone(),
+        });
+    }
+    Ok(NeoRFContentInstallResult {
+        project_id: project.id,
+        version_id: version.id,
+        title: project.title,
+        installed_paths: vec![target.to_string_lossy().into_owned()],
+        bytes,
+        warnings,
+    })
+}
+
 pub async fn neorf_install_content(
     request: NeoRFContentInstallRequest,
     sink: StreamSink<NeoRFLaunchEventView>,
@@ -1243,6 +2019,21 @@ pub async fn neorf_install_content(
         let _ = sink.add(event);
     });
     neorf_install_content_with_events(request, events).await
+}
+
+pub async fn neorf_install_content_stream(
+    request: NeoRFContentInstallRequest,
+    sink: StreamSink<NeoRFContentStreamEvent>,
+) {
+    let event_sink = sink.clone();
+    let events: NeoRFContentEventSink = Arc::new(move |event| {
+        let _ = event_sink.add(NeoRFContentStreamEvent::Event { event });
+    });
+    let result = neorf_install_content_with_events(request, events).await;
+    let _ = sink.add(match result {
+        Ok(result) => NeoRFContentStreamEvent::Completed { result },
+        Err(message) => NeoRFContentStreamEvent::Failed { message },
+    });
 }
 
 #[frb(ignore)]
@@ -1320,7 +2111,10 @@ async fn neorf_install_content_with_events(
             return Err(format!("该版本不支持 Minecraft {expected}"));
         }
     }
-    if matches!(request.kind, NeoRFContentKind::Mod | NeoRFContentKind::Modpack) {
+    if matches!(
+        request.kind,
+        NeoRFContentKind::Mod | NeoRFContentKind::Modpack
+    ) {
         if let Some(loader) = request
             .loader
             .as_deref()
@@ -1341,7 +2135,8 @@ async fn neorf_install_content_with_events(
         }
     }
     if request.kind == NeoRFContentKind::Modpack {
-        return neorf_install_modpack(&http, &root, &game_dir, project, version, &request, sink).await;
+        return neorf_install_modpack(&http, &root, &game_dir, project, version, &request, sink)
+            .await;
     }
     let file = neorf_primary_file(&version)?.clone();
     let filename = neorf_safe_filename(&file.filename)?;
@@ -1425,9 +2220,10 @@ async fn neorf_install_modpack(
     .with_root(root.to_path_buf());
     neorf_download_items(downloader.clone(), vec![archive_item], sink.clone()).await?;
     let archive_for_read = archive_path.clone();
-    let mut index = tokio::task::spawn_blocking(move || neorf_pack_archive_manifest(&archive_for_read))
-        .await
-        .map_err(|error| format!("读取整合包任务失败：{error}"))??;
+    let mut index =
+        tokio::task::spawn_blocking(move || neorf_pack_archive_manifest(&archive_for_read))
+            .await
+            .map_err(|error| format!("读取整合包任务失败：{error}"))??;
     neorf_check_pack_compatibility(
         &index,
         request.game_version.as_deref(),
@@ -1536,6 +2332,45 @@ mod tests {
             assert!(path.starts_with(root));
             assert!(path.is_file(), "missing {}", path.display());
         }
+    }
+
+    #[test]
+    fn parses_shared_content_category_tags() {
+        let all = neorf_parse_content_category(None);
+        assert!(!all.curseforge_disabled && !all.modrinth_disabled);
+        let both = neorf_parse_content_category(Some("406/worldgen"));
+        assert_eq!(both.curseforge, Some(406));
+        assert_eq!(both.modrinth.as_deref(), Some("worldgen"));
+        assert!(!both.curseforge_disabled && !both.modrinth_disabled);
+        let curseforge = neorf_parse_content_category(Some("407/"));
+        assert_eq!(curseforge.curseforge, Some(407));
+        assert!(curseforge.modrinth_disabled);
+        let modrinth = neorf_parse_content_category(Some("/game-mechanics"));
+        assert!(modrinth.curseforge_disabled);
+        assert_eq!(modrinth.modrinth.as_deref(), Some("game-mechanics"));
+    }
+
+    #[test]
+    fn builds_curseforge_search_url_with_shared_filters() {
+        let url = neorf_curseforge_search_url(
+            "钠",
+            NeoRFContentKind::Mod,
+            Some("1.21.1"),
+            Some("fabric"),
+            Some(407),
+            20,
+            20,
+        )
+        .unwrap();
+        let query: HashMap<_, _> = url.query_pairs().into_owned().collect();
+        assert_eq!(query.get("gameId").map(String::as_str), Some("432"));
+        assert_eq!(query.get("classId").map(String::as_str), Some("6"));
+        assert_eq!(query.get("gameVersion").map(String::as_str), Some("1.21.1"));
+        assert_eq!(query.get("modLoaderType").map(String::as_str), Some("4"));
+        assert_eq!(query.get("categoryId").map(String::as_str), Some("407"));
+        assert_eq!(query.get("pageSize").map(String::as_str), Some("20"));
+        assert_eq!(query.get("index").map(String::as_str), Some("20"));
+        assert_eq!(query.get("searchFilter").map(String::as_str), Some("钠"));
     }
 
     #[test]

@@ -130,11 +130,11 @@ impl NeoRFAzAuthClient {
             .get(&url)
             .send()
             .await
-        .map_err(network::NeoRFError::from)?;
+            .map_err(network::NeoRFError::from)?;
         if response.status().as_u16() == 404 {
             return Ok(NeoRFSkinData { url, base64: None });
         }
-    let bytes = response.bytes().await.map_err(network::NeoRFError::from)?;
+        let bytes = response.bytes().await.map_err(network::NeoRFError::from)?;
         let encoded = base64::engine::general_purpose::STANDARD.encode(&bytes);
         Ok(NeoRFSkinData {
             url,
@@ -183,15 +183,21 @@ mod tests {
     #[test]
     fn builds_urls_from_the_site_root() {
         let client =
-            NeoRFAzAuthClient::new(NeoRFHttpClient::new().unwrap(), "https://example.com/site/").unwrap();
+            NeoRFAzAuthClient::new(NeoRFHttpClient::new().unwrap(), "https://example.com/site/")
+                .unwrap();
         assert_eq!(client.auth_url(), "https://example.com/api/auth");
         assert_eq!(client.skin_url(), "https://example.com/api/skin-api/skins");
     }
 
     #[test]
     fn rejects_plaintext_credentials_to_remote_auth_servers() {
-        assert!(NeoRFAzAuthClient::new(NeoRFHttpClient::new().unwrap(), "http://example.com/").is_err());
-        assert!(NeoRFAzAuthClient::new(NeoRFHttpClient::new().unwrap(), "http://127.0.0.1:8080/").is_ok());
+        assert!(
+            NeoRFAzAuthClient::new(NeoRFHttpClient::new().unwrap(), "http://example.com/").is_err()
+        );
+        assert!(
+            NeoRFAzAuthClient::new(NeoRFHttpClient::new().unwrap(), "http://127.0.0.1:8080/")
+                .is_ok()
+        );
     }
 
     #[test]

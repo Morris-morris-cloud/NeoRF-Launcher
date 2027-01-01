@@ -101,7 +101,11 @@ impl NeoRFHttpClient {
         Self::collect(request).await
     }
 
-    pub async fn post_form(&self, url: &str, form: &[(&str, &str)]) -> Result<NeoRFResponse, NeoRFError> {
+    pub async fn post_form(
+        &self,
+        url: &str,
+        form: &[(&str, &str)],
+    ) -> Result<NeoRFResponse, NeoRFError> {
         let request = self
             .inner
             .post(url)
@@ -110,7 +114,11 @@ impl NeoRFHttpClient {
         Self::collect(request).await
     }
 
-    pub async fn get_raw(&self, url: &str, max_bytes: usize) -> Result<NeoRFRawResponse, NeoRFError> {
+    pub async fn get_raw(
+        &self,
+        url: &str,
+        max_bytes: usize,
+    ) -> Result<NeoRFRawResponse, NeoRFError> {
         let request = self.inner.get(url).header("Accept", "application/json");
         Self::collect_raw(request, max_bytes).await
     }
@@ -129,7 +137,11 @@ impl NeoRFHttpClient {
         Self::collect_raw(request, max_bytes).await
     }
 
-    pub async fn get_bytes(&self, url: &str, max_bytes: usize) -> Result<NeoRFRawResponse, NeoRFError> {
+    pub async fn get_bytes(
+        &self,
+        url: &str,
+        max_bytes: usize,
+    ) -> Result<NeoRFRawResponse, NeoRFError> {
         let request = self.inner.get(url);
         Self::collect_raw(request, max_bytes).await
     }

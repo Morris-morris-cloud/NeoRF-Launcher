@@ -1,6 +1,4 @@
-use super::{
-    NeoRFAccount, NeoRFAccountMeta, NeoRFAccountProfile, NeoRFAccountType, NeoRFError,
-};
+use super::{NeoRFAccount, NeoRFAccountMeta, NeoRFAccountProfile, NeoRFAccountType, NeoRFError};
 use crate::network::NeoRFHttpClient;
 use crate::providers::yggdrasil::{NeoRFSession, NeoRFYggdrasilClient};
 
@@ -46,16 +44,23 @@ impl NeoRFYggdrasil {
         }
     }
 
-    pub async fn login(&self, username: &str, password: Option<&str>) -> Result<NeoRFAccount, NeoRFError> {
-        let password = password
-            .filter(|value| !value.is_empty())
-            .ok_or_else(|| NeoRFError::InvalidInput("请输入密码；离线登录请选择离线账号".to_owned()))?;
+    pub async fn login(
+        &self,
+        username: &str,
+        password: Option<&str>,
+    ) -> Result<NeoRFAccount, NeoRFError> {
+        let password = password.filter(|value| !value.is_empty()).ok_or_else(|| {
+            NeoRFError::InvalidInput("请输入密码；离线登录请选择离线账号".to_owned())
+        })?;
         let client_token = neorf_random_hex();
         let session = self
             .client
             .authenticate(username, password, &client_token)
             .await?;
-        Ok(neorf_with_server(neorf_account_from(session), self.client.api_url()))
+        Ok(neorf_with_server(
+            neorf_account_from(session),
+            self.client.api_url(),
+        ))
     }
 
     pub async fn refresh(&self, account: &NeoRFAccount) -> Result<NeoRFAccount, NeoRFError> {
@@ -63,7 +68,10 @@ impl NeoRFYggdrasil {
             .client
             .refresh(&account.access_token, &account.client_token)
             .await?;
-        Ok(neorf_with_server(neorf_account_from(session), self.client.api_url()))
+        Ok(neorf_with_server(
+            neorf_account_from(session),
+            self.client.api_url(),
+        ))
     }
 
     pub async fn validate(&self, account: &NeoRFAccount) -> Result<bool, NeoRFError> {
@@ -144,7 +152,10 @@ mod tests {
         assert!(json.get("xboxAccount").is_none());
         assert_eq!(json["user_properties"], "{}");
         assert_eq!(NeoRFYggdrasil::offline("Steve").uuid, account.uuid);
-        assert_eq!(NeoRFYggdrasil::offline("Steve").account_id, account.account_id);
+        assert_eq!(
+            NeoRFYggdrasil::offline("Steve").account_id,
+            account.account_id
+        );
     }
 
     #[test]

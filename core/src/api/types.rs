@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 pub struct NeoRFVersionSummary {
     pub id: String,
     pub kind: String,
+    pub release_time: String,
     pub url: String,
     pub sha1: Option<String>,
 }
@@ -140,50 +141,6 @@ pub struct NeoRFAuthServerView {
 pub struct NeoRFProfileView {
     pub id: String,
     pub name: String,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct NeoRFPlayerSampleView {
-    pub name: String,
-    pub id: String,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct NeoRFServerStatusView {
-    pub error: bool,
-    pub ms: u64,
-    pub version: String,
-    pub players_connect: u64,
-    pub players_max: u64,
-    pub protocol: Option<i64>,
-    pub description: Option<String>,
-    pub favicon: Option<String>,
-    pub players: Vec<NeoRFPlayerSampleView>,
-    pub legacy: bool,
-}
-
-impl From<crate::network::NeoRFServerStatus> for NeoRFServerStatusView {
-    fn from(value: crate::network::NeoRFServerStatus) -> Self {
-        Self {
-            error: value.error,
-            ms: value.ms,
-            version: value.version,
-            players_connect: value.players_connect,
-            players_max: value.players_max,
-            protocol: value.protocol,
-            description: value.description,
-            favicon: value.favicon,
-            players: value
-                .players
-                .into_iter()
-                .map(|player| NeoRFPlayerSampleView {
-                    name: player.name,
-                    id: player.id,
-                })
-                .collect(),
-            legacy: value.legacy,
-        }
-    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

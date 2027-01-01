@@ -38,7 +38,11 @@ pub async fn neorf_extract_natives(
     .await?
 }
 
-fn neorf_extract_one(archive_path: &Path, target: &Path, cancel: &NeoRFCancelToken) -> Result<(), NeoRFError> {
+fn neorf_extract_one(
+    archive_path: &Path,
+    target: &Path,
+    cancel: &NeoRFCancelToken,
+) -> Result<(), NeoRFError> {
     let file = File::open(archive_path).map_err(|source| neorf_io_error(archive_path, source))?;
     let mut archive = ZipArchive::new(file).map_err(|source| NeoRFError::Zip {
         path: archive_path.display().to_string(),

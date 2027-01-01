@@ -18,8 +18,8 @@ use crate::network::{NeoRFDownloader, NeoRFHttpClient};
 use crate::resolver::{self, NeoRFGameFiles, NeoRFResolvedVersion, NeoRFResolver};
 
 pub use crate::foundation::options::{
-    NeoRFJavaOptions, NeoRFLaunchOptions, NeoRFLoaderKind, NeoRFLoaderOptions, NeoRFMemoryOptions, NeoRFScreenOptions,
-    neorf_simplify_path,
+    NeoRFJavaOptions, NeoRFLaunchOptions, NeoRFLoaderKind, NeoRFLoaderOptions, NeoRFMemoryOptions,
+    NeoRFScreenOptions, neorf_simplify_path,
 };
 pub use arguments::{NeoRFArgumentsInput, NeoRFLaunchPlan};
 pub use natives::neorf_extract_natives;
@@ -103,7 +103,9 @@ fn neorf_validate_subpath(label: &str, value: &str, allow_empty: bool) -> Result
             std::path::Component::CurDir => {}
             std::path::Component::ParentDir => {
                 if depth == 0 {
-                    return Err(NeoRFError::InvalidOptions(format!("{label}不能越出游戏目录")));
+                    return Err(NeoRFError::InvalidOptions(format!(
+                        "{label}不能越出游戏目录"
+                    )));
                 }
                 depth -= 1;
             }
@@ -113,7 +115,9 @@ fn neorf_validate_subpath(label: &str, value: &str, allow_empty: bool) -> Result
         }
     }
     if depth == 0 && !allow_empty {
-        return Err(NeoRFError::InvalidOptions(format!("{label}不能指向游戏根目录")));
+        return Err(NeoRFError::InvalidOptions(format!(
+            "{label}不能指向游戏根目录"
+        )));
     }
     Ok(())
 }
@@ -255,10 +259,11 @@ impl NeoRFLaunch {
         )
         .await?;
 
-        let downloader = NeoRFDownloader::new(self.http.clone(), neorf_effective_concurrency(options))
-            .with_rate_limit(source.requests_per_second())
-            .with_cancel(self.cancel.clone())
-            .with_root(options.root.clone());
+        let downloader =
+            NeoRFDownloader::new(self.http.clone(), neorf_effective_concurrency(options))
+                .with_rate_limit(source.requests_per_second())
+                .with_cancel(self.cancel.clone())
+                .with_root(options.root.clone());
         if !missing.is_empty() {
             (self.events)(NeoRFEvent::Prepare("download".to_owned()));
             let events = self.events.clone();
@@ -336,11 +341,12 @@ impl NeoRFLaunch {
                 concurrency: neorf_effective_concurrency(options),
                 timeout: options.timeout,
                 source,
-                fallback_sources: options.download_source == crate::loader::NeoRFDownloadSource::Auto,
+                fallback_sources: options.download_source
+                    == crate::loader::NeoRFDownloadSource::Auto,
                 downloads: downloader.clone(),
             };
             let installed =
-            loader::neorf_install(&self.http, &config, &self.events, &self.cancel).await?;
+                loader::neorf_install(&self.http, &config, &self.events, &self.cancel).await?;
             loader_build = Some(installed.version);
             loader = Some(installed.json);
         }
@@ -413,8 +419,10 @@ impl NeoRFLaunch {
             .map_err(|_| {
                 NeoRFError::InvalidOptions("本地版本信息已损坏，请重新安装该版本".to_owned())
             })?;
-        json.libraries =
-            resolver::patches::neorf_apply(&json.libraries, crate::foundation::os::NeoRFPlatform::current());
+        json.libraries = resolver::patches::neorf_apply(
+            &json.libraries,
+            crate::foundation::os::NeoRFPlatform::current(),
+        );
         let version = NeoRFResolvedVersion {
             id: json.id.clone(),
             json,
@@ -469,28 +477,26 @@ impl NeoRFLaunch {
             loader_build = recorded_build.map(str::to_owned);
         }
 
-        let java = self
-            .options
-            .java
-            .path
-            .clone()
-            .filter(|path| path.is_file())
-            .or_else(|| {
-                let component = version
-                    .json
-                    .java_version
-                    .as_ref()
-                    .map(|java| java.component.as_str())
-                    .unwrap_or("jre-legacy");
-                let candidate = self
-                    .options
-                    .root
-                    .join("runtime")
-                    .join(component)
-                    .join(crate::foundation::os::NeoRFPlatform::current().java_executable());
-                candidate.is_file().then_some(candidate)
-            })
-            .unwrap_or_else(|| PathBuf::from(if cfg!(windows) { "javaw.exe" } else { "java" }));
+        let java =
+            self.options
+                .java
+                .path
+                .clone()
+                .filter(|path| path.is_file())
+                .or_else(|| {
+                    let component = version
+                        .json
+                        .java_version
+                        .as_ref()
+                        .map(|java| java.component.as_str())
+                        .unwrap_or("jre-legacy");
+                    let candidate =
+                        self.options.root.join("runtime").join(component).join(
+                            crate::foundation::os::NeoRFPlatform::current().java_executable(),
+                        );
+                    candidate.is_file().then_some(candidate)
+                })
+                .unwrap_or_else(|| PathBuf::from(if cfg!(windows) { "javaw.exe" } else { "java" }));
         let prepared = NeoRFPrepared {
             version,
             loader,
@@ -568,8 +574,8 @@ impl NeoRFLaunch {
             std::fs::create_dir_all(parent).map_err(|source| neorf_io_error(parent, source))?;
         }
         let temporary = path.with_file_name(format!(".neorf-installed.{}.tmp", std::process::id()));
-        let mut file =
-            std::fs::File::create(&temporary).map_err(|source| neorf_io_error(&temporary, source))?;
+        let mut file = std::fs::File::create(&temporary)
+            .map_err(|source| neorf_io_error(&temporary, source))?;
         std::io::Write::write_all(&mut file, text.as_bytes())
             .map_err(|source| neorf_io_error(&temporary, source))?;
         file.sync_all()

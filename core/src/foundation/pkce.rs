@@ -63,7 +63,10 @@ mod tests {
 
     #[test]
     fn generated_values_are_unique() {
-        assert_ne!(NeoRFPkceChallenge::generate(), NeoRFPkceChallenge::generate());
+        assert_ne!(
+            NeoRFPkceChallenge::generate(),
+            NeoRFPkceChallenge::generate()
+        );
         assert_ne!(neorf_random_state(), neorf_random_state());
     }
 }

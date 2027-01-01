@@ -54,8 +54,14 @@ mod tests {
 
     #[test]
     fn rejects_malformed_token() {
-        assert!(matches!(neorf_decode_claims("a.b"), Err(NeoRFError::Malformed)));
-        assert!(matches!(neorf_decode_claims("a.b.c.d"), Err(NeoRFError::Malformed)));
+        assert!(matches!(
+            neorf_decode_claims("a.b"),
+            Err(NeoRFError::Malformed)
+        ));
+        assert!(matches!(
+            neorf_decode_claims("a.b.c.d"),
+            Err(NeoRFError::Malformed)
+        ));
     }
 
     #[test]

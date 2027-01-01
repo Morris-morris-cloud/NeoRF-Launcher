@@ -23,7 +23,10 @@ pub fn neorf_read_entry(archive_path: &Path, name: &str) -> Result<Option<Vec<u8
     Ok(Some(bytes))
 }
 
-pub fn neorf_list_entries_containing(archive_path: &Path, needle: &str) -> Result<Vec<String>, NeoRFError> {
+pub fn neorf_list_entries_containing(
+    archive_path: &Path,
+    needle: &str,
+) -> Result<Vec<String>, NeoRFError> {
     let mut archive = neorf_open(archive_path)?;
     let mut names = Vec::new();
     for index in 0..archive.len() {

@@ -18,6 +18,12 @@
 /data/
 /.minecraft/
 /NeoRFData/
+/dist/
+/bootstrap/payload.bin
+/.test-tmp/
+/app/.smoke-data/
+/artifacts/
+/app/test/failures/
 
 .dart_tool/
 .packages

@@ -6,10 +6,11 @@ use crate::foundation::cancel::NeoRFCancelToken;
 use crate::foundation::events::NeoRFEvent;
 use crate::launcher::NeoRFLaunch;
 use flutter_rust_bridge::frb;
+use serde::{Deserialize, Serialize};
 
 use super::types::*;
-use crate::neorf::core_adapter;
 use crate::frb_generated::StreamSink;
+use crate::neorf::core_adapter;
 
 static NEORF_ACTIVE_DOWNLOADS: OnceLock<Mutex<HashMap<u32, NeoRFCancelToken>>> = OnceLock::new();
 static NEORF_NEXT_DOWNLOAD_ID: AtomicU32 = AtomicU32::new(1);
@@ -90,7 +91,8 @@ fn neorf_translate(event: NeoRFEvent) -> NeoRFLaunchEventView {
 static NEORF_GAME: OnceLock<Arc<crate::neorf::game_session::NeoRFGameManager>> = OnceLock::new();
 
 pub(crate) fn neorf_game_manager() -> Arc<crate::neorf::game_session::NeoRFGameManager> {
-    NEORF_GAME.get_or_init(crate::neorf::game_session::NeoRFGameManager::new)
+    NEORF_GAME
+        .get_or_init(crate::neorf::game_session::NeoRFGameManager::new)
         .clone()
 }
 
@@ -116,6 +118,20 @@ pub async fn neorf_stop_game() -> Result<NeoRFProcessStatusView, String> {
     Ok(manager.snapshot().view())
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub enum NeoRFLaunchStreamEvent {
+    Event { event: NeoRFLaunchEventView },
+    Completed { handle: NeoRFLaunchHandleView },
+    Failed { message: String },
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub enum NeoRFInstallerStreamEvent {
+    Event { event: NeoRFLaunchEventView },
+    Completed { message: String },
+    Failed { message: String },
+}
+
 pub async fn neorf_launch_game(
     options: NeoRFLaunchOptionsView,
     account_json: String,
@@ -126,6 +142,22 @@ pub async fn neorf_launch_game(
         let _ = sink_for_events.add(event);
     });
     neorf_launch_game_with_events(options, account_json, events).await
+}
+
+pub async fn neorf_launch_game_stream(
+    options: NeoRFLaunchOptionsView,
+    account_json: String,
+    sink: StreamSink<NeoRFLaunchStreamEvent>,
+) {
+    let event_sink = sink.clone();
+    let events: NeoRFLaunchEventSink = Arc::new(move |event| {
+        let _ = event_sink.add(NeoRFLaunchStreamEvent::Event { event });
+    });
+    let result = neorf_launch_game_with_events(options, account_json, events).await;
+    let _ = sink.add(match result {
+        Ok(handle) => NeoRFLaunchStreamEvent::Completed { handle },
+        Err(message) => NeoRFLaunchStreamEvent::Failed { message },
+    });
 }
 
 #[frb(ignore)]
@@ -213,9 +245,9 @@ async fn neorf_launch_session(
     account_json: String,
     sink: NeoRFLaunchEventSink,
 ) -> Result<NeoRFLaunchHandleView, String> {
-    let account = crate::api::accounts::neorf_prepare_account_for_launch(core_adapter::neorf_parse_account(
-        &account_json,
-    )?)
+    let account = crate::api::accounts::neorf_prepare_account_for_launch(
+        core_adapter::neorf_parse_account(&account_json)?,
+    )
     .await?;
     let refreshed = crate::api::accounts::neorf_to_view(core_adapter::neorf_snapshot(&account));
     if refreshed.json != account_json {
@@ -334,6 +366,36 @@ pub async fn neorf_prepare_install(
     task_id: u32,
     sink: StreamSink<NeoRFLaunchEventView>,
 ) -> Result<String, String> {
+    let event_sink = sink.clone();
+    let events: NeoRFLaunchEventSink = Arc::new(move |event| {
+        let _ = event_sink.add(event);
+    });
+    neorf_prepare_install_with_events(options, account_json, task_id, events).await
+}
+
+pub async fn neorf_prepare_install_stream(
+    options: NeoRFLaunchOptionsView,
+    account_json: String,
+    task_id: u32,
+    sink: StreamSink<NeoRFInstallerStreamEvent>,
+) {
+    let event_sink = sink.clone();
+    let events: NeoRFLaunchEventSink = Arc::new(move |event| {
+        let _ = event_sink.add(NeoRFInstallerStreamEvent::Event { event });
+    });
+    let result = neorf_prepare_install_with_events(options, account_json, task_id, events).await;
+    let _ = sink.add(match result {
+        Ok(message) => NeoRFInstallerStreamEvent::Completed { message },
+        Err(message) => NeoRFInstallerStreamEvent::Failed { message },
+    });
+}
+
+async fn neorf_prepare_install_with_events(
+    options: NeoRFLaunchOptionsView,
+    account_json: String,
+    task_id: u32,
+    events: NeoRFLaunchEventSink,
+) -> Result<String, String> {
     neorf_validate_instance_binding(&options)?;
     let token = neorf_active_downloads()
         .lock()
@@ -351,12 +413,12 @@ pub async fn neorf_prepare_install(
             NeoRFLaunch::new(core_options, account).map_err(|e| e.to_string())?
         };
 
-        let sink_for_events = sink.clone();
+        let sink_for_events = events.clone();
         let launch =
             launch
                 .with_cancel(token.clone())
                 .with_events(Arc::new(move |event: NeoRFEvent| {
-                    let _ = sink_for_events.add(neorf_translate(event));
+                    sink_for_events(neorf_translate(event));
                 }));
 
         let prepared = launch.prepare().await.map_err(|e| e.to_string())?;
@@ -417,10 +479,18 @@ pub async fn neorf_build_command_line(
     let account = core_adapter::neorf_parse_account(&account_json)?;
     let launch = NeoRFLaunch::new(core_options, account).map_err(|e| e.to_string())?;
     let plan = launch.preview_plan().map_err(|e| e.to_string())?;
-    Ok(neorf_redacted_command(&plan.java, &plan.args, &launch.secrets()))
+    Ok(neorf_redacted_command(
+        &plan.java,
+        &plan.args,
+        &launch.secrets(),
+    ))
 }
 
-fn neorf_redacted_command(java: &std::path::Path, args: &[String], secrets: &[String]) -> Vec<String> {
+fn neorf_redacted_command(
+    java: &std::path::Path,
+    args: &[String],
+    secrets: &[String],
+) -> Vec<String> {
     let mut command = Vec::with_capacity(args.len() + 1);
     command.push(java.display().to_string());
     command.extend(args.iter().map(|arg| {

@@ -37,6 +37,8 @@ pub struct NeoRFVersionEntry {
     pub url: String,
     #[serde(default)]
     pub sha1: Option<String>,
+    #[serde(rename = "releaseTime", default)]
+    pub release_time: String,
 }
 
 impl NeoRFVersionManifest {
@@ -331,7 +333,10 @@ impl NeoRFLauncherMeta {
             .map(|(v, _)| v)
     }
 
-    pub async fn java_runtime_manifest(&self, url: &str) -> Result<NeoRFJavaRuntimeManifest, NeoRFError> {
+    pub async fn java_runtime_manifest(
+        &self,
+        url: &str,
+    ) -> Result<NeoRFJavaRuntimeManifest, NeoRFError> {
         self.get_json(url).await.map(|(v, _)| v)
     }
 

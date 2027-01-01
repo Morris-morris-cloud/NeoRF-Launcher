@@ -4,7 +4,9 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Duration;
 
 use neorf_core::foundation::hash::neorf_sha1_bytes;
-use neorf_core::network::{NeoRFDownloadItem, NeoRFDownloader, NeoRFError, NeoRFHttpClient, NeoRFProgress};
+use neorf_core::network::{
+    NeoRFDownloadItem, NeoRFDownloader, NeoRFError, NeoRFHttpClient, NeoRFProgress,
+};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
 
@@ -506,7 +508,8 @@ async fn a_target_outside_the_game_root_is_rejected_before_network_access() {
         .join(format!("neorf-outside-{}.bin", std::process::id()));
     let _ = std::fs::remove_file(&outside);
     let body = sample_body(1024);
-    let downloader = NeoRFDownloader::new(NeoRFHttpClient::new().unwrap(), 1).with_root(root.clone());
+    let downloader =
+        NeoRFDownloader::new(NeoRFHttpClient::new().unwrap(), 1).with_root(root.clone());
     let result = downloader
         .download_all(
             vec![item(

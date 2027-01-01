@@ -101,7 +101,11 @@ impl NeoRFFabricMeta {
         self.get_json(self.endpoints.metadata).await
     }
 
-    pub async fn profile(&self, version: &str, build: &str) -> Result<serde_json::Value, NeoRFError> {
+    pub async fn profile(
+        &self,
+        version: &str,
+        build: &str,
+    ) -> Result<serde_json::Value, NeoRFError> {
         self.get_json(&self.endpoints.profile_url(version, build))
             .await
     }

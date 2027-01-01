@@ -92,7 +92,11 @@ impl NeoRFYggdrasilClient {
         Self::session(response)
     }
 
-    pub async fn refresh(&self, access_token: &str, client_token: &str) -> Result<NeoRFSession, NeoRFError> {
+    pub async fn refresh(
+        &self,
+        access_token: &str,
+        client_token: &str,
+    ) -> Result<NeoRFSession, NeoRFError> {
         let body = json!({
             "accessToken": access_token,
             "clientToken": client_token,
@@ -105,7 +109,11 @@ impl NeoRFYggdrasilClient {
         Self::session(response)
     }
 
-    pub async fn validate(&self, access_token: &str, client_token: &str) -> Result<bool, NeoRFError> {
+    pub async fn validate(
+        &self,
+        access_token: &str,
+        client_token: &str,
+    ) -> Result<bool, NeoRFError> {
         let body = json!({ "accessToken": access_token, "clientToken": client_token });
         let response = self
             .http
@@ -114,7 +122,11 @@ impl NeoRFYggdrasilClient {
         Ok(response.status == 204)
     }
 
-    pub async fn invalidate(&self, access_token: &str, client_token: &str) -> Result<bool, NeoRFError> {
+    pub async fn invalidate(
+        &self,
+        access_token: &str,
+        client_token: &str,
+    ) -> Result<bool, NeoRFError> {
         let body = json!({ "accessToken": access_token, "clientToken": client_token });
         let response = self
             .http
@@ -191,8 +203,10 @@ mod tests {
 
     #[test]
     fn custom_api_url_is_normalised() {
-        let client =
-            NeoRFYggdrasilClient::with_api(NeoRFHttpClient::new().unwrap(), "https://auth.example.com/");
+        let client = NeoRFYggdrasilClient::with_api(
+            NeoRFHttpClient::new().unwrap(),
+            "https://auth.example.com/",
+        );
         assert_eq!(client.api_url(), "https://auth.example.com");
     }
 }

@@ -40,7 +40,11 @@ pub fn neorf_coerce(input: &str) -> Option<NeoRFVersion> {
             Some(_) => neorf_read_component(input, next),
             None => (None, next),
         };
-        return Some(NeoRFVersion::new(major, minor.unwrap_or(0), patch.unwrap_or(0)));
+        return Some(NeoRFVersion::new(
+            major,
+            minor.unwrap_or(0),
+            patch.unwrap_or(0),
+        ));
     }
     None
 }
@@ -80,7 +84,10 @@ mod tests {
             neorf_coerce("1.20.1-20230612.114412"),
             Some(NeoRFVersion::new(1, 20, 1))
         );
-        assert_eq!(neorf_coerce("20150209"), Some(NeoRFVersion::new(20150209, 0, 0)));
+        assert_eq!(
+            neorf_coerce("20150209"),
+            Some(NeoRFVersion::new(20150209, 0, 0))
+        );
         assert_eq!(neorf_coerce("v3.3.1"), Some(NeoRFVersion::new(3, 3, 1)));
         assert_eq!(neorf_coerce("1.2.3.4"), Some(NeoRFVersion::new(1, 2, 3)));
         assert_eq!(neorf_coerce("latest_release"), None);

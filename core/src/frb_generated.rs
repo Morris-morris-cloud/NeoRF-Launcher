@@ -39,7 +39,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1066839739;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1719473908;
 
 // Section: executor
 
@@ -47,7 +47,41 @@ flutter_rust_bridge::frb_generated_default_handler!();
 
 // Section: wire_funcs
 
-fn wire__crate__api__accounts__account_forget_impl(
+fn wire__crate__api__types__neo_rf_loader_kind_view_name_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "neo_rf_loader_kind_view_name",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <crate::api::types::NeoRFLoaderKindView>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::api::types::NeoRFLoaderKindView::name(&api_that))?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__accounts__neorf_account_forget_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -82,7 +116,7 @@ fn wire__crate__api__accounts__account_forget_impl(
         },
     )
 }
-fn wire__crate__api__accounts__account_from_json_impl(
+fn wire__crate__api__accounts__neorf_account_from_json_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -115,7 +149,7 @@ fn wire__crate__api__accounts__account_from_json_impl(
         },
     )
 }
-fn wire__crate__api__accounts__account_is_expired_impl(
+fn wire__crate__api__accounts__neorf_account_is_expired_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -141,14 +175,15 @@ fn wire__crate__api__accounts__account_is_expired_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, String>((move || {
-                    let output_ok = crate::api::accounts::neorf_account_is_expired(api_account_json)?;
+                    let output_ok =
+                        crate::api::accounts::neorf_account_is_expired(api_account_json)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__accounts__account_is_game_pass_impl(
+fn wire__crate__api__accounts__neorf_account_is_game_pass_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -174,14 +209,15 @@ fn wire__crate__api__accounts__account_is_game_pass_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, String>((move || {
-                    let output_ok = crate::api::accounts::neorf_account_is_game_pass(api_account_json)?;
+                    let output_ok =
+                        crate::api::accounts::neorf_account_is_game_pass(api_account_json)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__accounts__account_prepare_launch_impl(
+fn wire__crate__api__accounts__neorf_account_prepare_launch_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -209,7 +245,8 @@ fn wire__crate__api__accounts__account_prepare_launch_impl(
                 transform_result_sse::<_, String>(
                     (move || async move {
                         let output_ok =
-                            crate::api::accounts::neorf_account_prepare_launch(api_account_json).await?;
+                            crate::api::accounts::neorf_account_prepare_launch(api_account_json)
+                                .await?;
                         std::result::Result::Ok(output_ok)
                     })()
                     .await,
@@ -218,7 +255,7 @@ fn wire__crate__api__accounts__account_prepare_launch_impl(
         },
     )
 }
-fn wire__crate__api__accounts__account_refresh_impl(
+fn wire__crate__api__accounts__neorf_account_refresh_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -255,7 +292,7 @@ fn wire__crate__api__accounts__account_refresh_impl(
         },
     )
 }
-fn wire__crate__api__accounts__account_refresh_profile_impl(
+fn wire__crate__api__accounts__neorf_account_refresh_profile_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -283,7 +320,8 @@ fn wire__crate__api__accounts__account_refresh_profile_impl(
                 transform_result_sse::<_, String>(
                     (move || async move {
                         let output_ok =
-                            crate::api::accounts::neorf_account_refresh_profile(api_account_json).await?;
+                            crate::api::accounts::neorf_account_refresh_profile(api_account_json)
+                                .await?;
                         std::result::Result::Ok(output_ok)
                     })()
                     .await,
@@ -292,7 +330,7 @@ fn wire__crate__api__accounts__account_refresh_profile_impl(
         },
     )
 }
-fn wire__crate__api__crash__analyze_game_crash_impl(
+fn wire__crate__api__crash__neorf_analyze_game_crash_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -331,7 +369,7 @@ fn wire__crate__api__crash__analyze_game_crash_impl(
         },
     )
 }
-fn wire__crate__api__accounts__authlib_discover_server_impl(
+fn wire__crate__api__accounts__neorf_authlib_discover_server_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -368,7 +406,7 @@ fn wire__crate__api__accounts__authlib_discover_server_impl(
         },
     )
 }
-fn wire__crate__api__accounts__authlib_login_impl(
+fn wire__crate__api__accounts__neorf_authlib_login_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -411,7 +449,7 @@ fn wire__crate__api__accounts__authlib_login_impl(
         },
     )
 }
-fn wire__crate__api__accounts__authlib_select_profile_impl(
+fn wire__crate__api__accounts__neorf_authlib_select_profile_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -452,7 +490,7 @@ fn wire__crate__api__accounts__authlib_select_profile_impl(
         },
     )
 }
-fn wire__crate__api__accounts__authlib_signout_impl(
+fn wire__crate__api__accounts__neorf_authlib_signout_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -489,7 +527,7 @@ fn wire__crate__api__accounts__authlib_signout_impl(
         },
     )
 }
-fn wire__crate__api__accounts__authlib_validate_impl(
+fn wire__crate__api__accounts__neorf_authlib_validate_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -526,7 +564,7 @@ fn wire__crate__api__accounts__authlib_validate_impl(
         },
     )
 }
-fn wire__crate__api__launch__build_command_line_impl(
+fn wire__crate__api__launch__neorf_build_command_line_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -548,15 +586,18 @@ fn wire__crate__api__launch__build_command_line_impl(
             };
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_options = <crate::api::types::NeoRFLaunchOptionsView>::sse_decode(&mut deserializer);
+            let api_options =
+                <crate::api::types::NeoRFLaunchOptionsView>::sse_decode(&mut deserializer);
             let api_account_json = <String>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| async move {
                 transform_result_sse::<_, String>(
                     (move || async move {
-                        let output_ok =
-                            crate::api::launch::neorf_build_command_line(api_options, api_account_json)
-                                .await?;
+                        let output_ok = crate::api::launch::neorf_build_command_line(
+                            api_options,
+                            api_account_json,
+                        )
+                        .await?;
                         std::result::Result::Ok(output_ok)
                     })()
                     .await,
@@ -565,7 +606,7 @@ fn wire__crate__api__launch__build_command_line_impl(
         },
     )
 }
-fn wire__crate__api__launch__cancel_download_task_impl(
+fn wire__crate__api__launch__neorf_cancel_download_task_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -599,7 +640,7 @@ fn wire__crate__api__launch__cancel_download_task_impl(
         },
     )
 }
-fn wire__crate__api__status__core_version_impl(
+fn wire__crate__api__status__neorf_core_version_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -631,7 +672,7 @@ fn wire__crate__api__status__core_version_impl(
         },
     )
 }
-fn wire__crate__api__instances__delete_instance_impl(
+fn wire__crate__api__instances__neorf_delete_instance_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -659,47 +700,18 @@ fn wire__crate__api__instances__delete_instance_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, String>((move || {
-                    let output_ok =
-                        crate::api::instances::neorf_delete_instance(api_root, api_id, api_permanent)?;
+                    let output_ok = crate::api::instances::neorf_delete_instance(
+                        api_root,
+                        api_id,
+                        api_permanent,
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__status__neorf_probe_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "neorf_probe",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>(crate::api::status::neorf_probe())?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
-        },
-    )
-}
-fn wire__crate__api__versions__fetch_fabric_loader_versions_impl(
+fn wire__crate__api__versions__neorf_fetch_fabric_loader_versions_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -727,7 +739,8 @@ fn wire__crate__api__versions__fetch_fabric_loader_versions_impl(
                 transform_result_sse::<_, String>(
                     (move || async move {
                         let output_ok =
-                            crate::api::versions::neorf_fetch_fabric_loader_versions(api_kind).await?;
+                            crate::api::versions::neorf_fetch_fabric_loader_versions(api_kind)
+                                .await?;
                         std::result::Result::Ok(output_ok)
                     })()
                     .await,
@@ -736,7 +749,7 @@ fn wire__crate__api__versions__fetch_fabric_loader_versions_impl(
         },
     )
 }
-fn wire__crate__api__versions__fetch_forge_builds_impl(
+fn wire__crate__api__versions__neorf_fetch_forge_builds_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -764,7 +777,8 @@ fn wire__crate__api__versions__fetch_forge_builds_impl(
                 transform_result_sse::<_, String>(
                     (move || async move {
                         let output_ok =
-                            crate::api::versions::neorf_fetch_forge_builds(api_minecraft_version).await?;
+                            crate::api::versions::neorf_fetch_forge_builds(api_minecraft_version)
+                                .await?;
                         std::result::Result::Ok(output_ok)
                     })()
                     .await,
@@ -773,7 +787,7 @@ fn wire__crate__api__versions__fetch_forge_builds_impl(
         },
     )
 }
-fn wire__crate__api__versions__fetch_forge_promotions_impl(
+fn wire__crate__api__versions__neorf_fetch_forge_promotions_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -799,7 +813,8 @@ fn wire__crate__api__versions__fetch_forge_promotions_impl(
             move |context| async move {
                 transform_result_sse::<_, String>(
                     (move || async move {
-                        let output_ok = crate::api::versions::neorf_fetch_forge_promotions().await?;
+                        let output_ok =
+                            crate::api::versions::neorf_fetch_forge_promotions().await?;
                         std::result::Result::Ok(output_ok)
                     })()
                     .await,
@@ -808,7 +823,7 @@ fn wire__crate__api__versions__fetch_forge_promotions_impl(
         },
     )
 }
-fn wire__crate__api__versions__fetch_neoforge_legacy_versions_impl(
+fn wire__crate__api__versions__neorf_fetch_neoforge_legacy_versions_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -844,7 +859,7 @@ fn wire__crate__api__versions__fetch_neoforge_legacy_versions_impl(
         },
     )
 }
-fn wire__crate__api__versions__fetch_neoforge_versions_impl(
+fn wire__crate__api__versions__neorf_fetch_neoforge_versions_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -870,7 +885,8 @@ fn wire__crate__api__versions__fetch_neoforge_versions_impl(
             move |context| async move {
                 transform_result_sse::<_, String>(
                     (move || async move {
-                        let output_ok = crate::api::versions::neorf_fetch_neoforge_versions().await?;
+                        let output_ok =
+                            crate::api::versions::neorf_fetch_neoforge_versions().await?;
                         std::result::Result::Ok(output_ok)
                     })()
                     .await,
@@ -879,7 +895,7 @@ fn wire__crate__api__versions__fetch_neoforge_versions_impl(
         },
     )
 }
-fn wire__crate__api__versions__fetch_version_detail_impl(
+fn wire__crate__api__versions__neorf_fetch_version_detail_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -916,7 +932,7 @@ fn wire__crate__api__versions__fetch_version_detail_impl(
         },
     )
 }
-fn wire__crate__api__versions__fetch_version_manifest_impl(
+fn wire__crate__api__versions__neorf_fetch_version_manifest_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -942,7 +958,8 @@ fn wire__crate__api__versions__fetch_version_manifest_impl(
             move |context| async move {
                 transform_result_sse::<_, String>(
                     (move || async move {
-                        let output_ok = crate::api::versions::neorf_fetch_version_manifest().await?;
+                        let output_ok =
+                            crate::api::versions::neorf_fetch_version_manifest().await?;
                         std::result::Result::Ok(output_ok)
                     })()
                     .await,
@@ -951,7 +968,7 @@ fn wire__crate__api__versions__fetch_version_manifest_impl(
         },
     )
 }
-fn wire__crate__api__launch__game_logs_impl(
+fn wire__crate__api__launch__neorf_game_logs_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -986,7 +1003,7 @@ fn wire__crate__api__launch__game_logs_impl(
         },
     )
 }
-fn wire__crate__api__launch__game_process_status_impl(
+fn wire__crate__api__launch__neorf_game_process_status_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1018,7 +1035,7 @@ fn wire__crate__api__launch__game_process_status_impl(
         },
     )
 }
-fn wire__crate__api__content__install_content_impl(
+fn wire__crate__api__content__neorf_install_content_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1051,7 +1068,8 @@ fn wire__crate__api__content__install_content_impl(
                 transform_result_sse::<_, String>(
                     (move || async move {
                         let output_ok =
-                            crate::api::content::neorf_install_content(api_request, api_sink).await?;
+                            crate::api::content::neorf_install_content(api_request, api_sink)
+                                .await?;
                         std::result::Result::Ok(output_ok)
                     })()
                     .await,
@@ -1060,7 +1078,101 @@ fn wire__crate__api__content__install_content_impl(
         },
     )
 }
-fn wire__crate__api__instances__instance_disk_usage_impl(
+fn wire__crate__api__content__neorf_install_content_stream_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "neorf_install_content_stream",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_request =
+                <crate::api::content::NeoRFContentInstallRequest>::sse_decode(&mut deserializer);
+            let api_sink = <StreamSink<
+                crate::api::content::NeoRFContentStreamEvent,
+                flutter_rust_bridge::for_generated::SseCodec,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, ()>(
+                    (move || async move {
+                        let output_ok = Ok::<_, ()>({
+                            crate::api::content::neorf_install_content_stream(
+                                api_request,
+                                api_sink,
+                            )
+                            .await;
+                        })?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__api__content__neorf_install_curseforge_content_stream_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "neorf_install_curseforge_content_stream",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_request =
+                <crate::api::content::NeoRFContentInstallRequest>::sse_decode(&mut deserializer);
+            let api_sink = <StreamSink<
+                crate::api::content::NeoRFContentStreamEvent,
+                flutter_rust_bridge::for_generated::SseCodec,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, ()>(
+                    (move || async move {
+                        let output_ok = Ok::<_, ()>({
+                            crate::api::content::neorf_install_curseforge_content_stream(
+                                api_request,
+                                api_sink,
+                            )
+                            .await;
+                        })?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__api__instances__neorf_instance_disk_usage_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1087,14 +1199,15 @@ fn wire__crate__api__instances__instance_disk_usage_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, String>((move || {
-                    let output_ok = crate::api::instances::neorf_instance_disk_usage(api_root, api_id)?;
+                    let output_ok =
+                        crate::api::instances::neorf_instance_disk_usage(api_root, api_id)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__launch__launch_game_impl(
+fn wire__crate__api__launch__neorf_launch_game_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1116,7 +1229,8 @@ fn wire__crate__api__launch__launch_game_impl(
             };
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_options = <crate::api::types::NeoRFLaunchOptionsView>::sse_decode(&mut deserializer);
+            let api_options =
+                <crate::api::types::NeoRFLaunchOptionsView>::sse_decode(&mut deserializer);
             let api_account_json = <String>::sse_decode(&mut deserializer);
             let api_sink = <StreamSink<
                 crate::api::types::NeoRFLaunchEventView,
@@ -1140,7 +1254,56 @@ fn wire__crate__api__launch__launch_game_impl(
         },
     )
 }
-fn wire__crate__api__content__list_content_versions_impl(
+fn wire__crate__api__launch__neorf_launch_game_stream_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "neorf_launch_game_stream",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_options =
+                <crate::api::types::NeoRFLaunchOptionsView>::sse_decode(&mut deserializer);
+            let api_account_json = <String>::sse_decode(&mut deserializer);
+            let api_sink = <StreamSink<
+                crate::api::launch::NeoRFLaunchStreamEvent,
+                flutter_rust_bridge::for_generated::SseCodec,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, ()>(
+                    (move || async move {
+                        let output_ok = Ok::<_, ()>({
+                            crate::api::launch::neorf_launch_game_stream(
+                                api_options,
+                                api_account_json,
+                                api_sink,
+                            )
+                            .await;
+                        })?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__api__content__neorf_list_content_versions_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1183,15 +1346,15 @@ fn wire__crate__api__content__list_content_versions_impl(
         },
     )
 }
-fn wire__crate__api__types__loader_kind_view_name_impl(
+fn wire__crate__api__content__neorf_list_content_versions_ext_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
     data_len_: i32,
 ) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "loader_kind_view_name",
+            debug_name: "neorf_list_content_versions_ext",
             port: Some(port_),
             mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
         },
@@ -1205,19 +1368,31 @@ fn wire__crate__api__types__loader_kind_view_name_impl(
             };
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <crate::api::types::NeoRFLoaderKindView>::sse_decode(&mut deserializer);
+            let api_project_id = <String>::sse_decode(&mut deserializer);
+            let api_game_version = <Option<String>>::sse_decode(&mut deserializer);
+            let api_loader = <Option<String>>::sse_decode(&mut deserializer);
+            let api_source =
+                <crate::api::content::NeoRFContentSource>::sse_decode(&mut deserializer);
             deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::types::NeoRFLoaderKindView::name(&api_that))?;
-                    std::result::Result::Ok(output_ok)
-                })())
+            move |context| async move {
+                transform_result_sse::<_, String>(
+                    (move || async move {
+                        let output_ok = crate::api::content::neorf_list_content_versions_ext(
+                            api_project_id,
+                            api_game_version,
+                            api_loader,
+                            api_source,
+                        )
+                        .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
             }
         },
     )
 }
-fn wire__crate__api__accounts__microsoft_authorize_request_impl(
+fn wire__crate__api__accounts__neorf_microsoft_authorize_request_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1254,7 +1429,7 @@ fn wire__crate__api__accounts__microsoft_authorize_request_impl(
         },
     )
 }
-fn wire__crate__api__accounts__microsoft_begin_login_impl(
+fn wire__crate__api__accounts__neorf_microsoft_begin_login_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1282,7 +1457,8 @@ fn wire__crate__api__accounts__microsoft_begin_login_impl(
                 transform_result_sse::<_, String>(
                     (move || async move {
                         let output_ok =
-                            crate::api::accounts::neorf_microsoft_begin_login(api_client_id).await?;
+                            crate::api::accounts::neorf_microsoft_begin_login(api_client_id)
+                                .await?;
                         std::result::Result::Ok(output_ok)
                     })()
                     .await,
@@ -1291,7 +1467,7 @@ fn wire__crate__api__accounts__microsoft_begin_login_impl(
         },
     )
 }
-fn wire__crate__api__accounts__microsoft_complete_login_impl(
+fn wire__crate__api__accounts__neorf_microsoft_complete_login_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1332,7 +1508,7 @@ fn wire__crate__api__accounts__microsoft_complete_login_impl(
         },
     )
 }
-fn wire__crate__api__accounts__microsoft_login_with_redirect_impl(
+fn wire__crate__api__accounts__neorf_microsoft_login_with_redirect_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1376,7 +1552,7 @@ fn wire__crate__api__accounts__microsoft_login_with_redirect_impl(
         },
     )
 }
-fn wire__crate__api__accounts__microsoft_wait_for_login_impl(
+fn wire__crate__api__accounts__neorf_microsoft_wait_for_login_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1404,7 +1580,8 @@ fn wire__crate__api__accounts__microsoft_wait_for_login_impl(
                 transform_result_sse::<_, String>(
                     (move || async move {
                         let output_ok =
-                            crate::api::accounts::neorf_microsoft_wait_for_login(api_client_id).await?;
+                            crate::api::accounts::neorf_microsoft_wait_for_login(api_client_id)
+                                .await?;
                         std::result::Result::Ok(output_ok)
                     })()
                     .await,
@@ -1413,7 +1590,7 @@ fn wire__crate__api__accounts__microsoft_wait_for_login_impl(
         },
     )
 }
-fn wire__crate__api__versions__neoforge_minecraft_version_impl(
+fn wire__crate__api__versions__neorf_neoforge_minecraft_version_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1439,16 +1616,16 @@ fn wire__crate__api__versions__neoforge_minecraft_version_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>(crate::api::versions::neorf_neoforge_minecraft_version(
-                        api_version,
-                    ))?;
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::versions::neorf_neoforge_minecraft_version(api_version),
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__accounts__offline_account_impl(
+fn wire__crate__api__accounts__neorf_offline_account_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1481,81 +1658,7 @@ fn wire__crate__api__accounts__offline_account_impl(
         },
     )
 }
-fn wire__crate__api__status__ping_server_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "neorf_ping_server",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_host = <String>::sse_decode(&mut deserializer);
-            let api_port = <u16>::sse_decode(&mut deserializer);
-            let api_timeout_millis = <u64>::sse_decode(&mut deserializer);
-            deserializer.end();
-            move |context| async move {
-                transform_result_sse::<_, String>(
-                    (move || async move {
-                        let output_ok =
-                            crate::api::status::neorf_ping_server(api_host, api_port, api_timeout_millis)
-                                .await?;
-                        std::result::Result::Ok(output_ok)
-                    })()
-                    .await,
-                )
-            }
-        },
-    )
-}
-fn wire__crate__api__status__ping_server_blocking_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "neorf_ping_server_blocking",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_host = <String>::sse_decode(&mut deserializer);
-            let api_port = <u16>::sse_decode(&mut deserializer);
-            deserializer.end();
-            move |context| {
-                transform_result_sse::<_, String>((move || {
-                    let output_ok = crate::api::status::neorf_ping_server_blocking(api_host, api_port)?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
-        },
-    )
-}
-fn wire__crate__api__status__platform_info_impl(
+fn wire__crate__api__status__neorf_platform_info_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1587,7 +1690,7 @@ fn wire__crate__api__status__platform_info_impl(
         },
     )
 }
-fn wire__crate__api__launch__prepare_install_impl(
+fn wire__crate__api__launch__neorf_prepare_install_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1609,7 +1712,8 @@ fn wire__crate__api__launch__prepare_install_impl(
             };
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_options = <crate::api::types::NeoRFLaunchOptionsView>::sse_decode(&mut deserializer);
+            let api_options =
+                <crate::api::types::NeoRFLaunchOptionsView>::sse_decode(&mut deserializer);
             let api_account_json = <String>::sse_decode(&mut deserializer);
             let api_task_id = <u32>::sse_decode(&mut deserializer);
             let api_sink = <StreamSink<
@@ -1635,7 +1739,90 @@ fn wire__crate__api__launch__prepare_install_impl(
         },
     )
 }
-fn wire__crate__api__accounts__protect_accounts_payload_impl(
+fn wire__crate__api__launch__neorf_prepare_install_stream_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "neorf_prepare_install_stream",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_options =
+                <crate::api::types::NeoRFLaunchOptionsView>::sse_decode(&mut deserializer);
+            let api_account_json = <String>::sse_decode(&mut deserializer);
+            let api_task_id = <u32>::sse_decode(&mut deserializer);
+            let api_sink = <StreamSink<
+                crate::api::launch::NeoRFInstallerStreamEvent,
+                flutter_rust_bridge::for_generated::SseCodec,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, ()>(
+                    (move || async move {
+                        let output_ok = Ok::<_, ()>({
+                            crate::api::launch::neorf_prepare_install_stream(
+                                api_options,
+                                api_account_json,
+                                api_task_id,
+                                api_sink,
+                            )
+                            .await;
+                        })?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__api__status__neorf_probe_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "neorf_probe",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(crate::api::status::neorf_probe())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__accounts__neorf_protect_accounts_payload_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1661,14 +1848,15 @@ fn wire__crate__api__accounts__protect_accounts_payload_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, String>((move || {
-                    let output_ok = crate::api::accounts::neorf_protect_accounts_payload(api_plaintext)?;
+                    let output_ok =
+                        crate::api::accounts::neorf_protect_accounts_payload(api_plaintext)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__content__search_content_impl(
+fn wire__crate__api__content__neorf_search_content_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1715,7 +1903,59 @@ fn wire__crate__api__content__search_content_impl(
         },
     )
 }
-fn wire__crate__api__launch__start_download_task_impl(
+fn wire__crate__api__content__neorf_search_content_ext_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "neorf_search_content_ext",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_query = <String>::sse_decode(&mut deserializer);
+            let api_kind = <crate::api::content::NeoRFContentKind>::sse_decode(&mut deserializer);
+            let api_game_version = <Option<String>>::sse_decode(&mut deserializer);
+            let api_loader = <Option<String>>::sse_decode(&mut deserializer);
+            let api_offset = <u32>::sse_decode(&mut deserializer);
+            let api_source =
+                <crate::api::content::NeoRFContentSource>::sse_decode(&mut deserializer);
+            let api_category = <Option<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, String>(
+                    (move || async move {
+                        let output_ok = crate::api::content::neorf_search_content_ext(
+                            api_query,
+                            api_kind,
+                            api_game_version,
+                            api_loader,
+                            api_offset,
+                            api_source,
+                            api_category,
+                        )
+                        .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__api__launch__neorf_start_download_task_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1747,7 +1987,7 @@ fn wire__crate__api__launch__start_download_task_impl(
         },
     )
 }
-fn wire__crate__api__launch__stop_game_impl(
+fn wire__crate__api__launch__neorf_stop_game_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1782,7 +2022,7 @@ fn wire__crate__api__launch__stop_game_impl(
         },
     )
 }
-fn wire__crate__api__accounts__unprotect_accounts_payload_impl(
+fn wire__crate__api__accounts__neorf_unprotect_accounts_payload_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1808,7 +2048,8 @@ fn wire__crate__api__accounts__unprotect_accounts_payload_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, String>((move || {
-                    let output_ok = crate::api::accounts::neorf_unprotect_accounts_payload(api_payload)?;
+                    let output_ok =
+                        crate::api::accounts::neorf_unprotect_accounts_payload(api_payload)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -1827,7 +2068,49 @@ impl SseDecode for flutter_rust_bridge::for_generated::anyhow::Error {
 }
 
 impl SseDecode
-    for StreamSink<crate::api::types::NeoRFLaunchEventView, flutter_rust_bridge::for_generated::SseCodec>
+    for StreamSink<
+        crate::api::content::NeoRFContentStreamEvent,
+        flutter_rust_bridge::for_generated::SseCodec,
+    >
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <String>::sse_decode(deserializer);
+        return StreamSink::deserialize(inner);
+    }
+}
+
+impl SseDecode
+    for StreamSink<
+        crate::api::launch::NeoRFInstallerStreamEvent,
+        flutter_rust_bridge::for_generated::SseCodec,
+    >
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <String>::sse_decode(deserializer);
+        return StreamSink::deserialize(inner);
+    }
+}
+
+impl SseDecode
+    for StreamSink<
+        crate::api::types::NeoRFLaunchEventView,
+        flutter_rust_bridge::for_generated::SseCodec,
+    >
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <String>::sse_decode(deserializer);
+        return StreamSink::deserialize(inner);
+    }
+}
+
+impl SseDecode
+    for StreamSink<
+        crate::api::launch::NeoRFLaunchStreamEvent,
+        flutter_rust_bridge::for_generated::SseCodec,
+    >
 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -1841,6 +2124,227 @@ impl SseDecode for String {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut inner = <Vec<u8>>::sse_decode(deserializer);
         return String::from_utf8(inner).unwrap();
+    }
+}
+
+impl SseDecode for bool {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        deserializer.cursor.read_u8().unwrap() != 0
+    }
+}
+
+impl SseDecode for f64 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        deserializer.cursor.read_f64::<NativeEndian>().unwrap()
+    }
+}
+
+impl SseDecode for i32 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        deserializer.cursor.read_i32::<NativeEndian>().unwrap()
+    }
+}
+
+impl SseDecode for Vec<String> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<String>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::types::NeoRFCapeView> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::types::NeoRFCapeView>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::content::NeoRFContentDependency> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::content::NeoRFContentDependency>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::content::NeoRFContentDownloadFile> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::content::NeoRFContentDownloadFile>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::content::NeoRFContentProject> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::content::NeoRFContentProject>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::content::NeoRFContentVersionInfo> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::content::NeoRFContentVersionInfo>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::crash::NeoRFCrashFinding> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::crash::NeoRFCrashFinding>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::crash::NeoRFCrashSource> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::crash::NeoRFCrashSource>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::crash::NeoRFCrashSuspect> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::crash::NeoRFCrashSuspect>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::types::NeoRFLoaderBuild> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::types::NeoRFLoaderBuild>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::types::NeoRFProfileView> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::types::NeoRFProfileView>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::types::NeoRFSkinView> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::types::NeoRFSkinView>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::types::NeoRFVersionSummary> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::types::NeoRFVersionSummary>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<u8> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<u8>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<(String, String)> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<(String, String)>::sse_decode(deserializer));
+        }
+        return ans_;
     }
 }
 
@@ -1930,14 +2434,16 @@ impl SseDecode for crate::api::accounts::NeoRFAuthlibLoginView {
         let mut tag_ = <i32>::sse_decode(deserializer);
         match tag_ {
             0 => {
-                let mut var_account = <crate::api::types::NeoRFAccountView>::sse_decode(deserializer);
+                let mut var_account =
+                    <crate::api::types::NeoRFAccountView>::sse_decode(deserializer);
                 return crate::api::accounts::NeoRFAuthlibLoginView::LoggedIn {
                     account: var_account,
                 };
             }
             1 => {
                 let mut var_selectionId = <String>::sse_decode(deserializer);
-                let mut var_server = <crate::api::types::NeoRFAuthServerView>::sse_decode(deserializer);
+                let mut var_server =
+                    <crate::api::types::NeoRFAuthServerView>::sse_decode(deserializer);
                 let mut var_profiles =
                     <Vec<crate::api::types::NeoRFProfileView>>::sse_decode(deserializer);
                 return crate::api::accounts::NeoRFAuthlibLoginView::SelectProfile {
@@ -1966,13 +2472,6 @@ impl SseDecode for crate::api::accounts::NeoRFAuthorizeRequestView {
             redirect_uri: var_redirectUri,
             code_verifier: var_codeVerifier,
         };
-    }
-}
-
-impl SseDecode for bool {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        deserializer.cursor.read_u8().unwrap() != 0
     }
 }
 
@@ -2088,6 +2587,7 @@ impl SseDecode for crate::api::content::NeoRFContentProject {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_id = <String>::sse_decode(deserializer);
+        let mut var_source = <crate::api::content::NeoRFContentSource>::sse_decode(deserializer);
         let mut var_slug = <String>::sse_decode(deserializer);
         let mut var_title = <String>::sse_decode(deserializer);
         let mut var_localizedTitle = <Option<String>>::sse_decode(deserializer);
@@ -2101,6 +2601,7 @@ impl SseDecode for crate::api::content::NeoRFContentProject {
         let mut var_versions = <Vec<String>>::sse_decode(deserializer);
         return crate::api::content::NeoRFContentProject {
             id: var_id,
+            source: var_source,
             slug: var_slug,
             title: var_title,
             localized_title: var_localizedTitle,
@@ -2119,7 +2620,8 @@ impl SseDecode for crate::api::content::NeoRFContentProject {
 impl SseDecode for crate::api::content::NeoRFContentSearchPage {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_hits = <Vec<crate::api::content::NeoRFContentProject>>::sse_decode(deserializer);
+        let mut var_hits =
+            <Vec<crate::api::content::NeoRFContentProject>>::sse_decode(deserializer);
         let mut var_totalHits = <u64>::sse_decode(deserializer);
         let mut var_offset = <u32>::sse_decode(deserializer);
         return crate::api::content::NeoRFContentSearchPage {
@@ -2127,6 +2629,48 @@ impl SseDecode for crate::api::content::NeoRFContentSearchPage {
             total_hits: var_totalHits,
             offset: var_offset,
         };
+    }
+}
+
+impl SseDecode for crate::api::content::NeoRFContentSource {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::content::NeoRFContentSource::Modrinth,
+            1 => crate::api::content::NeoRFContentSource::CurseForge,
+            _ => unreachable!("Invalid variant for NeoRFContentSource: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::content::NeoRFContentStreamEvent {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut tag_ = <i32>::sse_decode(deserializer);
+        match tag_ {
+            0 => {
+                let mut var_event =
+                    <crate::api::types::NeoRFLaunchEventView>::sse_decode(deserializer);
+                return crate::api::content::NeoRFContentStreamEvent::Event { event: var_event };
+            }
+            1 => {
+                let mut var_result =
+                    <crate::api::content::NeoRFContentInstallResult>::sse_decode(deserializer);
+                return crate::api::content::NeoRFContentStreamEvent::Completed {
+                    result: var_result,
+                };
+            }
+            2 => {
+                let mut var_message = <String>::sse_decode(deserializer);
+                return crate::api::content::NeoRFContentStreamEvent::Failed {
+                    message: var_message,
+                };
+            }
+            _ => {
+                unimplemented!("");
+            }
+        }
     }
 }
 
@@ -2167,8 +2711,10 @@ impl SseDecode for crate::api::crash::NeoRFCrashAnalysis {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_exitCode = <Option<i32>>::sse_decode(deserializer);
         let mut var_summary = <String>::sse_decode(deserializer);
-        let mut var_findings = <Vec<crate::api::crash::NeoRFCrashFinding>>::sse_decode(deserializer);
-        let mut var_suspects = <Vec<crate::api::crash::NeoRFCrashSuspect>>::sse_decode(deserializer);
+        let mut var_findings =
+            <Vec<crate::api::crash::NeoRFCrashFinding>>::sse_decode(deserializer);
+        let mut var_suspects =
+            <Vec<crate::api::crash::NeoRFCrashSuspect>>::sse_decode(deserializer);
         let mut var_sources = <Vec<crate::api::crash::NeoRFCrashSource>>::sse_decode(deserializer);
         let mut var_installedModCount = <u32>::sse_decode(deserializer);
         return crate::api::crash::NeoRFCrashAnalysis {
@@ -2266,13 +2812,6 @@ impl SseDecode for crate::api::types::NeoRFDeviceCodeInfo {
     }
 }
 
-impl SseDecode for f64 {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        deserializer.cursor.read_f64::<NativeEndian>().unwrap()
-    }
-}
-
 impl SseDecode for crate::api::types::NeoRFGameLogPage {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2289,17 +2828,32 @@ impl SseDecode for crate::api::types::NeoRFGameLogPage {
     }
 }
 
-impl SseDecode for i32 {
+impl SseDecode for crate::api::launch::NeoRFInstallerStreamEvent {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        deserializer.cursor.read_i32::<NativeEndian>().unwrap()
-    }
-}
-
-impl SseDecode for i64 {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        deserializer.cursor.read_i64::<NativeEndian>().unwrap()
+        let mut tag_ = <i32>::sse_decode(deserializer);
+        match tag_ {
+            0 => {
+                let mut var_event =
+                    <crate::api::types::NeoRFLaunchEventView>::sse_decode(deserializer);
+                return crate::api::launch::NeoRFInstallerStreamEvent::Event { event: var_event };
+            }
+            1 => {
+                let mut var_message = <String>::sse_decode(deserializer);
+                return crate::api::launch::NeoRFInstallerStreamEvent::Completed {
+                    message: var_message,
+                };
+            }
+            2 => {
+                let mut var_message = <String>::sse_decode(deserializer);
+                return crate::api::launch::NeoRFInstallerStreamEvent::Failed {
+                    message: var_message,
+                };
+            }
+            _ => {
+                unimplemented!("");
+            }
+        }
     }
 }
 
@@ -2323,7 +2877,8 @@ impl SseDecode for crate::api::types::NeoRFLaunchEventView {
         let mut tag_ = <i32>::sse_decode(deserializer);
         match tag_ {
             0 => {
-                let mut var_account = <crate::api::types::NeoRFAccountView>::sse_decode(deserializer);
+                let mut var_account =
+                    <crate::api::types::NeoRFAccountView>::sse_decode(deserializer);
                 return crate::api::types::NeoRFLaunchEventView::AccountUpdated {
                     account: var_account,
                 };
@@ -2476,207 +3031,33 @@ impl SseDecode for crate::api::types::NeoRFLaunchOptionsView {
     }
 }
 
-impl SseDecode for Vec<String> {
+impl SseDecode for crate::api::launch::NeoRFLaunchStreamEvent {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<String>::sse_decode(deserializer));
+        let mut tag_ = <i32>::sse_decode(deserializer);
+        match tag_ {
+            0 => {
+                let mut var_event =
+                    <crate::api::types::NeoRFLaunchEventView>::sse_decode(deserializer);
+                return crate::api::launch::NeoRFLaunchStreamEvent::Event { event: var_event };
+            }
+            1 => {
+                let mut var_handle =
+                    <crate::api::types::NeoRFLaunchHandleView>::sse_decode(deserializer);
+                return crate::api::launch::NeoRFLaunchStreamEvent::Completed {
+                    handle: var_handle,
+                };
+            }
+            2 => {
+                let mut var_message = <String>::sse_decode(deserializer);
+                return crate::api::launch::NeoRFLaunchStreamEvent::Failed {
+                    message: var_message,
+                };
+            }
+            _ => {
+                unimplemented!("");
+            }
         }
-        return ans_;
-    }
-}
-
-impl SseDecode for Vec<crate::api::types::NeoRFCapeView> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::api::types::NeoRFCapeView>::sse_decode(deserializer));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for Vec<crate::api::content::NeoRFContentDependency> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::api::content::NeoRFContentDependency>::sse_decode(
-                deserializer,
-            ));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for Vec<crate::api::content::NeoRFContentDownloadFile> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::api::content::NeoRFContentDownloadFile>::sse_decode(
-                deserializer,
-            ));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for Vec<crate::api::content::NeoRFContentProject> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::api::content::NeoRFContentProject>::sse_decode(
-                deserializer,
-            ));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for Vec<crate::api::content::NeoRFContentVersionInfo> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::api::content::NeoRFContentVersionInfo>::sse_decode(
-                deserializer,
-            ));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for Vec<crate::api::crash::NeoRFCrashFinding> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::api::crash::NeoRFCrashFinding>::sse_decode(deserializer));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for Vec<crate::api::crash::NeoRFCrashSource> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::api::crash::NeoRFCrashSource>::sse_decode(deserializer));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for Vec<crate::api::crash::NeoRFCrashSuspect> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::api::crash::NeoRFCrashSuspect>::sse_decode(deserializer));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for Vec<crate::api::types::NeoRFLoaderBuild> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::api::types::NeoRFLoaderBuild>::sse_decode(deserializer));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for Vec<crate::api::types::NeoRFPlayerSampleView> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::api::types::NeoRFPlayerSampleView>::sse_decode(
-                deserializer,
-            ));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for Vec<u8> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<u8>::sse_decode(deserializer));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for Vec<crate::api::types::NeoRFProfileView> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::api::types::NeoRFProfileView>::sse_decode(deserializer));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for Vec<(String, String)> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<(String, String)>::sse_decode(deserializer));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for Vec<crate::api::types::NeoRFSkinView> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::api::types::NeoRFSkinView>::sse_decode(deserializer));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for Vec<crate::api::types::NeoRFVersionSummary> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::api::types::NeoRFVersionSummary>::sse_decode(
-                deserializer,
-            ));
-        }
-        return ans_;
     }
 }
 
@@ -2703,6 +3084,127 @@ impl SseDecode for crate::api::types::NeoRFLoaderKindView {
             3 => crate::api::types::NeoRFLoaderKindView::LegacyFabric,
             4 => crate::api::types::NeoRFLoaderKindView::Quilt,
             _ => unreachable!("Invalid variant for NeoRFLoaderKindView: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::types::NeoRFProcessStatusView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_running = <bool>::sse_decode(deserializer);
+        let mut var_exitCode = <Option<i32>>::sse_decode(deserializer);
+        let mut var_stopping = <bool>::sse_decode(deserializer);
+        let mut var_starting = <bool>::sse_decode(deserializer);
+        let mut var_exitReason = <Option<String>>::sse_decode(deserializer);
+        let mut var_message = <Option<String>>::sse_decode(deserializer);
+        let mut var_pid = <Option<u32>>::sse_decode(deserializer);
+        let mut var_instanceId = <Option<String>>::sse_decode(deserializer);
+        let mut var_stage = <Option<String>>::sse_decode(deserializer);
+        let mut var_logPath = <Option<String>>::sse_decode(deserializer);
+        return crate::api::types::NeoRFProcessStatusView {
+            running: var_running,
+            exit_code: var_exitCode,
+            stopping: var_stopping,
+            starting: var_starting,
+            exit_reason: var_exitReason,
+            message: var_message,
+            pid: var_pid,
+            instance_id: var_instanceId,
+            stage: var_stage,
+            log_path: var_logPath,
+        };
+    }
+}
+
+impl SseDecode for crate::api::types::NeoRFProfileView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <String>::sse_decode(deserializer);
+        let mut var_name = <String>::sse_decode(deserializer);
+        return crate::api::types::NeoRFProfileView {
+            id: var_id,
+            name: var_name,
+        };
+    }
+}
+
+impl SseDecode for crate::api::types::NeoRFSkinView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <Option<String>>::sse_decode(deserializer);
+        let mut var_state = <Option<String>>::sse_decode(deserializer);
+        let mut var_url = <String>::sse_decode(deserializer);
+        let mut var_variant = <Option<String>>::sse_decode(deserializer);
+        let mut var_alias = <Option<String>>::sse_decode(deserializer);
+        return crate::api::types::NeoRFSkinView {
+            id: var_id,
+            state: var_state,
+            url: var_url,
+            variant: var_variant,
+            alias: var_alias,
+        };
+    }
+}
+
+impl SseDecode for crate::api::types::NeoRFVersionDetail {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <String>::sse_decode(deserializer);
+        let mut var_kind = <String>::sse_decode(deserializer);
+        let mut var_mainClass = <String>::sse_decode(deserializer);
+        let mut var_inheritsFrom = <Option<String>>::sse_decode(deserializer);
+        let mut var_assetIndexId = <Option<String>>::sse_decode(deserializer);
+        let mut var_assets = <Option<String>>::sse_decode(deserializer);
+        let mut var_javaComponent = <Option<String>>::sse_decode(deserializer);
+        let mut var_javaMajorVersion = <Option<u32>>::sse_decode(deserializer);
+        let mut var_isOld = <bool>::sse_decode(deserializer);
+        let mut var_libraryCount = <usize>::sse_decode(deserializer);
+        let mut var_raw = <String>::sse_decode(deserializer);
+        return crate::api::types::NeoRFVersionDetail {
+            id: var_id,
+            kind: var_kind,
+            main_class: var_mainClass,
+            inherits_from: var_inheritsFrom,
+            asset_index_id: var_assetIndexId,
+            assets: var_assets,
+            java_component: var_javaComponent,
+            java_major_version: var_javaMajorVersion,
+            is_old: var_isOld,
+            library_count: var_libraryCount,
+            raw: var_raw,
+        };
+    }
+}
+
+impl SseDecode for crate::api::types::NeoRFVersionManifestView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_latestRelease = <String>::sse_decode(deserializer);
+        let mut var_latestSnapshot = <String>::sse_decode(deserializer);
+        let mut var_versions =
+            <Vec<crate::api::types::NeoRFVersionSummary>>::sse_decode(deserializer);
+        return crate::api::types::NeoRFVersionManifestView {
+            latest_release: var_latestRelease,
+            latest_snapshot: var_latestSnapshot,
+            versions: var_versions,
+        };
+    }
+}
+
+impl SseDecode for crate::api::types::NeoRFVersionSummary {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <String>::sse_decode(deserializer);
+        let mut var_kind = <String>::sse_decode(deserializer);
+        let mut var_releaseTime = <String>::sse_decode(deserializer);
+        let mut var_url = <String>::sse_decode(deserializer);
+        let mut var_sha1 = <Option<String>>::sse_decode(deserializer);
+        return crate::api::types::NeoRFVersionSummary {
+            id: var_id,
+            kind: var_kind,
+            release_time: var_releaseTime,
+            url: var_url,
+            sha1: var_sha1,
         };
     }
 }
@@ -2751,17 +3253,6 @@ impl SseDecode for Option<i32> {
     }
 }
 
-impl SseDecode for Option<i64> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        if (<bool>::sse_decode(deserializer)) {
-            return Some(<i64>::sse_decode(deserializer));
-        } else {
-            return None;
-        }
-    }
-}
-
 impl SseDecode for Option<crate::api::types::NeoRFLoaderKindView> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2797,117 +3288,12 @@ impl SseDecode for Option<u64> {
     }
 }
 
-impl SseDecode for crate::api::types::NeoRFPlayerSampleView {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_name = <String>::sse_decode(deserializer);
-        let mut var_id = <String>::sse_decode(deserializer);
-        return crate::api::types::NeoRFPlayerSampleView {
-            name: var_name,
-            id: var_id,
-        };
-    }
-}
-
-impl SseDecode for crate::api::types::NeoRFProcessStatusView {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_running = <bool>::sse_decode(deserializer);
-        let mut var_exitCode = <Option<i32>>::sse_decode(deserializer);
-        let mut var_stopping = <bool>::sse_decode(deserializer);
-        let mut var_starting = <bool>::sse_decode(deserializer);
-        let mut var_exitReason = <Option<String>>::sse_decode(deserializer);
-        let mut var_message = <Option<String>>::sse_decode(deserializer);
-        let mut var_pid = <Option<u32>>::sse_decode(deserializer);
-        let mut var_instanceId = <Option<String>>::sse_decode(deserializer);
-        let mut var_stage = <Option<String>>::sse_decode(deserializer);
-        let mut var_logPath = <Option<String>>::sse_decode(deserializer);
-        return crate::api::types::NeoRFProcessStatusView {
-            running: var_running,
-            exit_code: var_exitCode,
-            stopping: var_stopping,
-            starting: var_starting,
-            exit_reason: var_exitReason,
-            message: var_message,
-            pid: var_pid,
-            instance_id: var_instanceId,
-            stage: var_stage,
-            log_path: var_logPath,
-        };
-    }
-}
-
-impl SseDecode for crate::api::types::NeoRFProfileView {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_id = <String>::sse_decode(deserializer);
-        let mut var_name = <String>::sse_decode(deserializer);
-        return crate::api::types::NeoRFProfileView {
-            id: var_id,
-            name: var_name,
-        };
-    }
-}
-
 impl SseDecode for (String, String) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_field0 = <String>::sse_decode(deserializer);
         let mut var_field1 = <String>::sse_decode(deserializer);
         return (var_field0, var_field1);
-    }
-}
-
-impl SseDecode for crate::api::types::NeoRFServerStatusView {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_error = <bool>::sse_decode(deserializer);
-        let mut var_ms = <u64>::sse_decode(deserializer);
-        let mut var_version = <String>::sse_decode(deserializer);
-        let mut var_playersConnect = <u64>::sse_decode(deserializer);
-        let mut var_playersMax = <u64>::sse_decode(deserializer);
-        let mut var_protocol = <Option<i64>>::sse_decode(deserializer);
-        let mut var_description = <Option<String>>::sse_decode(deserializer);
-        let mut var_favicon = <Option<String>>::sse_decode(deserializer);
-        let mut var_players = <Vec<crate::api::types::NeoRFPlayerSampleView>>::sse_decode(deserializer);
-        let mut var_legacy = <bool>::sse_decode(deserializer);
-        return crate::api::types::NeoRFServerStatusView {
-            error: var_error,
-            ms: var_ms,
-            version: var_version,
-            players_connect: var_playersConnect,
-            players_max: var_playersMax,
-            protocol: var_protocol,
-            description: var_description,
-            favicon: var_favicon,
-            players: var_players,
-            legacy: var_legacy,
-        };
-    }
-}
-
-impl SseDecode for crate::api::types::NeoRFSkinView {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_id = <Option<String>>::sse_decode(deserializer);
-        let mut var_state = <Option<String>>::sse_decode(deserializer);
-        let mut var_url = <String>::sse_decode(deserializer);
-        let mut var_variant = <Option<String>>::sse_decode(deserializer);
-        let mut var_alias = <Option<String>>::sse_decode(deserializer);
-        return crate::api::types::NeoRFSkinView {
-            id: var_id,
-            state: var_state,
-            url: var_url,
-            variant: var_variant,
-            alias: var_alias,
-        };
-    }
-}
-
-impl SseDecode for u16 {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        deserializer.cursor.read_u16::<NativeEndian>().unwrap()
     }
 }
 
@@ -2944,66 +3330,6 @@ impl SseDecode for usize {
     }
 }
 
-impl SseDecode for crate::api::types::NeoRFVersionDetail {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_id = <String>::sse_decode(deserializer);
-        let mut var_kind = <String>::sse_decode(deserializer);
-        let mut var_mainClass = <String>::sse_decode(deserializer);
-        let mut var_inheritsFrom = <Option<String>>::sse_decode(deserializer);
-        let mut var_assetIndexId = <Option<String>>::sse_decode(deserializer);
-        let mut var_assets = <Option<String>>::sse_decode(deserializer);
-        let mut var_javaComponent = <Option<String>>::sse_decode(deserializer);
-        let mut var_javaMajorVersion = <Option<u32>>::sse_decode(deserializer);
-        let mut var_isOld = <bool>::sse_decode(deserializer);
-        let mut var_libraryCount = <usize>::sse_decode(deserializer);
-        let mut var_raw = <String>::sse_decode(deserializer);
-        return crate::api::types::NeoRFVersionDetail {
-            id: var_id,
-            kind: var_kind,
-            main_class: var_mainClass,
-            inherits_from: var_inheritsFrom,
-            asset_index_id: var_assetIndexId,
-            assets: var_assets,
-            java_component: var_javaComponent,
-            java_major_version: var_javaMajorVersion,
-            is_old: var_isOld,
-            library_count: var_libraryCount,
-            raw: var_raw,
-        };
-    }
-}
-
-impl SseDecode for crate::api::types::NeoRFVersionManifestView {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_latestRelease = <String>::sse_decode(deserializer);
-        let mut var_latestSnapshot = <String>::sse_decode(deserializer);
-        let mut var_versions = <Vec<crate::api::types::NeoRFVersionSummary>>::sse_decode(deserializer);
-        return crate::api::types::NeoRFVersionManifestView {
-            latest_release: var_latestRelease,
-            latest_snapshot: var_latestSnapshot,
-            versions: var_versions,
-        };
-    }
-}
-
-impl SseDecode for crate::api::types::NeoRFVersionSummary {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_id = <String>::sse_decode(deserializer);
-        let mut var_kind = <String>::sse_decode(deserializer);
-        let mut var_url = <String>::sse_decode(deserializer);
-        let mut var_sha1 = <Option<String>>::sse_decode(deserializer);
-        return crate::api::types::NeoRFVersionSummary {
-            id: var_id,
-            kind: var_kind,
-            url: var_url,
-            sha1: var_sha1,
-        };
-    }
-}
-
 fn pde_ffi_dispatcher_primary_impl(
     func_id: i32,
     port: flutter_rust_bridge::for_generated::MessagePort,
@@ -3013,150 +3339,268 @@ fn pde_ffi_dispatcher_primary_impl(
 ) {
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
     match func_id {
-        1 => wire__crate__api__accounts__account_forget_impl(port, ptr, rust_vec_len, data_len),
-        2 => wire__crate__api__accounts__account_from_json_impl(port, ptr, rust_vec_len, data_len),
-        3 => wire__crate__api__accounts__account_is_expired_impl(port, ptr, rust_vec_len, data_len),
-        4 => {
-            wire__crate__api__accounts__account_is_game_pass_impl(port, ptr, rust_vec_len, data_len)
+        1 => wire__crate__api__types__neo_rf_loader_kind_view_name_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        2 => {
+            wire__crate__api__accounts__neorf_account_forget_impl(port, ptr, rust_vec_len, data_len)
         }
-        5 => wire__crate__api__accounts__account_prepare_launch_impl(
+        3 => wire__crate__api__accounts__neorf_account_from_json_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        6 => wire__crate__api__accounts__account_refresh_impl(port, ptr, rust_vec_len, data_len),
-        7 => wire__crate__api__accounts__account_refresh_profile_impl(
+        4 => wire__crate__api__accounts__neorf_account_is_expired_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        8 => wire__crate__api__crash__analyze_game_crash_impl(port, ptr, rust_vec_len, data_len),
-        9 => wire__crate__api__accounts__authlib_discover_server_impl(
+        5 => wire__crate__api__accounts__neorf_account_is_game_pass_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        10 => wire__crate__api__accounts__authlib_login_impl(port, ptr, rust_vec_len, data_len),
-        11 => wire__crate__api__accounts__authlib_select_profile_impl(
+        6 => wire__crate__api__accounts__neorf_account_prepare_launch_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        12 => wire__crate__api__accounts__authlib_signout_impl(port, ptr, rust_vec_len, data_len),
-        13 => wire__crate__api__accounts__authlib_validate_impl(port, ptr, rust_vec_len, data_len),
-        14 => wire__crate__api__launch__build_command_line_impl(port, ptr, rust_vec_len, data_len),
-        15 => {
-            wire__crate__api__launch__cancel_download_task_impl(port, ptr, rust_vec_len, data_len)
+        7 => wire__crate__api__accounts__neorf_account_refresh_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        8 => wire__crate__api__accounts__neorf_account_refresh_profile_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        9 => wire__crate__api__crash__neorf_analyze_game_crash_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        10 => wire__crate__api__accounts__neorf_authlib_discover_server_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        11 => {
+            wire__crate__api__accounts__neorf_authlib_login_impl(port, ptr, rust_vec_len, data_len)
         }
-        16 => wire__crate__api__status__core_version_impl(port, ptr, rust_vec_len, data_len),
-        17 => wire__crate__api__instances__delete_instance_impl(port, ptr, rust_vec_len, data_len),
-        18 => wire__crate__api__status__neorf_probe_impl(port, ptr, rust_vec_len, data_len),
-        19 => wire__crate__api__versions__fetch_fabric_loader_versions_impl(
+        12 => wire__crate__api__accounts__neorf_authlib_select_profile_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        20 => {
-            wire__crate__api__versions__fetch_forge_builds_impl(port, ptr, rust_vec_len, data_len)
+        13 => wire__crate__api__accounts__neorf_authlib_signout_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        14 => wire__crate__api__accounts__neorf_authlib_validate_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        15 => wire__crate__api__launch__neorf_build_command_line_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        16 => wire__crate__api__launch__neorf_cancel_download_task_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        17 => wire__crate__api__status__neorf_core_version_impl(port, ptr, rust_vec_len, data_len),
+        18 => wire__crate__api__instances__neorf_delete_instance_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        19 => wire__crate__api__versions__neorf_fetch_fabric_loader_versions_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        20 => wire__crate__api__versions__neorf_fetch_forge_builds_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        21 => wire__crate__api__versions__neorf_fetch_forge_promotions_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        22 => wire__crate__api__versions__neorf_fetch_neoforge_legacy_versions_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        23 => wire__crate__api__versions__neorf_fetch_neoforge_versions_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        24 => wire__crate__api__versions__neorf_fetch_version_detail_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        25 => wire__crate__api__versions__neorf_fetch_version_manifest_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        26 => wire__crate__api__launch__neorf_game_logs_impl(port, ptr, rust_vec_len, data_len),
+        27 => wire__crate__api__launch__neorf_game_process_status_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        28 => {
+            wire__crate__api__content__neorf_install_content_impl(port, ptr, rust_vec_len, data_len)
         }
-        21 => wire__crate__api__versions__fetch_forge_promotions_impl(
+        29 => wire__crate__api__content__neorf_install_content_stream_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        22 => wire__crate__api__versions__fetch_neoforge_legacy_versions_impl(
+        30 => wire__crate__api__content__neorf_install_curseforge_content_stream_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        23 => wire__crate__api__versions__fetch_neoforge_versions_impl(
+        31 => wire__crate__api__instances__neorf_instance_disk_usage_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        24 => {
-            wire__crate__api__versions__fetch_version_detail_impl(port, ptr, rust_vec_len, data_len)
+        32 => wire__crate__api__launch__neorf_launch_game_impl(port, ptr, rust_vec_len, data_len),
+        33 => wire__crate__api__launch__neorf_launch_game_stream_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        34 => wire__crate__api__content__neorf_list_content_versions_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        35 => wire__crate__api__content__neorf_list_content_versions_ext_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        36 => wire__crate__api__accounts__neorf_microsoft_authorize_request_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        37 => wire__crate__api__accounts__neorf_microsoft_begin_login_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        38 => wire__crate__api__accounts__neorf_microsoft_complete_login_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        39 => wire__crate__api__accounts__neorf_microsoft_login_with_redirect_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        40 => wire__crate__api__accounts__neorf_microsoft_wait_for_login_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        41 => wire__crate__api__versions__neorf_neoforge_minecraft_version_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        42 => wire__crate__api__accounts__neorf_offline_account_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        43 => wire__crate__api__status__neorf_platform_info_impl(port, ptr, rust_vec_len, data_len),
+        44 => {
+            wire__crate__api__launch__neorf_prepare_install_impl(port, ptr, rust_vec_len, data_len)
         }
-        25 => wire__crate__api__versions__fetch_version_manifest_impl(
+        45 => wire__crate__api__launch__neorf_prepare_install_stream_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        26 => wire__crate__api__launch__game_logs_impl(port, ptr, rust_vec_len, data_len),
-        27 => wire__crate__api__launch__game_process_status_impl(port, ptr, rust_vec_len, data_len),
-        28 => wire__crate__api__content__install_content_impl(port, ptr, rust_vec_len, data_len),
-        29 => {
-            wire__crate__api__instances__instance_disk_usage_impl(port, ptr, rust_vec_len, data_len)
+        46 => wire__crate__api__status__neorf_probe_impl(port, ptr, rust_vec_len, data_len),
+        47 => wire__crate__api__accounts__neorf_protect_accounts_payload_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        48 => {
+            wire__crate__api__content__neorf_search_content_impl(port, ptr, rust_vec_len, data_len)
         }
-        30 => wire__crate__api__launch__launch_game_impl(port, ptr, rust_vec_len, data_len),
-        31 => {
-            wire__crate__api__content__list_content_versions_impl(port, ptr, rust_vec_len, data_len)
-        }
-        32 => {
-            wire__crate__api__types__loader_kind_view_name_impl(port, ptr, rust_vec_len, data_len)
-        }
-        33 => wire__crate__api__accounts__microsoft_authorize_request_impl(
+        49 => wire__crate__api__content__neorf_search_content_ext_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        34 => wire__crate__api__accounts__microsoft_begin_login_impl(
+        50 => wire__crate__api__launch__neorf_start_download_task_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        35 => wire__crate__api__accounts__microsoft_complete_login_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        36 => wire__crate__api__accounts__microsoft_login_with_redirect_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        37 => wire__crate__api__accounts__microsoft_wait_for_login_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        38 => wire__crate__api__versions__neoforge_minecraft_version_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        39 => wire__crate__api__accounts__offline_account_impl(port, ptr, rust_vec_len, data_len),
-        40 => wire__crate__api__status__ping_server_impl(port, ptr, rust_vec_len, data_len),
-        41 => {
-            wire__crate__api__status__ping_server_blocking_impl(port, ptr, rust_vec_len, data_len)
-        }
-        42 => wire__crate__api__status__platform_info_impl(port, ptr, rust_vec_len, data_len),
-        43 => wire__crate__api__launch__prepare_install_impl(port, ptr, rust_vec_len, data_len),
-        44 => wire__crate__api__accounts__protect_accounts_payload_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        45 => wire__crate__api__content__search_content_impl(port, ptr, rust_vec_len, data_len),
-        46 => wire__crate__api__launch__start_download_task_impl(port, ptr, rust_vec_len, data_len),
-        47 => wire__crate__api__launch__stop_game_impl(port, ptr, rust_vec_len, data_len),
-        48 => wire__crate__api__accounts__unprotect_accounts_payload_impl(
+        51 => wire__crate__api__launch__neorf_stop_game_impl(port, ptr, rust_vec_len, data_len),
+        52 => wire__crate__api__accounts__neorf_unprotect_accounts_payload_impl(
             port,
             ptr,
             rust_vec_len,
@@ -3320,7 +3764,10 @@ impl flutter_rust_bridge::IntoDart for crate::api::types::NeoRFCapeView {
         .into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::types::NeoRFCapeView {}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::types::NeoRFCapeView
+{
+}
 impl flutter_rust_bridge::IntoIntoDart<crate::api::types::NeoRFCapeView>
     for crate::api::types::NeoRFCapeView
 {
@@ -3455,6 +3902,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::content::NeoRFContentProject 
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
             self.id.into_into_dart().into_dart(),
+            self.source.into_into_dart().into_dart(),
             self.slug.into_into_dart().into_dart(),
             self.title.into_into_dart().into_dart(),
             self.localized_title.into_into_dart().into_dart(),
@@ -3500,6 +3948,57 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::content::NeoRFContentSearchPa
     for crate::api::content::NeoRFContentSearchPage
 {
     fn into_into_dart(self) -> crate::api::content::NeoRFContentSearchPage {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::content::NeoRFContentSource {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Modrinth => 0.into_dart(),
+            Self::CurseForge => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::content::NeoRFContentSource
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::content::NeoRFContentSource>
+    for crate::api::content::NeoRFContentSource
+{
+    fn into_into_dart(self) -> crate::api::content::NeoRFContentSource {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::content::NeoRFContentStreamEvent {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            crate::api::content::NeoRFContentStreamEvent::Event { event } => {
+                [0.into_dart(), event.into_into_dart().into_dart()].into_dart()
+            }
+            crate::api::content::NeoRFContentStreamEvent::Completed { result } => {
+                [1.into_dart(), result.into_into_dart().into_dart()].into_dart()
+            }
+            crate::api::content::NeoRFContentStreamEvent::Failed { message } => {
+                [2.into_dart(), message.into_into_dart().into_dart()].into_dart()
+            }
+            _ => {
+                unimplemented!("");
+            }
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::content::NeoRFContentStreamEvent
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::content::NeoRFContentStreamEvent>
+    for crate::api::content::NeoRFContentStreamEvent
+{
+    fn into_into_dart(self) -> crate::api::content::NeoRFContentStreamEvent {
         self
     }
 }
@@ -3699,6 +4198,36 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::types::NeoRFGameLogPage>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::launch::NeoRFInstallerStreamEvent {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            crate::api::launch::NeoRFInstallerStreamEvent::Event { event } => {
+                [0.into_dart(), event.into_into_dart().into_dart()].into_dart()
+            }
+            crate::api::launch::NeoRFInstallerStreamEvent::Completed { message } => {
+                [1.into_dart(), message.into_into_dart().into_dart()].into_dart()
+            }
+            crate::api::launch::NeoRFInstallerStreamEvent::Failed { message } => {
+                [2.into_dart(), message.into_into_dart().into_dart()].into_dart()
+            }
+            _ => {
+                unimplemented!("");
+            }
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::launch::NeoRFInstallerStreamEvent
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::launch::NeoRFInstallerStreamEvent>
+    for crate::api::launch::NeoRFInstallerStreamEvent
+{
+    fn into_into_dart(self) -> crate::api::launch::NeoRFInstallerStreamEvent {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::instances::NeoRFInstanceDeleteResult {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -3861,6 +4390,36 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::types::NeoRFLaunchOptionsView
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::launch::NeoRFLaunchStreamEvent {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            crate::api::launch::NeoRFLaunchStreamEvent::Event { event } => {
+                [0.into_dart(), event.into_into_dart().into_dart()].into_dart()
+            }
+            crate::api::launch::NeoRFLaunchStreamEvent::Completed { handle } => {
+                [1.into_dart(), handle.into_into_dart().into_dart()].into_dart()
+            }
+            crate::api::launch::NeoRFLaunchStreamEvent::Failed { message } => {
+                [2.into_dart(), message.into_into_dart().into_dart()].into_dart()
+            }
+            _ => {
+                unimplemented!("");
+            }
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::launch::NeoRFLaunchStreamEvent
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::launch::NeoRFLaunchStreamEvent>
+    for crate::api::launch::NeoRFLaunchStreamEvent
+{
+    fn into_into_dart(self) -> crate::api::launch::NeoRFLaunchStreamEvent {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::types::NeoRFLoaderBuild {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -3902,27 +4461,6 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::types::NeoRFLoaderKindView>
     for crate::api::types::NeoRFLoaderKindView
 {
     fn into_into_dart(self) -> crate::api::types::NeoRFLoaderKindView {
-        self
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::api::types::NeoRFPlayerSampleView {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.name.into_into_dart().into_dart(),
-            self.id.into_into_dart().into_dart(),
-        ]
-        .into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::types::NeoRFPlayerSampleView
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::types::NeoRFPlayerSampleView>
-    for crate::api::types::NeoRFPlayerSampleView
-{
-    fn into_into_dart(self) -> crate::api::types::NeoRFPlayerSampleView {
         self
     }
 }
@@ -3977,35 +4515,6 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::types::NeoRFProfileView>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::api::types::NeoRFServerStatusView {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.error.into_into_dart().into_dart(),
-            self.ms.into_into_dart().into_dart(),
-            self.version.into_into_dart().into_dart(),
-            self.players_connect.into_into_dart().into_dart(),
-            self.players_max.into_into_dart().into_dart(),
-            self.protocol.into_into_dart().into_dart(),
-            self.description.into_into_dart().into_dart(),
-            self.favicon.into_into_dart().into_dart(),
-            self.players.into_into_dart().into_dart(),
-            self.legacy.into_into_dart().into_dart(),
-        ]
-        .into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::types::NeoRFServerStatusView
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::types::NeoRFServerStatusView>
-    for crate::api::types::NeoRFServerStatusView
-{
-    fn into_into_dart(self) -> crate::api::types::NeoRFServerStatusView {
-        self
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::types::NeoRFSkinView {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -4018,7 +4527,10 @@ impl flutter_rust_bridge::IntoDart for crate::api::types::NeoRFSkinView {
         .into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::types::NeoRFSkinView {}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::types::NeoRFSkinView
+{
+}
 impl flutter_rust_bridge::IntoIntoDart<crate::api::types::NeoRFSkinView>
     for crate::api::types::NeoRFSkinView
 {
@@ -4084,6 +4596,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::types::NeoRFVersionSummary {
         [
             self.id.into_into_dart().into_dart(),
             self.kind.into_into_dart().into_dart(),
+            self.release_time.into_into_dart().into_dart(),
             self.url.into_into_dart().into_dart(),
             self.sha1.into_into_dart().into_dart(),
         ]
@@ -4110,7 +4623,46 @@ impl SseEncode for flutter_rust_bridge::for_generated::anyhow::Error {
 }
 
 impl SseEncode
-    for StreamSink<crate::api::types::NeoRFLaunchEventView, flutter_rust_bridge::for_generated::SseCodec>
+    for StreamSink<
+        crate::api::content::NeoRFContentStreamEvent,
+        flutter_rust_bridge::for_generated::SseCodec,
+    >
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        unimplemented!("")
+    }
+}
+
+impl SseEncode
+    for StreamSink<
+        crate::api::launch::NeoRFInstallerStreamEvent,
+        flutter_rust_bridge::for_generated::SseCodec,
+    >
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        unimplemented!("")
+    }
+}
+
+impl SseEncode
+    for StreamSink<
+        crate::api::types::NeoRFLaunchEventView,
+        flutter_rust_bridge::for_generated::SseCodec,
+    >
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        unimplemented!("")
+    }
+}
+
+impl SseEncode
+    for StreamSink<
+        crate::api::launch::NeoRFLaunchStreamEvent,
+        flutter_rust_bridge::for_generated::SseCodec,
+    >
 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -4122,6 +4674,177 @@ impl SseEncode for String {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <Vec<u8>>::sse_encode(self.into_bytes(), serializer);
+    }
+}
+
+impl SseEncode for bool {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        serializer.cursor.write_u8(self as _).unwrap();
+    }
+}
+
+impl SseEncode for f64 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        serializer.cursor.write_f64::<NativeEndian>(self).unwrap();
+    }
+}
+
+impl SseEncode for i32 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        serializer.cursor.write_i32::<NativeEndian>(self).unwrap();
+    }
+}
+
+impl SseEncode for Vec<String> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <String>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::types::NeoRFCapeView> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::types::NeoRFCapeView>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::content::NeoRFContentDependency> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::content::NeoRFContentDependency>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::content::NeoRFContentDownloadFile> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::content::NeoRFContentDownloadFile>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::content::NeoRFContentProject> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::content::NeoRFContentProject>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::content::NeoRFContentVersionInfo> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::content::NeoRFContentVersionInfo>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::crash::NeoRFCrashFinding> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::crash::NeoRFCrashFinding>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::crash::NeoRFCrashSource> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::crash::NeoRFCrashSource>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::crash::NeoRFCrashSuspect> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::crash::NeoRFCrashSuspect>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::types::NeoRFLoaderBuild> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::types::NeoRFLoaderBuild>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::types::NeoRFProfileView> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::types::NeoRFProfileView>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::types::NeoRFSkinView> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::types::NeoRFSkinView>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::types::NeoRFVersionSummary> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::types::NeoRFVersionSummary>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<u8> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <u8>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<(String, String)> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <(String, String)>::sse_encode(item, serializer);
+        }
     }
 }
 
@@ -4204,13 +4927,6 @@ impl SseEncode for crate::api::accounts::NeoRFAuthorizeRequestView {
     }
 }
 
-impl SseEncode for bool {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        serializer.cursor.write_u8(self as _).unwrap();
-    }
-}
-
 impl SseEncode for crate::api::types::NeoRFCapeView {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -4290,6 +5006,7 @@ impl SseEncode for crate::api::content::NeoRFContentProject {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.id, serializer);
+        <crate::api::content::NeoRFContentSource>::sse_encode(self.source, serializer);
         <String>::sse_encode(self.slug, serializer);
         <String>::sse_encode(self.title, serializer);
         <Option<String>>::sse_encode(self.localized_title, serializer);
@@ -4313,6 +5030,45 @@ impl SseEncode for crate::api::content::NeoRFContentSearchPage {
     }
 }
 
+impl SseEncode for crate::api::content::NeoRFContentSource {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::content::NeoRFContentSource::Modrinth => 0,
+                crate::api::content::NeoRFContentSource::CurseForge => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::content::NeoRFContentStreamEvent {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        match self {
+            crate::api::content::NeoRFContentStreamEvent::Event { event } => {
+                <i32>::sse_encode(0, serializer);
+                <crate::api::types::NeoRFLaunchEventView>::sse_encode(event, serializer);
+            }
+            crate::api::content::NeoRFContentStreamEvent::Completed { result } => {
+                <i32>::sse_encode(1, serializer);
+                <crate::api::content::NeoRFContentInstallResult>::sse_encode(result, serializer);
+            }
+            crate::api::content::NeoRFContentStreamEvent::Failed { message } => {
+                <i32>::sse_encode(2, serializer);
+                <String>::sse_encode(message, serializer);
+            }
+            _ => {
+                unimplemented!("");
+            }
+        }
+    }
+}
+
 impl SseEncode for crate::api::content::NeoRFContentVersionInfo {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -4326,7 +5082,10 @@ impl SseEncode for crate::api::content::NeoRFContentVersionInfo {
         <u64>::sse_encode(self.downloads, serializer);
         <String>::sse_encode(self.date_published, serializer);
         <Vec<crate::api::content::NeoRFContentDownloadFile>>::sse_encode(self.files, serializer);
-        <Vec<crate::api::content::NeoRFContentDependency>>::sse_encode(self.dependencies, serializer);
+        <Vec<crate::api::content::NeoRFContentDependency>>::sse_encode(
+            self.dependencies,
+            serializer,
+        );
     }
 }
 
@@ -4394,13 +5153,6 @@ impl SseEncode for crate::api::types::NeoRFDeviceCodeInfo {
     }
 }
 
-impl SseEncode for f64 {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        serializer.cursor.write_f64::<NativeEndian>(self).unwrap();
-    }
-}
-
 impl SseEncode for crate::api::types::NeoRFGameLogPage {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -4411,17 +5163,26 @@ impl SseEncode for crate::api::types::NeoRFGameLogPage {
     }
 }
 
-impl SseEncode for i32 {
+impl SseEncode for crate::api::launch::NeoRFInstallerStreamEvent {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        serializer.cursor.write_i32::<NativeEndian>(self).unwrap();
-    }
-}
-
-impl SseEncode for i64 {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        serializer.cursor.write_i64::<NativeEndian>(self).unwrap();
+        match self {
+            crate::api::launch::NeoRFInstallerStreamEvent::Event { event } => {
+                <i32>::sse_encode(0, serializer);
+                <crate::api::types::NeoRFLaunchEventView>::sse_encode(event, serializer);
+            }
+            crate::api::launch::NeoRFInstallerStreamEvent::Completed { message } => {
+                <i32>::sse_encode(1, serializer);
+                <String>::sse_encode(message, serializer);
+            }
+            crate::api::launch::NeoRFInstallerStreamEvent::Failed { message } => {
+                <i32>::sse_encode(2, serializer);
+                <String>::sse_encode(message, serializer);
+            }
+            _ => {
+                unimplemented!("");
+            }
+        }
     }
 }
 
@@ -4542,162 +5303,25 @@ impl SseEncode for crate::api::types::NeoRFLaunchOptionsView {
     }
 }
 
-impl SseEncode for Vec<String> {
+impl SseEncode for crate::api::launch::NeoRFLaunchStreamEvent {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <String>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for Vec<crate::api::types::NeoRFCapeView> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::api::types::NeoRFCapeView>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for Vec<crate::api::content::NeoRFContentDependency> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::api::content::NeoRFContentDependency>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for Vec<crate::api::content::NeoRFContentDownloadFile> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::api::content::NeoRFContentDownloadFile>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for Vec<crate::api::content::NeoRFContentProject> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::api::content::NeoRFContentProject>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for Vec<crate::api::content::NeoRFContentVersionInfo> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::api::content::NeoRFContentVersionInfo>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for Vec<crate::api::crash::NeoRFCrashFinding> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::api::crash::NeoRFCrashFinding>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for Vec<crate::api::crash::NeoRFCrashSource> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::api::crash::NeoRFCrashSource>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for Vec<crate::api::crash::NeoRFCrashSuspect> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::api::crash::NeoRFCrashSuspect>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for Vec<crate::api::types::NeoRFLoaderBuild> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::api::types::NeoRFLoaderBuild>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for Vec<crate::api::types::NeoRFPlayerSampleView> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::api::types::NeoRFPlayerSampleView>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for Vec<u8> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <u8>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for Vec<crate::api::types::NeoRFProfileView> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::api::types::NeoRFProfileView>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for Vec<(String, String)> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <(String, String)>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for Vec<crate::api::types::NeoRFSkinView> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::api::types::NeoRFSkinView>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for Vec<crate::api::types::NeoRFVersionSummary> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::api::types::NeoRFVersionSummary>::sse_encode(item, serializer);
+        match self {
+            crate::api::launch::NeoRFLaunchStreamEvent::Event { event } => {
+                <i32>::sse_encode(0, serializer);
+                <crate::api::types::NeoRFLaunchEventView>::sse_encode(event, serializer);
+            }
+            crate::api::launch::NeoRFLaunchStreamEvent::Completed { handle } => {
+                <i32>::sse_encode(1, serializer);
+                <crate::api::types::NeoRFLaunchHandleView>::sse_encode(handle, serializer);
+            }
+            crate::api::launch::NeoRFLaunchStreamEvent::Failed { message } => {
+                <i32>::sse_encode(2, serializer);
+                <String>::sse_encode(message, serializer);
+            }
+            _ => {
+                unimplemented!("");
+            }
         }
     }
 }
@@ -4726,6 +5350,78 @@ impl SseEncode for crate::api::types::NeoRFLoaderKindView {
             },
             serializer,
         );
+    }
+}
+
+impl SseEncode for crate::api::types::NeoRFProcessStatusView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.running, serializer);
+        <Option<i32>>::sse_encode(self.exit_code, serializer);
+        <bool>::sse_encode(self.stopping, serializer);
+        <bool>::sse_encode(self.starting, serializer);
+        <Option<String>>::sse_encode(self.exit_reason, serializer);
+        <Option<String>>::sse_encode(self.message, serializer);
+        <Option<u32>>::sse_encode(self.pid, serializer);
+        <Option<String>>::sse_encode(self.instance_id, serializer);
+        <Option<String>>::sse_encode(self.stage, serializer);
+        <Option<String>>::sse_encode(self.log_path, serializer);
+    }
+}
+
+impl SseEncode for crate::api::types::NeoRFProfileView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.id, serializer);
+        <String>::sse_encode(self.name, serializer);
+    }
+}
+
+impl SseEncode for crate::api::types::NeoRFSkinView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Option<String>>::sse_encode(self.id, serializer);
+        <Option<String>>::sse_encode(self.state, serializer);
+        <String>::sse_encode(self.url, serializer);
+        <Option<String>>::sse_encode(self.variant, serializer);
+        <Option<String>>::sse_encode(self.alias, serializer);
+    }
+}
+
+impl SseEncode for crate::api::types::NeoRFVersionDetail {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.id, serializer);
+        <String>::sse_encode(self.kind, serializer);
+        <String>::sse_encode(self.main_class, serializer);
+        <Option<String>>::sse_encode(self.inherits_from, serializer);
+        <Option<String>>::sse_encode(self.asset_index_id, serializer);
+        <Option<String>>::sse_encode(self.assets, serializer);
+        <Option<String>>::sse_encode(self.java_component, serializer);
+        <Option<u32>>::sse_encode(self.java_major_version, serializer);
+        <bool>::sse_encode(self.is_old, serializer);
+        <usize>::sse_encode(self.library_count, serializer);
+        <String>::sse_encode(self.raw, serializer);
+    }
+}
+
+impl SseEncode for crate::api::types::NeoRFVersionManifestView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.latest_release, serializer);
+        <String>::sse_encode(self.latest_snapshot, serializer);
+        <Vec<crate::api::types::NeoRFVersionSummary>>::sse_encode(self.versions, serializer);
+    }
+}
+
+impl SseEncode for crate::api::types::NeoRFVersionSummary {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.id, serializer);
+        <String>::sse_encode(self.kind, serializer);
+        <String>::sse_encode(self.release_time, serializer);
+        <String>::sse_encode(self.url, serializer);
+        <Option<String>>::sse_encode(self.sha1, serializer);
     }
 }
 
@@ -4769,16 +5465,6 @@ impl SseEncode for Option<i32> {
     }
 }
 
-impl SseEncode for Option<i64> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <bool>::sse_encode(self.is_some(), serializer);
-        if let Some(value) = self {
-            <i64>::sse_encode(value, serializer);
-        }
-    }
-}
-
 impl SseEncode for Option<crate::api::types::NeoRFLoaderKindView> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -4809,77 +5495,11 @@ impl SseEncode for Option<u64> {
     }
 }
 
-impl SseEncode for crate::api::types::NeoRFPlayerSampleView {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <String>::sse_encode(self.name, serializer);
-        <String>::sse_encode(self.id, serializer);
-    }
-}
-
-impl SseEncode for crate::api::types::NeoRFProcessStatusView {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <bool>::sse_encode(self.running, serializer);
-        <Option<i32>>::sse_encode(self.exit_code, serializer);
-        <bool>::sse_encode(self.stopping, serializer);
-        <bool>::sse_encode(self.starting, serializer);
-        <Option<String>>::sse_encode(self.exit_reason, serializer);
-        <Option<String>>::sse_encode(self.message, serializer);
-        <Option<u32>>::sse_encode(self.pid, serializer);
-        <Option<String>>::sse_encode(self.instance_id, serializer);
-        <Option<String>>::sse_encode(self.stage, serializer);
-        <Option<String>>::sse_encode(self.log_path, serializer);
-    }
-}
-
-impl SseEncode for crate::api::types::NeoRFProfileView {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <String>::sse_encode(self.id, serializer);
-        <String>::sse_encode(self.name, serializer);
-    }
-}
-
 impl SseEncode for (String, String) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.0, serializer);
         <String>::sse_encode(self.1, serializer);
-    }
-}
-
-impl SseEncode for crate::api::types::NeoRFServerStatusView {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <bool>::sse_encode(self.error, serializer);
-        <u64>::sse_encode(self.ms, serializer);
-        <String>::sse_encode(self.version, serializer);
-        <u64>::sse_encode(self.players_connect, serializer);
-        <u64>::sse_encode(self.players_max, serializer);
-        <Option<i64>>::sse_encode(self.protocol, serializer);
-        <Option<String>>::sse_encode(self.description, serializer);
-        <Option<String>>::sse_encode(self.favicon, serializer);
-        <Vec<crate::api::types::NeoRFPlayerSampleView>>::sse_encode(self.players, serializer);
-        <bool>::sse_encode(self.legacy, serializer);
-    }
-}
-
-impl SseEncode for crate::api::types::NeoRFSkinView {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <Option<String>>::sse_encode(self.id, serializer);
-        <Option<String>>::sse_encode(self.state, serializer);
-        <String>::sse_encode(self.url, serializer);
-        <Option<String>>::sse_encode(self.variant, serializer);
-        <Option<String>>::sse_encode(self.alias, serializer);
-    }
-}
-
-impl SseEncode for u16 {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        serializer.cursor.write_u16::<NativeEndian>(self).unwrap();
     }
 }
 
@@ -4916,42 +5536,6 @@ impl SseEncode for usize {
             .cursor
             .write_u64::<NativeEndian>(self as _)
             .unwrap();
-    }
-}
-
-impl SseEncode for crate::api::types::NeoRFVersionDetail {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <String>::sse_encode(self.id, serializer);
-        <String>::sse_encode(self.kind, serializer);
-        <String>::sse_encode(self.main_class, serializer);
-        <Option<String>>::sse_encode(self.inherits_from, serializer);
-        <Option<String>>::sse_encode(self.asset_index_id, serializer);
-        <Option<String>>::sse_encode(self.assets, serializer);
-        <Option<String>>::sse_encode(self.java_component, serializer);
-        <Option<u32>>::sse_encode(self.java_major_version, serializer);
-        <bool>::sse_encode(self.is_old, serializer);
-        <usize>::sse_encode(self.library_count, serializer);
-        <String>::sse_encode(self.raw, serializer);
-    }
-}
-
-impl SseEncode for crate::api::types::NeoRFVersionManifestView {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <String>::sse_encode(self.latest_release, serializer);
-        <String>::sse_encode(self.latest_snapshot, serializer);
-        <Vec<crate::api::types::NeoRFVersionSummary>>::sse_encode(self.versions, serializer);
-    }
-}
-
-impl SseEncode for crate::api::types::NeoRFVersionSummary {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <String>::sse_encode(self.id, serializer);
-        <String>::sse_encode(self.kind, serializer);
-        <String>::sse_encode(self.url, serializer);
-        <Option<String>>::sse_encode(self.sha1, serializer);
     }
 }
 

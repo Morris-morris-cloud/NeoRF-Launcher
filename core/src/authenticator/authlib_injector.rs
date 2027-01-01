@@ -6,12 +6,15 @@ use crate::network::NeoRFHttpClient;
 
 pub const NEORF_AUTHLIB_INJECTOR_VERSION: &str = "1.2.8";
 pub const NEORF_AUTHLIB_INJECTOR_BUILD: u32 = 56;
-pub const NEORF_AUTHLIB_INJECTOR_SHA256: &str = "9c7f4343e6c82034958ffb48c14a2cb0c85928be7283103ce17da00c6d5a7b10";
+pub const NEORF_AUTHLIB_INJECTOR_SHA256: &str =
+    "9c7f4343e6c82034958ffb48c14a2cb0c85928be7283103ce17da00c6d5a7b10";
 pub const NEORF_AUTHLIB_INJECTOR_FILENAME: &str = "authlib-injector-1.2.8.jar";
 const NEORF_MAX_BYTES: usize = 16 * 1024 * 1024;
 
 pub fn neorf_artifact_path(root: &Path) -> PathBuf {
-    root.join("runtime").join("authlib-injector").join(NEORF_AUTHLIB_INJECTOR_FILENAME)
+    root.join("runtime")
+        .join("authlib-injector")
+        .join(NEORF_AUTHLIB_INJECTOR_FILENAME)
 }
 
 pub async fn neorf_ensure_authlib_injector(root: &Path) -> Result<PathBuf, NeoRFError> {
@@ -78,7 +81,9 @@ mod tests {
         let root = Path::new("game");
         assert_eq!(
             neorf_artifact_path(root),
-            root.join("runtime").join("authlib-injector").join(NEORF_AUTHLIB_INJECTOR_FILENAME)
+            root.join("runtime")
+                .join("authlib-injector")
+                .join(NEORF_AUTHLIB_INJECTOR_FILENAME)
         );
     }
 

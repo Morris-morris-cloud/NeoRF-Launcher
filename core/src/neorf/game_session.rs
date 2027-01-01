@@ -72,7 +72,10 @@ impl NeoRFGameSnapshot {
         NeoRFProcessStatusView {
             running: self.state == NeoRFGameState::Running,
             stopping: self.state == NeoRFGameState::Stopping,
-            starting: matches!(self.state, NeoRFGameState::Preparing | NeoRFGameState::Starting),
+            starting: matches!(
+                self.state,
+                NeoRFGameState::Preparing | NeoRFGameState::Starting
+            ),
             exit_code: self.exit_code,
             exit_reason: self.exit_reason.clone(),
             message: self.message.clone(),

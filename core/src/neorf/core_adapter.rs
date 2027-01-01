@@ -1,4 +1,6 @@
-use crate::authenticator::{NeoRFAccount, NeoRFAccountType, NeoRFAuthenticator, NeoRFAuthlib, NeoRFAzAuth, NeoRFOwnership};
+use crate::authenticator::{
+    NeoRFAccount, NeoRFAccountType, NeoRFAuthenticator, NeoRFAuthlib, NeoRFAzAuth, NeoRFOwnership,
+};
 use crate::network::NeoRFHttpClient;
 use crate::providers::microsoft::NeoRFDeviceCode;
 

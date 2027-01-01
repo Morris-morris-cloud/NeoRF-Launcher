@@ -1,12 +1,13 @@
 use std::collections::HashMap;
 use std::sync::{Arc, LazyLock, Mutex};
 
-use base64::Engine;
 use crate::authenticator::{
-    NeoRFAccount, NeoRFAccountType, NeoRFAuthlibLoginOutcome, NeoRFAuthlibPendingSession, NeoRFOwnership, NeoRFYggdrasil,
+    NeoRFAccount, NeoRFAccountType, NeoRFAuthlibLoginOutcome, NeoRFAuthlibPendingSession,
+    NeoRFOwnership, NeoRFYggdrasil,
 };
 use crate::foundation::time;
 use crate::providers::authlib::{NeoRFAuthServer, NeoRFGameProfile, neorf_normalize_api_root};
+use base64::Engine;
 
 use super::types::*;
 use crate::neorf::core_adapter;
@@ -180,7 +181,9 @@ pub struct NeoRFDeviceCodeHandle {
     pub code_json: String,
 }
 
-pub async fn neorf_microsoft_begin_login(client_id: Option<String>) -> Result<NeoRFDeviceCodeHandle, String> {
+pub async fn neorf_microsoft_begin_login(
+    client_id: Option<String>,
+) -> Result<NeoRFDeviceCodeHandle, String> {
     let auth = core_adapter::neorf_authenticator(client_id)?;
     let flow = auth.device_code().await.map_err(|e| e.to_string())?;
     let info = NeoRFDeviceCodeInfo {
@@ -212,7 +215,9 @@ pub async fn neorf_microsoft_complete_login(
     Ok(neorf_to_view(core_adapter::neorf_snapshot(&account)))
 }
 
-pub async fn neorf_microsoft_wait_for_login(client_id: Option<String>) -> Result<NeoRFAccountView, String> {
+pub async fn neorf_microsoft_wait_for_login(
+    client_id: Option<String>,
+) -> Result<NeoRFAccountView, String> {
     let stored_client_id = core_adapter::neorf_normalize_client_id(&client_id);
     let auth = core_adapter::neorf_authenticator(client_id)?;
     let flow = auth.device_code().await.map_err(|e| e.to_string())?;
@@ -351,7 +356,9 @@ pub async fn neorf_account_refresh(account_json: String) -> Result<NeoRFAccountV
     Ok(neorf_to_view(core_adapter::neorf_snapshot(&refreshed)))
 }
 
-pub async fn neorf_account_refresh_profile(account_json: String) -> Result<NeoRFAccountView, String> {
+pub async fn neorf_account_refresh_profile(
+    account_json: String,
+) -> Result<NeoRFAccountView, String> {
     let account = neorf_normalize_account(core_adapter::neorf_parse_account(&account_json)?);
     let refreshed = neorf_refresh_locked(account, neorf_refresh_profile).await?;
     Ok(neorf_to_view(core_adapter::neorf_snapshot(&refreshed)))
@@ -384,12 +391,16 @@ async fn neorf_prepare_for_launch(account: &NeoRFAccount) -> Result<NeoRFAccount
     }
 }
 
-pub(crate) async fn neorf_prepare_account_for_launch(account: NeoRFAccount) -> Result<NeoRFAccount, String> {
+pub(crate) async fn neorf_prepare_account_for_launch(
+    account: NeoRFAccount,
+) -> Result<NeoRFAccount, String> {
     let account = neorf_normalize_account(account);
     neorf_refresh_locked(account, neorf_prepare_for_launch).await
 }
 
-pub async fn neorf_account_prepare_launch(account_json: String) -> Result<NeoRFAccountView, String> {
+pub async fn neorf_account_prepare_launch(
+    account_json: String,
+) -> Result<NeoRFAccountView, String> {
     let account = neorf_normalize_account(core_adapter::neorf_parse_account(&account_json)?);
     let prepared = neorf_prepare_account_for_launch(account).await?;
     Ok(neorf_to_view(core_adapter::neorf_snapshot(&prepared)))
@@ -651,7 +662,10 @@ mod tests {
         let protected = neorf_protect_accounts_payload(plaintext.to_owned()).unwrap();
         assert_ne!(protected, plaintext);
         assert!(!protected.contains("example-secret"));
-        assert_eq!(neorf_unprotect_accounts_payload(protected).unwrap(), plaintext);
+        assert_eq!(
+            neorf_unprotect_accounts_payload(protected).unwrap(),
+            plaintext
+        );
     }
 
     #[test]

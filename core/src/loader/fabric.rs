@@ -9,7 +9,10 @@ use crate::network::{NeoRFDownloadItem, NeoRFHttpClient};
 use crate::providers::fabric::{NeoRFEndpoints, NeoRFFabricMeta};
 
 use super::source_mapper::NeoRFSourceMapper;
-use super::{NeoRFError, NeoRFInstallConfig, NeoRFInstalledLoader, NeoRFLoaderJson, neorf_emit, neorf_write_version_files};
+use super::{
+    NeoRFError, NeoRFInstallConfig, NeoRFInstalledLoader, NeoRFLoaderJson, neorf_emit,
+    neorf_write_version_files,
+};
 
 pub async fn neorf_install(
     http: &NeoRFHttpClient,
@@ -237,7 +240,12 @@ async fn neorf_library_sha1(
         if !response.is_success() {
             continue;
         }
-        if let Some(checksum) = response.body.split_whitespace().next().and_then(neorf_valid_sha1) {
+        if let Some(checksum) = response
+            .body
+            .split_whitespace()
+            .next()
+            .and_then(neorf_valid_sha1)
+        {
             return Ok(Some(checksum));
         }
     }
@@ -394,7 +402,10 @@ mod tests {
 
     #[test]
     fn valid_sha1_is_strict_and_normalized() {
-        assert_eq!(neorf_valid_sha1("A".repeat(40).as_str()), Some("a".repeat(40)));
+        assert_eq!(
+            neorf_valid_sha1("A".repeat(40).as_str()),
+            Some("a".repeat(40))
+        );
         assert_eq!(neorf_valid_sha1("not-a-hash"), None);
         assert_eq!(neorf_valid_sha1("g".repeat(40).as_str()), None);
     }
@@ -433,7 +444,8 @@ mod tests {
     async fn loader_library_scan_is_reported_as_resolve_not_file_check() {
         let f = fixture("loader-resolve-events", false).await;
         let config = config(&f);
-        let events: Arc<std::sync::Mutex<Vec<NeoRFEvent>>> = Arc::new(std::sync::Mutex::new(Vec::new()));
+        let events: Arc<std::sync::Mutex<Vec<NeoRFEvent>>> =
+            Arc::new(std::sync::Mutex::new(Vec::new()));
         let captured = events.clone();
         let result = neorf_install_with_endpoints(
             &NeoRFHttpClient::new().unwrap(),
