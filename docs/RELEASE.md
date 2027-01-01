@@ -9,7 +9,7 @@
 - 更新包必须带有效的 SignPath Foundation Authenticode 签名，并且产品名必须是 `NeoRF`、产品版本必须等于发布版本，否则不会替换启动器。
 - `.github/workflows/release.yml` 会在推送 `v*` 标签时构建、测试、提交签名、检查签名并创建 GitHub Release。
 - `.github/signpath/artifact-configuration.xml` 是 SignPath 项目使用的 Artifact Configuration，用于限制只签名 `NeoRF.exe`，并要求产品名、文件版本、产品版本和公司名匹配。
-- 仓库使用 MIT 许可证，README 中已经写好 SignPath 要求的 Code signing policy 和隐私政策入口。
+- 仓库使用 MIT 许可证，`README.md`、`docs/PRIVACY.md` 和 `docs/CODE_SIGNING_POLICY.md` 已分别准备好。
 
 ## 你需要先完成的事情
 
@@ -67,7 +67,8 @@ pwsh ./tools/NeoRFBuild.ps1
 - GitHub 仓库是公开的。
 - 项目使用 OSI 认可的开源许可证。本仓库使用 MIT。
 - 项目没有专有组件；请同时确认字体、图标、图片和其他第三方资源的许可证允许随项目一起再分发。
-- README 中有项目功能说明、Code signing policy 和隐私政策入口。
+- README 中有面向用户的功能说明，代码签名政策和隐私政策分别位于 `docs/CODE_SIGNING_POLICY.md` 和 `docs/PRIVACY.md`。
+- 提交 SignPath 申请前，需要在仓库首页或 Release 页面提供 Code signing policy 的入口链接。
 - 项目有公开版本、持续维护记录和可复现的 GitHub Actions 构建。
 
 SignPath Foundation 的入组审核只需要一次。审核通过后，每次发布仍需要人工批准签名请求，但这个批准人是你在项目中设置的 Approver，通常就是你自己，不需要每次等待 SignPath 员工审批。
