@@ -174,7 +174,8 @@ impl NeoRFAccount {
     pub fn is_expired(&self) -> bool {
         match self.meta.access_token_expires_in {
             Some(expires_at) => {
-                time::neorf_unix_now_millis().saturating_add(NEORF_EXPIRY_MARGIN_MILLIS) >= expires_at
+                time::neorf_unix_now_millis().saturating_add(NEORF_EXPIRY_MARGIN_MILLIS)
+                    >= expires_at
             }
             None => false,
         }

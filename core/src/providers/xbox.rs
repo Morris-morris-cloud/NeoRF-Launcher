@@ -110,7 +110,10 @@ impl NeoRFXboxLive {
         Self { http }
     }
 
-    pub async fn authenticate(&self, microsoft_access_token: &str) -> Result<NeoRFXboxToken, NeoRFError> {
+    pub async fn authenticate(
+        &self,
+        microsoft_access_token: &str,
+    ) -> Result<NeoRFXboxToken, NeoRFError> {
         let body = json!({
             "Properties": {
                 "AuthMethod": "RPS",
@@ -140,16 +143,21 @@ impl NeoRFXboxLive {
             "RelyingParty": relying_party,
             "TokenType": "JWT",
         });
-        let response = self.http.post_json(NEORF_XSTS_AUTHORIZE_URL, &body, None).await?;
+        let response = self
+            .http
+            .post_json(NEORF_XSTS_AUTHORIZE_URL, &body, None)
+            .await?;
         Self::parse(response)
     }
 
     pub async fn authorize_minecraft(&self, xbl_token: &str) -> Result<NeoRFXboxToken, NeoRFError> {
-        self.authorize(xbl_token, NEORF_MINECRAFT_RELYING_PARTY).await
+        self.authorize(xbl_token, NEORF_MINECRAFT_RELYING_PARTY)
+            .await
     }
 
     pub async fn authorize_xboxlive(&self, xbl_token: &str) -> Result<NeoRFXboxToken, NeoRFError> {
-        self.authorize(xbl_token, NEORF_XBOXLIVE_RELYING_PARTY).await
+        self.authorize(xbl_token, NEORF_XBOXLIVE_RELYING_PARTY)
+            .await
     }
 
     fn parse(response: NeoRFResponse) -> Result<NeoRFXboxToken, NeoRFError> {
@@ -215,8 +223,14 @@ mod tests {
         assert_eq!(kind(2148916227), NeoRFXstsErrorKind::Banned);
         assert_eq!(kind(2148916233), NeoRFXstsErrorKind::NoXboxAccount);
         assert_eq!(kind(2148916235), NeoRFXstsErrorKind::RegionUnavailable);
-        assert_eq!(kind(2148916236), NeoRFXstsErrorKind::AdultVerificationRequired);
-        assert_eq!(kind(2148916237), NeoRFXstsErrorKind::AdultVerificationRequired);
+        assert_eq!(
+            kind(2148916236),
+            NeoRFXstsErrorKind::AdultVerificationRequired
+        );
+        assert_eq!(
+            kind(2148916237),
+            NeoRFXstsErrorKind::AdultVerificationRequired
+        );
         assert_eq!(kind(2148916238), NeoRFXstsErrorKind::ChildAccount);
         assert_eq!(kind(1), NeoRFXstsErrorKind::Unknown);
     }

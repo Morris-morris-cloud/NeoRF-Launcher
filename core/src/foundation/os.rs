@@ -117,7 +117,11 @@ pub fn neorf_windows_version() -> Option<String> {
     None
 }
 
-pub fn neorf_effective_arch(platform: NeoRFPlatform, arch: NeoRFArch, intel_enabled_mac: bool) -> NeoRFArch {
+pub fn neorf_effective_arch(
+    platform: NeoRFPlatform,
+    arch: NeoRFArch,
+    intel_enabled_mac: bool,
+) -> NeoRFArch {
     if intel_enabled_mac && platform == NeoRFPlatform::MacOs && arch == NeoRFArch::Arm64 {
         NeoRFArch::X64
     } else {
@@ -125,7 +129,10 @@ pub fn neorf_effective_arch(platform: NeoRFPlatform, arch: NeoRFArch, intel_enab
     }
 }
 
-pub fn neorf_native_classifier(natives: &HashMap<String, String>, platform: NeoRFPlatform) -> Option<&str> {
+pub fn neorf_native_classifier(
+    natives: &HashMap<String, String>,
+    platform: NeoRFPlatform,
+) -> Option<&str> {
     [platform.mojang_name(), platform.node_name()]
         .into_iter()
         .filter_map(|key| natives.get(key))
@@ -133,7 +140,10 @@ pub fn neorf_native_classifier(natives: &HashMap<String, String>, platform: NeoR
         .find(|value| !value.is_empty())
 }
 
-pub fn neorf_java_runtime_platform(platform: NeoRFPlatform, arch: NeoRFArch) -> Option<&'static str> {
+pub fn neorf_java_runtime_platform(
+    platform: NeoRFPlatform,
+    arch: NeoRFArch,
+) -> Option<&'static str> {
     match (platform, arch) {
         (NeoRFPlatform::Windows, NeoRFArch::X64) => Some("windows-x64"),
         (NeoRFPlatform::Windows, NeoRFArch::X86) => Some("windows-x86"),
@@ -160,7 +170,10 @@ mod tests {
             neorf_java_runtime_platform(NeoRFPlatform::Windows, NeoRFArch::X64),
             Some("windows-x64")
         );
-        assert_eq!(neorf_java_runtime_platform(NeoRFPlatform::Linux, NeoRFArch::Arm64), None);
+        assert_eq!(
+            neorf_java_runtime_platform(NeoRFPlatform::Linux, NeoRFArch::Arm64),
+            None
+        );
     }
 
     #[test]
@@ -177,7 +190,10 @@ mod tests {
             neorf_effective_arch(NeoRFPlatform::Linux, NeoRFArch::Arm64, true),
             NeoRFArch::Arm64
         );
-        assert_eq!(neorf_effective_arch(NeoRFPlatform::MacOs, NeoRFArch::X64, true), NeoRFArch::X64);
+        assert_eq!(
+            neorf_effective_arch(NeoRFPlatform::MacOs, NeoRFArch::X64, true),
+            NeoRFArch::X64
+        );
     }
 
     #[test]
@@ -194,7 +210,10 @@ mod tests {
             neorf_native_classifier(&natives, NeoRFPlatform::Windows),
             Some("natives-windows")
         );
-        assert_eq!(neorf_native_classifier(&natives, NeoRFPlatform::Linux), None);
+        assert_eq!(
+            neorf_native_classifier(&natives, NeoRFPlatform::Linux),
+            None
+        );
     }
 
     #[test]

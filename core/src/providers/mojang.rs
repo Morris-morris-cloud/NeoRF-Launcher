@@ -159,7 +159,10 @@ impl NeoRFMinecraftServices {
     pub async fn profile(&self, access_token: &str) -> Result<NeoRFProfile, NeoRFError> {
         let response = self
             .http
-            .get(&format!("{NEORF_BASE_URL}/minecraft/profile"), Some(access_token))
+            .get(
+                &format!("{NEORF_BASE_URL}/minecraft/profile"),
+                Some(access_token),
+            )
             .await?;
         Self::parse(response)
     }

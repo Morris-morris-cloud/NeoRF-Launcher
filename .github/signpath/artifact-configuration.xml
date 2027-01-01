@@ -1,0 +1,8 @@
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <parameters>
+    <parameter name="version" required="true" />
+  </parameters>
+  <pe-file product-name="NeoRF" product-version="${version}" file-version="${version}" company-name="NeoRF" original-filename="NeoRF.exe">
+    <authenticode-sign/>
+  </pe-file>
+</artifact-configuration>

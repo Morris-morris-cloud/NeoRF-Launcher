@@ -5,7 +5,9 @@ use std::time::Duration;
 use tokio::io::{AsyncBufReadExt, AsyncRead, BufReader};
 use tokio::process::{Child, ChildStderr, ChildStdout};
 
-use crate::neorf::game_session::{NeoRFGameManager, NEORF_NORMAL_CLOSE_GRACE, NeoRFStartRegistration};
+use crate::neorf::game_session::{
+    NEORF_NORMAL_CLOSE_GRACE, NeoRFGameManager, NeoRFStartRegistration,
+};
 
 fn neorf_exit_code(status: std::io::Result<std::process::ExitStatus>) -> Option<i32> {
     status.ok().and_then(|status| status.code())

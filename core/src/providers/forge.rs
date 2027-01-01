@@ -50,7 +50,10 @@ impl NeoRFForgeMeta {
     }
 
     pub async fn maven_metadata(&self) -> NeoRFMavenMetadata {
-        match self.get_json::<NeoRFMavenMetadata>(NEORF_METADATA_URL).await {
+        match self
+            .get_json::<NeoRFMavenMetadata>(NEORF_METADATA_URL)
+            .await
+        {
             Ok(metadata) => metadata,
             Err(_) => serde_json::from_str(NEORF_FALLBACK_METADATA).unwrap_or_default(),
         }
@@ -61,7 +64,8 @@ impl NeoRFForgeMeta {
     }
 
     pub async fn build_meta(&self, build: &str) -> Result<NeoRFBuildMeta, NeoRFError> {
-        self.get_json(&NEORF_META_URL.replace("${build}", build)).await
+        self.get_json(&NEORF_META_URL.replace("${build}", build))
+            .await
     }
 
     pub fn installer_url(build: &str) -> String {

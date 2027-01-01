@@ -8,8 +8,10 @@ use tokio::net::TcpListener;
 use tokio::sync::Notify;
 
 fn temp_dir(label: &str) -> PathBuf {
-    let dir =
-        std::env::temp_dir().join(format!("neorf-core-recovery-{label}-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!(
+        "neorf-core-recovery-{label}-{}",
+        std::process::id()
+    ));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     dir
@@ -122,7 +124,8 @@ async fn silent_server_does_not_hang_forever() {
     };
     let started = Instant::now();
     let cancel = neorf_core::foundation::cancel::NeoRFCancelToken::new();
-    let downloader = NeoRFDownloader::new(NeoRFHttpClient::new().unwrap(), 1).with_cancel(cancel.clone());
+    let downloader =
+        NeoRFDownloader::new(NeoRFHttpClient::new().unwrap(), 1).with_cancel(cancel.clone());
     let task =
         tokio::spawn(async move { downloader.download_all(vec![item], Arc::new(|_| {})).await });
     // The retry/backoff loop should report failure rather than hang. Do not

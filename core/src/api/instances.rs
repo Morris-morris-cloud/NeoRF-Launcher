@@ -67,7 +67,10 @@ fn neorf_usage(path: &Path) -> u64 {
     let Ok(entries) = std::fs::read_dir(path) else {
         return 0;
     };
-    entries.flatten().map(|entry| neorf_usage(&entry.path())).sum()
+    entries
+        .flatten()
+        .map(|entry| neorf_usage(&entry.path()))
+        .sum()
 }
 
 pub fn neorf_instance_disk_usage(root: String, id: String) -> Result<u64, String> {

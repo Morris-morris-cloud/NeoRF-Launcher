@@ -35,7 +35,10 @@ impl NeoRFMojangAuthenticator {
         &self.services
     }
 
-    pub async fn login(&self, xbox: &NeoRFXboxSession) -> Result<NeoRFMinecraftSession, NeoRFError> {
+    pub async fn login(
+        &self,
+        xbox: &NeoRFXboxSession,
+    ) -> Result<NeoRFMinecraftSession, NeoRFError> {
         let token = self
             .services
             .login_with_xbox(&xbox.user_hash, &xbox.xsts_token)
@@ -155,7 +158,11 @@ mod tests {
             name: "NeoRF_Tester".into(),
             refresh_token: Some("rt".into()),
             user_properties: "{}".into(),
-            meta: NeoRFAccountMeta::xbox(1, NeoRFOwnership::GamePass, vec!["product_game_pass_pc".into()]),
+            meta: NeoRFAccountMeta::xbox(
+                1,
+                NeoRFOwnership::GamePass,
+                vec!["product_game_pass_pc".into()],
+            ),
             xbox_account: Some(NeoRFXboxAccount {
                 xuid: Some("x".into()),
                 gamertag: Some("g".into()),

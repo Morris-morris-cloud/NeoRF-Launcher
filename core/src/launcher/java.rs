@@ -130,7 +130,10 @@ pub async fn neorf_install_azul(
     if install.cancel.is_cancelled() {
         return Err(NeoRFError::Cancelled);
     }
-    events(NeoRFEvent::Extract(format!("Extracting {}...", package.name)));
+    events(NeoRFEvent::Extract(format!(
+        "Extracting {}...",
+        package.name
+    )));
     if extracted.exists() {
         tokio::fs::remove_dir_all(&extracted)
             .await
@@ -222,7 +225,11 @@ fn neorf_walk(directory: &Path, depth: usize, visit: &mut dyn FnMut(&Path)) {
     }
 }
 
-fn neorf_extract_archive(archive: &Path, target: &Path, cancel: &NeoRFCancelToken) -> Result<(), NeoRFError> {
+fn neorf_extract_archive(
+    archive: &Path,
+    target: &Path,
+    cancel: &NeoRFCancelToken,
+) -> Result<(), NeoRFError> {
     if cancel.is_cancelled() {
         return Err(NeoRFError::Cancelled);
     }
@@ -238,14 +245,21 @@ fn neorf_extract_archive(archive: &Path, target: &Path, cancel: &NeoRFCancelToke
     }
 }
 
-fn neorf_extract_tar_gz(archive: &Path, target: &Path, cancel: &NeoRFCancelToken) -> Result<(), NeoRFError> {
+fn neorf_extract_tar_gz(
+    archive: &Path,
+    target: &Path,
+    cancel: &NeoRFCancelToken,
+) -> Result<(), NeoRFError> {
     let file = File::open(archive).map_err(|source| neorf_io_error(archive, source))?;
     let mut tar = tar::Archive::new(GzDecoder::new(file));
     tar.set_preserve_permissions(true);
     tar.set_overwrite(true);
     // A tar.gz is extracted one entry at a time so cancellation can stop
     // between entries instead of waiting for the whole runtime.
-    for entry in tar.entries().map_err(|source| neorf_io_error(archive, source))? {
+    for entry in tar
+        .entries()
+        .map_err(|source| neorf_io_error(archive, source))?
+    {
         if cancel.is_cancelled() {
             return Err(NeoRFError::Cancelled);
         }
@@ -257,7 +271,11 @@ fn neorf_extract_tar_gz(archive: &Path, target: &Path, cancel: &NeoRFCancelToken
     Ok(())
 }
 
-fn neorf_extract_zip(archive_path: &Path, target: &Path, cancel: &NeoRFCancelToken) -> Result<(), NeoRFError> {
+fn neorf_extract_zip(
+    archive_path: &Path,
+    target: &Path,
+    cancel: &NeoRFCancelToken,
+) -> Result<(), NeoRFError> {
     let file = File::open(archive_path).map_err(|source| neorf_io_error(archive_path, source))?;
     let mut archive = ZipArchive::new(file).map_err(|source| NeoRFError::Zip {
         path: archive_path.display().to_string(),
@@ -380,7 +398,10 @@ mod tests {
         let bin = dir.join("Contents").join("Home").join("bin");
         std::fs::create_dir_all(&bin).unwrap();
         std::fs::write(bin.join("java"), b"").unwrap();
-        assert_eq!(neorf_locate_java(&dir, NeoRFPlatform::MacOs), Some(bin.join("java")));
+        assert_eq!(
+            neorf_locate_java(&dir, NeoRFPlatform::MacOs),
+            Some(bin.join("java"))
+        );
     }
 
     #[test]
@@ -394,7 +415,10 @@ mod tests {
         std::fs::create_dir_all(&bin).unwrap();
         std::fs::write(bin.join("java"), b"").unwrap();
         std::fs::write(dir.join("bin"), "zulu-8.jre/Contents/Home/bin").unwrap();
-        assert_eq!(neorf_locate_java(&dir, NeoRFPlatform::MacOs), Some(bin.join("java")));
+        assert_eq!(
+            neorf_locate_java(&dir, NeoRFPlatform::MacOs),
+            Some(bin.join("java"))
+        );
     }
 
     #[test]
@@ -403,8 +427,14 @@ mod tests {
         let bin = dir.join("jdk").join("bin");
         std::fs::create_dir_all(&bin).unwrap();
         std::fs::write(bin.join("java"), b"").unwrap();
-        assert_eq!(neorf_locate_java(&dir, NeoRFPlatform::Linux), Some(bin.join("java")));
-        assert_eq!(neorf_locate_java(&temp("empty"), NeoRFPlatform::Linux), None);
+        assert_eq!(
+            neorf_locate_java(&dir, NeoRFPlatform::Linux),
+            Some(bin.join("java"))
+        );
+        assert_eq!(
+            neorf_locate_java(&temp("empty"), NeoRFPlatform::Linux),
+            None
+        );
     }
 
     #[test]

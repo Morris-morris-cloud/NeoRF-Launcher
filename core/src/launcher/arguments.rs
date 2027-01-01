@@ -44,7 +44,10 @@ impl NeoRFLaunchPlan {
 const NEORF_LAUNCHER_NAME: &str = crate::brand::NEORF_LAUNCHER_NAME;
 const NEORF_LAUNCHER_VERSION: &str = env!("CARGO_PKG_VERSION");
 
-pub fn neorf_build(input: &NeoRFArgumentsInput<'_>, java: PathBuf) -> Result<NeoRFLaunchPlan, NeoRFError> {
+pub fn neorf_build(
+    input: &NeoRFArgumentsInput<'_>,
+    java: PathBuf,
+) -> Result<NeoRFLaunchPlan, NeoRFError> {
     let game = neorf_game_arguments(input);
     let jvm = neorf_jvm_arguments(input);
     let (_, main_class) = neorf_classpath(input);
@@ -54,7 +57,10 @@ pub fn neorf_build(input: &NeoRFArgumentsInput<'_>, java: PathBuf) -> Result<Neo
     let mut args = Vec::new();
     args.extend(loader_jvm);
     args.extend(jvm);
-    args.extend(neorf_account_jvm_arguments(input.account, &input.options.root));
+    args.extend(neorf_account_jvm_arguments(
+        input.account,
+        &input.options.root,
+    ));
     args.push(main_class.clone());
     args.extend(game);
     args.extend(loader_game);
@@ -236,7 +242,10 @@ pub fn neorf_placeholders(input: &NeoRFArgumentsInput<'_>) -> HashMap<&'static s
         placeholders.insert("${resolution_width}", width.to_string());
         placeholders.insert("${resolution_height}", height.to_string());
     }
-    placeholders.insert("${natives_directory}", neorf_natives_directory(options, version));
+    placeholders.insert(
+        "${natives_directory}",
+        neorf_natives_directory(options, version),
+    );
     placeholders.insert("${launcher_name}", NEORF_LAUNCHER_NAME.to_owned());
     placeholders.insert("${launcher_version}", NEORF_LAUNCHER_VERSION.to_owned());
     placeholders.insert("${classpath}", neorf_classpath(input).0.remove(1));
@@ -325,7 +334,8 @@ pub fn neorf_jvm_arguments(input: &NeoRFArgumentsInput<'_>) -> Vec<String> {
         extras.push("-Dminecraft.api.services.host=https://nope.invalid/".to_owned());
     }
 
-    let provided: std::collections::HashSet<String> = jvm.iter().map(|arg| neorf_arg_key(arg)).collect();
+    let provided: std::collections::HashSet<String> =
+        jvm.iter().map(|arg| neorf_arg_key(arg)).collect();
     extras.retain(|arg| !provided.contains(&neorf_arg_key(arg)));
     jvm.extend(extras);
 
@@ -521,7 +531,11 @@ pub fn neorf_classpath(input: &NeoRFArgumentsInput<'_>) -> (Vec<String>, Option<
     (vec!["-cp".to_owned(), joined], main_class)
 }
 
-fn neorf_library_applies(library: &NeoRFLibrary, platform: NeoRFPlatform, context: &NeoRFRuleContext) -> bool {
+fn neorf_library_applies(
+    library: &NeoRFLibrary,
+    platform: NeoRFPlatform,
+    context: &NeoRFRuleContext,
+) -> bool {
     if let Some(natives) = &library.natives
         && neorf_native_classifier(natives, platform).is_none()
     {
@@ -560,7 +574,9 @@ fn neorf_display(path: &Path) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::authenticator::{NeoRFAccountMeta, NeoRFAccountProfile, NeoRFAccountType, NeoRFOwnership, NeoRFXboxAccount};
+    use crate::authenticator::{
+        NeoRFAccountMeta, NeoRFAccountProfile, NeoRFAccountType, NeoRFOwnership, NeoRFXboxAccount,
+    };
 
     fn account() -> NeoRFAccount {
         NeoRFAccount {
@@ -784,7 +800,9 @@ mod tests {
         );
         assert!(jvm.contains(&format!("-Djava.library.path={natives}")));
         assert!(jvm.contains(&"-Dminecraft.launcher.brand=NeoRF".to_owned()));
-        assert!(jvm.contains(&format!("-Dminecraft.launcher.version={NEORF_LAUNCHER_VERSION}")));
+        assert!(jvm.contains(&format!(
+            "-Dminecraft.launcher.version={NEORF_LAUNCHER_VERSION}"
+        )));
         assert!(jvm[cp + 1].ends_with(&format!(
             "{}/versions/1.20.1/1.20.1.jar",
             neorf_display(&options.root)
@@ -877,7 +895,10 @@ mod tests {
         );
         assert_eq!(
             jvm[0],
-            format!("-Djna.tmpdir={}", neorf_display(&options.natives_dir("1.21")))
+            format!(
+                "-Djna.tmpdir={}",
+                neorf_display(&options.natives_dir("1.21"))
+            )
         );
     }
 
@@ -887,8 +908,14 @@ mod tests {
         assert_eq!(neorf_arg_key("-Xss1M"), "-Xss");
         assert_eq!(neorf_arg_key("-XX:+UseZGC"), "-XX:+UseZGC");
         assert_eq!(neorf_arg_key("-Dfoo=bar"), "-Dfoo");
-        assert_eq!(neorf_arg_key("-XX:G1HeapRegionSize=32M"), "-XX:G1HeapRegionSize");
-        assert_eq!(neorf_arg_key("-XstartOnFirstThread"), "-XstartOnFirstThread");
+        assert_eq!(
+            neorf_arg_key("-XX:G1HeapRegionSize=32M"),
+            "-XX:G1HeapRegionSize"
+        );
+        assert_eq!(
+            neorf_arg_key("-XstartOnFirstThread"),
+            "-XstartOnFirstThread"
+        );
         assert_eq!(neorf_arg_key("2G"), "2G");
     }
 
@@ -922,7 +949,8 @@ mod tests {
             ]
         );
 
-        let old_windows = NeoRFRuleContext::new(NeoRFPlatform::Windows, arch).with_os_version("6.1.7601");
+        let old_windows =
+            NeoRFRuleContext::new(NeoRFPlatform::Windows, arch).with_os_version("6.1.7601");
         let args = neorf_default_user_jvm_arguments(&version, &existing, &[], &old_windows);
         assert!(!args.contains(&"-XX:+UseZGC".to_owned()));
         assert!(args.contains(&"-XX:+UseG1GC".to_owned()));
@@ -991,7 +1019,10 @@ mod tests {
         }
         assert_eq!(
             *entries.last().unwrap(),
-            format!("{}/versions/1.20.1/1.20.1.jar", neorf_display(&options.root))
+            format!(
+                "{}/versions/1.20.1/1.20.1.jar",
+                neorf_display(&options.root)
+            )
         );
     }
 
@@ -1310,7 +1341,10 @@ mod tests {
             values["${natives_directory}"],
             neorf_display(&options.natives_dir("1.5.2"))
         );
-        assert_eq!(values["${game_directory}"], neorf_display(&options.game_dir()));
+        assert_eq!(
+            values["${game_directory}"],
+            neorf_display(&options.game_dir())
+        );
         let legacy_assets = format!("{}/resources", neorf_display(&options.game_dir()));
         assert_eq!(values["${assets_root}"], legacy_assets);
         let game = neorf_game_arguments(&input);

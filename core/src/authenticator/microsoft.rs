@@ -104,7 +104,10 @@ impl NeoRFMicrosoftAuthenticator {
     ) -> Result<NeoRFXboxSession, NeoRFError> {
         let xbl = self.xbox.authenticate(microsoft_access_token).await?;
         let xsts = self.xbox.authorize_minecraft(&xbl.token).await?;
-        let user_hash = xbl.user_hash().ok_or(NeoRFError::MissingUserHash)?.to_owned();
+        let user_hash = xbl
+            .user_hash()
+            .ok_or(NeoRFError::MissingUserHash)?
+            .to_owned();
         let xsts_user_hash = xsts.user_hash().ok_or(NeoRFError::MissingUserHash)?;
         if xsts_user_hash != user_hash {
             return Err(NeoRFError::XboxUserHashMismatch);

@@ -15,8 +15,8 @@ use crate::providers::neoforge::{self, NeoRFNeoForgeMeta};
 use super::patcher::NeoRFPatcher;
 use super::source_mapper::NeoRFSourceMapper;
 use super::{
-    NeoRFError, NeoRFInstallConfig, NeoRFInstallSection, NeoRFInstalledLoader, NeoRFLoaderJson, archive, neorf_emit, mirrors,
-    neorf_write_bytes, neorf_write_version_files,
+    NeoRFError, NeoRFInstallConfig, NeoRFInstallSection, NeoRFInstalledLoader, NeoRFLoaderJson,
+    archive, mirrors, neorf_emit, neorf_write_bytes, neorf_write_version_files,
 };
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -250,7 +250,9 @@ async fn neorf_download_neoforge_installer(
         .map_err(|source| super::neorf_io_error(&installer_path, source))?;
     if !actual.eq_ignore_ascii_case(&expected_sha1) {
         let _ = std::fs::remove_file(&installer_path);
-        return Err(NeoRFError::Invalid("Invalid NeoForge installer hash".into()));
+        return Err(NeoRFError::Invalid(
+            "Invalid NeoForge installer hash".into(),
+        ));
     }
     Ok(NeoRFInstaller {
         file_path: installer_path,
@@ -314,7 +316,10 @@ async fn neorf_download_single(
     Ok(())
 }
 
-fn neorf_extract_profile(installer: &Path, flavor: NeoRFFlavor) -> Result<NeoRFProfile, NeoRFError> {
+fn neorf_extract_profile(
+    installer: &Path,
+    flavor: NeoRFFlavor,
+) -> Result<NeoRFProfile, NeoRFError> {
     let name = match flavor {
         NeoRFFlavor::Forge => "forge",
         NeoRFFlavor::NeoForge => "neoForge",
@@ -343,7 +348,9 @@ fn neorf_extract_profile(installer: &Path, flavor: NeoRFFlavor) -> Result<NeoRFP
     let Some(extra) = archive::neorf_read_entry(installer, &json_name)? else {
         return Err(NeoRFError::Invalid(match flavor {
             NeoRFFlavor::Forge => "Invalid additional JSON in forge installer".to_owned(),
-            NeoRFFlavor::NeoForge => "Unable to read additional JSON from neoForge installer".to_owned(),
+            NeoRFFlavor::NeoForge => {
+                "Unable to read additional JSON from neoForge installer".to_owned()
+            }
         }));
     };
     let version: serde_json::Value = serde_json::from_slice(&extra)?;
@@ -371,10 +378,14 @@ fn neorf_extract_universal_jar(
         }
     } else if let Some(path) = &install.path {
         let info = neorf_library_path(path, None, None);
-        let entries = archive::neorf_list_entries_containing(installer, &format!("maven/{}", info.path))?;
+        let entries =
+            archive::neorf_list_entries_containing(installer, &format!("maven/{}", info.path))?;
         for entry in entries {
             let file_name = entry.rsplit('/').next().unwrap_or_default().to_owned();
-            neorf_emit(events, NeoRFEvent::Extract(format!("Extracting {file_name}...")));
+            neorf_emit(
+                events,
+                NeoRFEvent::Extract(format!("Extracting {file_name}...")),
+            );
             let Some(content) = archive::neorf_read_entry(installer, &entry)? else {
                 continue;
             };
@@ -457,7 +468,9 @@ async fn neorf_download_libraries(
         }
 
         let skip = match flavor {
-            NeoRFFlavor::Forge => rules::neorf_skip_library_node(library.rules.as_deref(), platform),
+            NeoRFFlavor::Forge => {
+                rules::neorf_skip_library_node(library.rules.as_deref(), platform)
+            }
             NeoRFFlavor::NeoForge => library.rules.is_some(),
         };
         if skip {

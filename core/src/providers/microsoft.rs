@@ -129,7 +129,11 @@ pub enum NeoRFError {
 }
 
 impl NeoRFMicrosoftOAuth {
-    pub fn new(http: NeoRFHttpClient, client_id: impl Into<String>, authority: NeoRFAuthority) -> Self {
+    pub fn new(
+        http: NeoRFHttpClient,
+        client_id: impl Into<String>,
+        authority: NeoRFAuthority,
+    ) -> Self {
         Self {
             http,
             client_id: client_id.into(),
@@ -211,7 +215,10 @@ impl NeoRFMicrosoftOAuth {
         Self::parse::<NeoRFDeviceCode>(response)?.map_err(NeoRFError::OAuth)
     }
 
-    pub async fn poll_device_code(&self, device_code: &str) -> Result<NeoRFDeviceCodePoll, NeoRFError> {
+    pub async fn poll_device_code(
+        &self,
+        device_code: &str,
+    ) -> Result<NeoRFDeviceCodePoll, NeoRFError> {
         let response = self
             .token_request(&[
                 ("grant_type", NEORF_GRANT_DEVICE_CODE),
@@ -252,7 +259,10 @@ impl NeoRFMicrosoftOAuth {
         self.token_request(&form).await?.map_err(NeoRFError::OAuth)
     }
 
-    pub async fn refresh_token(&self, refresh_token: &str) -> Result<NeoRFTokenResponse, NeoRFError> {
+    pub async fn refresh_token(
+        &self,
+        refresh_token: &str,
+    ) -> Result<NeoRFTokenResponse, NeoRFError> {
         let mut form = vec![
             ("grant_type", "refresh_token"),
             ("client_id", self.client_id.as_str()),
@@ -296,8 +306,7 @@ mod tests {
     use super::*;
 
     const NEORF_TEST_LIVE_BASE: &str = "https://login.live.com";
-    const NEORF_TEST_ENTRA_BASE: &str =
-        "https://login.microsoftonline.com/consumers/oauth2/v2.0";
+    const NEORF_TEST_ENTRA_BASE: &str = "https://login.microsoftonline.com/consumers/oauth2/v2.0";
 
     fn query(url: &str) -> Vec<(String, String)> {
         Url::parse(url)
@@ -341,7 +350,10 @@ mod tests {
 
         assert!(url.starts_with(&format!("{NEORF_TEST_LIVE_BASE}/oauth20_authorize.srf?")));
         assert_eq!(get(&pairs, "client_id"), Some(NEORF_DEFAULT_CLIENT_ID));
-        assert_eq!(get(&pairs, "redirect_uri"), Some(NEORF_LIVE_DESKTOP_REDIRECT_URI));
+        assert_eq!(
+            get(&pairs, "redirect_uri"),
+            Some(NEORF_LIVE_DESKTOP_REDIRECT_URI)
+        );
         assert_eq!(get(&pairs, "scope"), Some(NEORF_DEFAULT_SCOPE));
         assert_eq!(get(&pairs, "cobrandid"), Some(NEORF_LIVE_COBRAND_ID));
         assert_eq!(get(&pairs, "prompt"), Some("select_account"));

@@ -9,7 +9,8 @@ use tokio::net::TcpListener;
 use tokio::sync::Notify;
 
 fn temp_dir(label: &str) -> PathBuf {
-    let dir = std::env::temp_dir().join(format!("neorf-core-cancel-{label}-{}", std::process::id()));
+    let dir =
+        std::env::temp_dir().join(format!("neorf-core-cancel-{label}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     dir
@@ -66,7 +67,8 @@ async fn cancelling_a_slow_download_stops_transfer_and_removes_partial() {
     let final_path = dir.join("slow.bin");
     let staging_dir = dir.join(".neorf-parts");
     let cancel = NeoRFCancelToken::new();
-    let downloader = NeoRFDownloader::new(NeoRFHttpClient::new().unwrap(), 1).with_cancel(cancel.clone());
+    let downloader =
+        NeoRFDownloader::new(NeoRFHttpClient::new().unwrap(), 1).with_cancel(cancel.clone());
     let target = final_path.clone();
     let task = tokio::spawn(async move {
         downloader
@@ -104,7 +106,10 @@ async fn cancelling_a_slow_download_stops_transfer_and_removes_partial() {
         .await
         .expect("cancel must interrupt the transfer promptly")
         .unwrap();
-    assert!(matches!(result, Err(NeoRFError::Cancelled)), "got {result:?}");
+    assert!(
+        matches!(result, Err(NeoRFError::Cancelled)),
+        "got {result:?}"
+    );
     assert!(
         started.elapsed() < Duration::from_secs(2),
         "cancel took too long: {:?}",

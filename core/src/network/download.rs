@@ -349,7 +349,9 @@ fn neorf_staging_for(target: &Path) -> Result<NeoRFStaging, NeoRFError> {
     let parent = target.parent().ok_or_else(|| NeoRFError::Invalid {
         message: format!("download target has no parent: {}", target.display()),
     })?;
-    let key = crate::foundation::hash::neorf_sha1_bytes(neorf_lock_key(target).as_os_str().as_encoded_bytes());
+    let key = crate::foundation::hash::neorf_sha1_bytes(
+        neorf_lock_key(target).as_os_str().as_encoded_bytes(),
+    );
     let dir = parent.join(NEORF_STAGING_DIR);
     Ok(NeoRFStaging {
         part: dir.join(format!("{key}.part")),
@@ -427,7 +429,10 @@ async fn neorf_discard_staging(staging: &NeoRFStaging) {
     let _ = tokio::fs::remove_dir(&staging.dir).await;
 }
 
-fn neorf_header_value(response: &reqwest::Response, name: reqwest::header::HeaderName) -> Option<&str> {
+fn neorf_header_value(
+    response: &reqwest::Response,
+    name: reqwest::header::HeaderName,
+) -> Option<&str> {
     response
         .headers()
         .get(name)
@@ -889,7 +894,8 @@ impl NeoRFDownloader {
                 return Err(NeoRFError::Cancelled);
             }
             if let Some(cooldown) = self.health.cooling_for(&candidates[current]) {
-                if let Some(next) = neorf_next_ready(&candidates, &attempts, current, &self.health) {
+                if let Some(next) = neorf_next_ready(&candidates, &attempts, current, &self.health)
+                {
                     if next != current {
                         neorf_discard_staging(staging).await;
                         current = next;
@@ -979,7 +985,8 @@ impl NeoRFDownloader {
                         .downloaded
                         .fetch_sub(transferred, Ordering::Relaxed);
                     counters.total.fetch_sub(announced, Ordering::Relaxed);
-                    if self.cancel.is_cancelled() || matches!(failure.error, NeoRFError::Cancelled) {
+                    if self.cancel.is_cancelled() || matches!(failure.error, NeoRFError::Cancelled)
+                    {
                         neorf_discard_staging(staging).await;
                         return Err(NeoRFError::Cancelled);
                     }
@@ -1104,10 +1111,13 @@ impl NeoRFDownloader {
                     None => true,
                 };
                 let modified_matches = match state.last_modified.as_deref() {
-                    Some(expected) => neorf_header_value(&response, LAST_MODIFIED) == Some(expected),
+                    Some(expected) => {
+                        neorf_header_value(&response, LAST_MODIFIED) == Some(expected)
+                    }
                     None => true,
                 };
-                let range = neorf_header_value(&response, CONTENT_RANGE).and_then(neorf_parse_content_range);
+                let range = neorf_header_value(&response, CONTENT_RANGE)
+                    .and_then(neorf_parse_content_range);
                 let length = neorf_header_value(&response, CONTENT_LENGTH)
                     .and_then(|value| value.parse::<u64>().ok());
                 let valid = neorf_identity_encoding(&response)
@@ -1154,8 +1164,8 @@ impl NeoRFDownloader {
                 false,
             ));
         }
-        let content_length =
-            neorf_header_value(&response, CONTENT_LENGTH).and_then(|value| value.parse::<u64>().ok());
+        let content_length = neorf_header_value(&response, CONTENT_LENGTH)
+            .and_then(|value| value.parse::<u64>().ok());
         let resumed = resume.is_some();
         let mut state = if let Some(state) = resume {
             Some(state)
@@ -1319,7 +1329,11 @@ impl NeoRFDownloader {
         }
     }
 
-    async fn publish(&self, staging: &NeoRFStaging, item: &NeoRFDownloadItem) -> Result<(), NeoRFError> {
+    async fn publish(
+        &self,
+        staging: &NeoRFStaging,
+        item: &NeoRFDownloadItem,
+    ) -> Result<(), NeoRFError> {
         if item.executable {
             neorf_set_executable(&staging.part).await?;
         }
@@ -1366,13 +1380,19 @@ fn neorf_next_ready(
             candidates
                 .iter()
                 .enumerate()
-                .filter(|(index, _)| *index != current && attempts[*index] < NEORF_CANDIDATE_ATTEMPTS)
+                .filter(|(index, _)| {
+                    *index != current && attempts[*index] < NEORF_CANDIDATE_ATTEMPTS
+                })
                 .min_by_key(|(_, url)| health.cooling_for(url).unwrap_or(Duration::ZERO))
                 .map(|(index, _)| index)
         })
 }
 
-fn neorf_status_failure(response: reqwest::Response, url: &str, status: u16) -> NeoRFAttemptFailure {
+fn neorf_status_failure(
+    response: reqwest::Response,
+    url: &str,
+    status: u16,
+) -> NeoRFAttemptFailure {
     let after = neorf_retry_after(&response);
     NeoRFAttemptFailure {
         error: NeoRFError::Status {
@@ -1386,7 +1406,10 @@ fn neorf_status_failure(response: reqwest::Response, url: &str, status: u16) -> 
     }
 }
 
-async fn neorf_select_sleep(cancel: &NeoRFCancelToken, duration: Duration) -> Result<(), NeoRFError> {
+async fn neorf_select_sleep(
+    cancel: &NeoRFCancelToken,
+    duration: Duration,
+) -> Result<(), NeoRFError> {
     if duration.is_zero() {
         return Ok(());
     }
@@ -1417,13 +1440,14 @@ async fn neorf_verify_file(path: &Path, item: &NeoRFDownloadItem) -> Result<(), 
     }
     if let Some(expected) = neorf_normalized_sha1(item.sha1.as_deref()) {
         let path = path.to_path_buf();
-        let actual = tokio::task::spawn_blocking(move || crate::foundation::hash::neorf_sha1_file(&path))
-            .await
-            .map_err(NeoRFError::Join)?
-            .map_err(|source| NeoRFError::Io {
-                path: item.path.display().to_string(),
-                source,
-            })?;
+        let actual =
+            tokio::task::spawn_blocking(move || crate::foundation::hash::neorf_sha1_file(&path))
+                .await
+                .map_err(NeoRFError::Join)?
+                .map_err(|source| NeoRFError::Io {
+                    path: item.path.display().to_string(),
+                    source,
+                })?;
         if !actual.eq_ignore_ascii_case(&expected) {
             return Err(NeoRFError::Integrity {
                 url: item.url.clone(),

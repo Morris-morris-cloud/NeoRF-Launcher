@@ -21,6 +21,7 @@ pub async fn neorf_fetch_version_manifest() -> Result<NeoRFVersionManifestView, 
             .map(|entry| NeoRFVersionSummary {
                 id: entry.id,
                 kind: entry.kind,
+                release_time: entry.release_time,
                 url: entry.url,
                 sha1: entry.sha1,
             })

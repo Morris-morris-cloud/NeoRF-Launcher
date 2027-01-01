@@ -40,7 +40,12 @@ fn record(root: &std::path::Path, id: &str) -> serde_json::Value {
     serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap()
 }
 
-fn launch(root: &std::path::Path, enabled: bool, kind: Option<NeoRFLoaderKind>, build: &str) -> NeoRFLaunch {
+fn launch(
+    root: &std::path::Path,
+    enabled: bool,
+    kind: Option<NeoRFLoaderKind>,
+    build: &str,
+) -> NeoRFLaunch {
     let mut options = NeoRFLaunchOptions::new(root, "1.21.8");
     options.loader.enable = enabled;
     options.loader.kind = kind;

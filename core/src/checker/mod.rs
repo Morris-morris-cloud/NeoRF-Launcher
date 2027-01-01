@@ -411,8 +411,10 @@ mod tests {
 
     #[tokio::test]
     async fn progress_reports_each_hashed_file_once_and_finishes_at_total() {
-        let dir =
-            std::env::temp_dir().join(format!("neorf-core-checker-progress-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!(
+            "neorf-core-checker-progress-{}",
+            std::process::id()
+        ));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let body = b"progress-test-bytes";

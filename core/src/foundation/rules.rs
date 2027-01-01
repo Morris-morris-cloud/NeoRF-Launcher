@@ -49,7 +49,9 @@ pub struct NeoRFVersionRange {
 
 pub fn neorf_os_version(platform: NeoRFPlatform) -> Option<String> {
     match platform {
-        NeoRFPlatform::Windows => Some(neorf_windows_version().unwrap_or_else(|| "10.0".to_owned())),
+        NeoRFPlatform::Windows => {
+            Some(neorf_windows_version().unwrap_or_else(|| "10.0".to_owned()))
+        }
         _ => None,
     }
 }
@@ -264,9 +266,18 @@ mod tests {
             }),
             features: None,
         }];
-        assert!(neorf_allowed(&rules, &ctx(NeoRFPlatform::Windows, NeoRFArch::X64)));
-        assert!(!neorf_allowed(&rules, &ctx(NeoRFPlatform::Linux, NeoRFArch::X64)));
-        assert!(!neorf_allowed(&rules, &ctx(NeoRFPlatform::MacOs, NeoRFArch::Arm64)));
+        assert!(neorf_allowed(
+            &rules,
+            &ctx(NeoRFPlatform::Windows, NeoRFArch::X64)
+        ));
+        assert!(!neorf_allowed(
+            &rules,
+            &ctx(NeoRFPlatform::Linux, NeoRFArch::X64)
+        ));
+        assert!(!neorf_allowed(
+            &rules,
+            &ctx(NeoRFPlatform::MacOs, NeoRFArch::Arm64)
+        ));
         assert!(neorf_version_matches("^10\\.", Some("10.0")));
         assert!(!neorf_version_matches("^10\\.", Some("6.1")));
         assert!(!neorf_version_matches("^10\\.", None));
@@ -288,8 +299,9 @@ mod tests {
                 features: None,
             }]
         };
-        let windows =
-            |version: &str| ctx(NeoRFPlatform::Windows, NeoRFArch::X64).with_os_version(version.to_owned());
+        let windows = |version: &str| {
+            ctx(NeoRFPlatform::Windows, NeoRFArch::X64).with_os_version(version.to_owned())
+        };
         let min = range(Some("10.0.17134"), None);
         let max = range(None, Some("10.0.17134"));
 
@@ -302,8 +314,14 @@ mod tests {
         assert!(!neorf_allowed(&min, &windows("6.1.7601")));
         assert!(neorf_allowed(&max, &windows("6.1.7601")));
         assert!(neorf_allowed(&min, &windows("11.0")));
-        assert!(!neorf_allowed(&min, &ctx(NeoRFPlatform::MacOs, NeoRFArch::Arm64)));
-        assert!(!neorf_allowed(&max, &ctx(NeoRFPlatform::Linux, NeoRFArch::X64)));
+        assert!(!neorf_allowed(
+            &min,
+            &ctx(NeoRFPlatform::MacOs, NeoRFArch::Arm64)
+        ));
+        assert!(!neorf_allowed(
+            &max,
+            &ctx(NeoRFPlatform::Linux, NeoRFArch::X64)
+        ));
     }
 
     #[test]
@@ -329,7 +347,10 @@ mod tests {
 
     #[test]
     fn no_rules_allows() {
-        assert!(neorf_allowed(&[], &ctx(NeoRFPlatform::Linux, NeoRFArch::X64)));
+        assert!(neorf_allowed(
+            &[],
+            &ctx(NeoRFPlatform::Linux, NeoRFArch::X64)
+        ));
     }
 
     #[test]
@@ -346,8 +367,14 @@ mod tests {
                 features: None,
             },
         ];
-        assert!(neorf_allowed(&rules, &ctx(NeoRFPlatform::Linux, NeoRFArch::X64)));
-        assert!(!neorf_allowed(&rules, &ctx(NeoRFPlatform::MacOs, NeoRFArch::Arm64)));
+        assert!(neorf_allowed(
+            &rules,
+            &ctx(NeoRFPlatform::Linux, NeoRFArch::X64)
+        ));
+        assert!(!neorf_allowed(
+            &rules,
+            &ctx(NeoRFPlatform::MacOs, NeoRFArch::Arm64)
+        ));
     }
 
     #[test]
@@ -357,8 +384,14 @@ mod tests {
             os: os("windows"),
             features: None,
         }];
-        assert!(neorf_allowed(&rules, &ctx(NeoRFPlatform::Windows, NeoRFArch::X64)));
-        assert!(!neorf_allowed(&rules, &ctx(NeoRFPlatform::Linux, NeoRFArch::X64)));
+        assert!(neorf_allowed(
+            &rules,
+            &ctx(NeoRFPlatform::Windows, NeoRFArch::X64)
+        ));
+        assert!(!neorf_allowed(
+            &rules,
+            &ctx(NeoRFPlatform::Linux, NeoRFArch::X64)
+        ));
     }
 
     #[test]
@@ -370,8 +403,12 @@ mod tests {
             os: None,
             features: Some(features),
         }];
-        assert!(!neorf_allowed(&rules, &ctx(NeoRFPlatform::Linux, NeoRFArch::X64)));
-        let enabled = ctx(NeoRFPlatform::Linux, NeoRFArch::X64).with_feature("has_custom_resolution", true);
+        assert!(!neorf_allowed(
+            &rules,
+            &ctx(NeoRFPlatform::Linux, NeoRFArch::X64)
+        ));
+        let enabled =
+            ctx(NeoRFPlatform::Linux, NeoRFArch::X64).with_feature("has_custom_resolution", true);
         assert!(neorf_allowed(&rules, &enabled));
     }
 
@@ -385,8 +422,14 @@ mod tests {
             }),
             features: None,
         }];
-        assert!(neorf_allowed(&rules, &ctx(NeoRFPlatform::Windows, NeoRFArch::X86)));
-        assert!(!neorf_allowed(&rules, &ctx(NeoRFPlatform::Windows, NeoRFArch::X64)));
+        assert!(neorf_allowed(
+            &rules,
+            &ctx(NeoRFPlatform::Windows, NeoRFArch::X86)
+        ));
+        assert!(!neorf_allowed(
+            &rules,
+            &ctx(NeoRFPlatform::Windows, NeoRFArch::X64)
+        ));
     }
 
     #[test]
@@ -450,8 +493,14 @@ mod tests {
             os: os("windows"),
             features: None,
         }];
-        assert!(neorf_skip_library_node(Some(&allow_windows), NeoRFPlatform::MacOs));
-        assert!(!neorf_skip_library_node(Some(&allow_windows), NeoRFPlatform::Windows));
+        assert!(neorf_skip_library_node(
+            Some(&allow_windows),
+            NeoRFPlatform::MacOs
+        ));
+        assert!(!neorf_skip_library_node(
+            Some(&allow_windows),
+            NeoRFPlatform::Windows
+        ));
         let mut features = HashMap::new();
         features.insert("x".to_owned(), true);
         let only_features = vec![NeoRFRule {
@@ -459,6 +508,9 @@ mod tests {
             os: None,
             features: Some(features),
         }];
-        assert!(neorf_skip_library_node(Some(&only_features), NeoRFPlatform::Linux));
+        assert!(neorf_skip_library_node(
+            Some(&only_features),
+            NeoRFPlatform::Linux
+        ));
     }
 }

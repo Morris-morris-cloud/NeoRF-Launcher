@@ -206,7 +206,10 @@ pub async fn neorf_install(
     }
 }
 
-pub(crate) fn neorf_patch_libraries(json: &mut NeoRFLoaderJson, platform: crate::foundation::os::NeoRFPlatform) {
+pub(crate) fn neorf_patch_libraries(
+    json: &mut NeoRFLoaderJson,
+    platform: crate::foundation::os::NeoRFPlatform,
+) {
     json.libraries = crate::resolver::patches::neorf_apply(&json.libraries, platform);
 }
 
@@ -252,7 +255,8 @@ pub(crate) fn neorf_remove_client_placeholder(
     let client_hash = crate::foundation::hash::neorf_sha1_file(minecraft_jar)
         .map_err(|source| neorf_io_error(minecraft_jar, source))?;
     if copied_hash.eq_ignore_ascii_case(&client_hash) {
-        std::fs::remove_file(&placeholder).map_err(|source| neorf_io_error(&placeholder, source))?;
+        std::fs::remove_file(&placeholder)
+            .map_err(|source| neorf_io_error(&placeholder, source))?;
     }
     Ok(())
 }

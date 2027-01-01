@@ -127,9 +127,18 @@ mod tests {
             neorf_minecraft_version_of("26.1.1.0-beta").as_deref(),
             Some("26.1.1")
         );
-        assert_eq!(neorf_minecraft_version_of("21.4.121").as_deref(), Some("1.21.4"));
-        assert_eq!(neorf_minecraft_version_of("21.0.143").as_deref(), Some("1.21"));
-        assert_eq!(neorf_minecraft_version_of("21.1.72").as_deref(), Some("1.21.1"));
+        assert_eq!(
+            neorf_minecraft_version_of("21.4.121").as_deref(),
+            Some("1.21.4")
+        );
+        assert_eq!(
+            neorf_minecraft_version_of("21.0.143").as_deref(),
+            Some("1.21")
+        );
+        assert_eq!(
+            neorf_minecraft_version_of("21.1.72").as_deref(),
+            Some("1.21.1")
+        );
         assert_eq!(neorf_minecraft_version_of("nope"), None);
     }
 }

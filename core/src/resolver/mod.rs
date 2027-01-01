@@ -243,11 +243,17 @@ impl NeoRFResolver {
         resolved
     }
 
-    pub async fn resolve_version(&mut self, requested: &str) -> Result<NeoRFResolvedVersion, NeoRFError> {
+    pub async fn resolve_version(
+        &mut self,
+        requested: &str,
+    ) -> Result<NeoRFResolvedVersion, NeoRFError> {
         let mut prefetched = None;
         if self.source.source() == NeoRFDownloadSource::Auto {
-            let (resolved, manifest) =
-                source_mapper::neorf_resolve_source_with_manifest(&self.http, NeoRFDownloadSource::Auto).await;
+            let (resolved, manifest) = source_mapper::neorf_resolve_source_with_manifest(
+                &self.http,
+                NeoRFDownloadSource::Auto,
+            )
+            .await;
             if resolved != self.source.source() {
                 self.source = NeoRFSourceMapper::automatic(resolved);
                 self.meta = self.meta.clone().with_source(resolved);
@@ -310,7 +316,10 @@ impl NeoRFResolver {
         if options.java.path.is_none() {
             match &options.java.version {
                 Some(forced) => {
-                    files.azul = Some(NeoRFAzulRequest::new(forced.clone(), options.java.kind.clone()));
+                    files.azul = Some(NeoRFAzulRequest::new(
+                        forced.clone(),
+                        options.java.kind.clone(),
+                    ));
                 }
                 None => match self.resolve_java(&version.json, root, &mut files).await {
                     Ok(()) => {}
@@ -320,7 +329,9 @@ impl NeoRFResolver {
                         | NeoRFError::JavaExecutableMissing(_),
                     ) => {
                         files.java_executable = None;
-                        files.downloads.retain(|item| item.label != NEORF_LABEL_JAVA);
+                        files
+                            .downloads
+                            .retain(|item| item.label != NEORF_LABEL_JAVA);
                         let major = version
                             .json
                             .java_version
@@ -337,7 +348,12 @@ impl NeoRFResolver {
         Ok(files)
     }
 
-    pub fn resolve_libraries(&self, json: &NeoRFVersionJson, root: &Path, files: &mut NeoRFGameFiles) {
+    pub fn resolve_libraries(
+        &self,
+        json: &NeoRFVersionJson,
+        root: &Path,
+        files: &mut NeoRFGameFiles,
+    ) {
         let libraries_dir = root.join("libraries");
         let context = rules::NeoRFRuleContext::new(self.platform, self.arch);
         for library in &json.libraries {
@@ -348,7 +364,8 @@ impl NeoRFResolver {
                 continue;
             }
             let (artifact, label) = if let Some(natives) = &library.natives {
-                let Some(native) = crate::foundation::os::neorf_native_classifier(natives, self.platform)
+                let Some(native) =
+                    crate::foundation::os::neorf_native_classifier(natives, self.platform)
                 else {
                     continue;
                 };
@@ -358,7 +375,10 @@ impl NeoRFResolver {
                     .and_then(|c| c.get(&classifier));
                 (artifact, NEORF_LABEL_NATIVE)
             } else {
-                (downloads.and_then(|d| d.artifact.as_ref()), NEORF_LABEL_LIBRARIES)
+                (
+                    downloads.and_then(|d| d.artifact.as_ref()),
+                    NEORF_LABEL_LIBRARIES,
+                )
             };
             let Some(artifact) = artifact else {
                 continue;
@@ -634,13 +654,16 @@ impl NeoRFResolver {
             });
         }
         let parsed = serde_json::from_str(&response.body)
-                .map_err(|error| NeoRFError::Network(network::NeoRFError::Decode(error)))?;
+            .map_err(|error| NeoRFError::Network(network::NeoRFError::Decode(error)))?;
         Ok((parsed, response.body))
     }
 }
 
 fn neorf_official_metadata_url(url: &str) -> String {
-    for mirror in [source_mapper::NEORF_BMCLAPI_ROOT, source_mapper::NEORF_HKMIRROR_ROOT] {
+    for mirror in [
+        source_mapper::NEORF_BMCLAPI_ROOT,
+        source_mapper::NEORF_HKMIRROR_ROOT,
+    ] {
         if let Some(rest) = url.strip_prefix(mirror)
             && rest.starts_with("/v1/packages/")
         {
@@ -723,7 +746,11 @@ mod tests {
             ]}"#,
         );
         let mut mac = NeoRFGameFiles::default();
-        resolver(NeoRFPlatform::MacOs, NeoRFArch::X64).resolve_libraries(&json, Path::new("/root"), &mut mac);
+        resolver(NeoRFPlatform::MacOs, NeoRFArch::X64).resolve_libraries(
+            &json,
+            Path::new("/root"),
+            &mut mac,
+        );
         assert_eq!(mac.natives.len(), 1);
         assert!(mac.natives[0].ends_with("lwjgl-platform-2.9.4-natives-osx.jar"));
         assert_eq!(mac.downloads[0].label, NEORF_LABEL_NATIVE);
@@ -753,7 +780,11 @@ mod tests {
             ]}"#,
         );
         let mut mac = NeoRFGameFiles::default();
-        resolver(NeoRFPlatform::MacOs, NeoRFArch::X64).resolve_libraries(&json, Path::new("/root"), &mut mac);
+        resolver(NeoRFPlatform::MacOs, NeoRFArch::X64).resolve_libraries(
+            &json,
+            Path::new("/root"),
+            &mut mac,
+        );
         assert!(mac.natives[0].ends_with("lwjgl-platform-2.9.4-natives-osx.jar"));
 
         let mut win = NeoRFGameFiles::default();
@@ -798,7 +829,11 @@ mod tests {
             ]}"#,
         );
         let mut mac = NeoRFGameFiles::default();
-        resolver(NeoRFPlatform::MacOs, NeoRFArch::X64).resolve_libraries(&json, Path::new("/root"), &mut mac);
+        resolver(NeoRFPlatform::MacOs, NeoRFArch::X64).resolve_libraries(
+            &json,
+            Path::new("/root"),
+            &mut mac,
+        );
         let mac_names: Vec<String> = mac
             .downloads
             .iter()

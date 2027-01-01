@@ -3,9 +3,7 @@ use super::{
     NeoRFError,
 };
 use crate::network::NeoRFHttpClient;
-use crate::providers::azauth::{
-    NeoRFAuthOutcome, NeoRFAzAuthClient, NeoRFSkinData, NeoRFUserData,
-};
+use crate::providers::azauth::{NeoRFAuthOutcome, NeoRFAzAuthClient, NeoRFSkinData, NeoRFUserData};
 use crate::providers::mojang::NeoRFSkin;
 
 #[derive(Debug, Clone)]

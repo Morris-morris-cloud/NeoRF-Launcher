@@ -130,7 +130,10 @@ impl NeoRFAuthlibClient {
     pub async fn discover_server(&self, input: &str) -> Result<NeoRFAuthServer, NeoRFError> {
         let mut current = neorf_normalize_api_root(input)?;
         for _ in 0..4 {
-            let response = self.http.get_raw(&current, NEORF_METADATA_MAX_BYTES).await?;
+            let response = self
+                .http
+                .get_raw(&current, NEORF_METADATA_MAX_BYTES)
+                .await?;
             if !response.is_success() {
                 return Err(neorf_response_error(response));
             }
@@ -151,7 +154,9 @@ impl NeoRFAuthlibClient {
                 .map_err(|_| NeoRFError::Protocol("认证服务器元数据不是 UTF-8 文本".to_owned()))?;
             return neorf_parse_server_metadata(raw, &current);
         }
-        Err(NeoRFError::Protocol("认证服务器元数据重定向次数过多".to_owned()))
+        Err(NeoRFError::Protocol(
+            "认证服务器元数据重定向次数过多".to_owned(),
+        ))
     }
 
     pub async fn authenticate(
@@ -282,7 +287,9 @@ impl NeoRFAuthlibClient {
 pub fn neorf_normalize_api_root(input: &str) -> Result<String, NeoRFError> {
     let input = input.trim();
     if input.is_empty() {
-        return Err(NeoRFError::InvalidServer("认证服务器地址不能为空".to_owned()));
+        return Err(NeoRFError::InvalidServer(
+            "认证服务器地址不能为空".to_owned(),
+        ));
     }
     if input
         .chars()
@@ -299,7 +306,8 @@ pub fn neorf_normalize_api_root(input: &str) -> Result<String, NeoRFError> {
     };
     let mut url = Url::parse(&candidate)
         .map_err(|_| NeoRFError::InvalidServer("认证服务器地址格式不正确".to_owned()))?;
-    let allowed = url.scheme() == "https" || (url.scheme() == "http" && neorf_is_loopback_host(&url));
+    let allowed =
+        url.scheme() == "https" || (url.scheme() == "http" && neorf_is_loopback_host(&url));
     if !allowed {
         return Err(NeoRFError::InvalidServer(
             "认证服务器必须使用 HTTPS，只有本机地址允许 HTTP".to_owned(),
@@ -316,7 +324,9 @@ pub fn neorf_normalize_api_root(input: &str) -> Result<String, NeoRFError> {
         ));
     }
     if url.host_str().is_none() {
-        return Err(NeoRFError::InvalidServer("认证服务器地址缺少主机名".to_owned()));
+        return Err(NeoRFError::InvalidServer(
+            "认证服务器地址缺少主机名".to_owned(),
+        ));
     }
     let path = url.path().trim_end_matches('/').to_owned();
     url.set_path(if path.is_empty() { "/" } else { &path });
@@ -327,7 +337,10 @@ pub fn neorf_normalize_api_root(input: &str) -> Result<String, NeoRFError> {
     Ok(root)
 }
 
-pub fn neorf_parse_server_metadata(raw: &str, api_root: &str) -> Result<NeoRFAuthServer, NeoRFError> {
+pub fn neorf_parse_server_metadata(
+    raw: &str,
+    api_root: &str,
+) -> Result<NeoRFAuthServer, NeoRFError> {
     if raw.len() > NEORF_METADATA_MAX_BYTES {
         return Err(NeoRFError::Protocol(format!(
             "认证服务器元数据超过 {NEORF_METADATA_MAX_BYTES} 字节限制"
@@ -451,9 +464,14 @@ fn neorf_parse_session(
         .filter(|token| !token.is_empty())
         .unwrap_or_else(|| sent_client_token.to_owned());
     if client_token != sent_client_token {
-        return Err(NeoRFError::Protocol("认证响应的客户端令牌不匹配".to_owned()));
+        return Err(NeoRFError::Protocol(
+            "认证响应的客户端令牌不匹配".to_owned(),
+        ));
     }
-    let selected_profile = parsed.selected_profile.map(neorf_parse_profile).transpose()?;
+    let selected_profile = parsed
+        .selected_profile
+        .map(neorf_parse_profile)
+        .transpose()?;
     let mut available_profiles = Vec::new();
     for profile in parsed.available_profiles {
         let profile = neorf_parse_profile(profile)?;

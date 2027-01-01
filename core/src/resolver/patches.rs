@@ -178,7 +178,10 @@ mod tests {
 
     #[test]
     fn keeps_recent_jna_and_other_platforms() {
-        let recent = neorf_apply(&[library("net.java.dev.jna:jna:5.13.0")], NeoRFPlatform::MacOs);
+        let recent = neorf_apply(
+            &[library("net.java.dev.jna:jna:5.13.0")],
+            NeoRFPlatform::MacOs,
+        );
         assert_eq!(recent[0].name, "net.java.dev.jna:jna:5.13.0");
         assert_eq!(
             recent[0]
@@ -191,9 +194,15 @@ mod tests {
                 .sha1,
             "old"
         );
-        let newer = neorf_apply(&[library("net.java.dev.jna:jna:5.17.0")], NeoRFPlatform::MacOs);
+        let newer = neorf_apply(
+            &[library("net.java.dev.jna:jna:5.17.0")],
+            NeoRFPlatform::MacOs,
+        );
         assert_eq!(newer[0].name, "net.java.dev.jna:jna:5.17.0");
-        let windows = neorf_apply(&[library("net.java.dev.jna:jna:5.8.0")], NeoRFPlatform::Windows);
+        let windows = neorf_apply(
+            &[library("net.java.dev.jna:jna:5.8.0")],
+            NeoRFPlatform::Windows,
+        );
         assert_eq!(windows[0].name, "net.java.dev.jna:jna:5.8.0");
     }
 

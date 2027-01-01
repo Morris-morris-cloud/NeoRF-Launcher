@@ -246,7 +246,10 @@ fn neorf_other_root(source: NeoRFDownloadSource) -> &'static str {
     }
 }
 
-pub async fn neorf_probe(http: &crate::network::NeoRFHttpClient, source: NeoRFDownloadSource) -> bool {
+pub async fn neorf_probe(
+    http: &crate::network::NeoRFHttpClient,
+    source: NeoRFDownloadSource,
+) -> bool {
     neorf_probe_manifest(http, source).await.is_some()
 }
 
@@ -386,8 +389,14 @@ mod tests {
 
     #[test]
     fn parse_accepts_auto_and_mirrors() {
-        assert_eq!(NeoRFDownloadSource::parse("auto"), Some(NeoRFDownloadSource::Auto));
-        assert_eq!(NeoRFDownloadSource::parse("AUTO"), Some(NeoRFDownloadSource::Auto));
+        assert_eq!(
+            NeoRFDownloadSource::parse("auto"),
+            Some(NeoRFDownloadSource::Auto)
+        );
+        assert_eq!(
+            NeoRFDownloadSource::parse("AUTO"),
+            Some(NeoRFDownloadSource::Auto)
+        );
         assert_eq!(
             NeoRFDownloadSource::parse("hkmirror"),
             Some(NeoRFDownloadSource::Hkmirror)
@@ -474,7 +483,8 @@ mod tests {
         // An explicit non-auto source must never pay for a benchmark/probe of
         // the others. It returns immediately (no response is reused for it).
         let http = NeoRFHttpClient::new().unwrap();
-        let (source, body) = neorf_resolve_source_with_manifest(&http, NeoRFDownloadSource::Official).await;
+        let (source, body) =
+            neorf_resolve_source_with_manifest(&http, NeoRFDownloadSource::Official).await;
         assert_eq!(source, NeoRFDownloadSource::Official);
         assert!(body.is_none());
     }

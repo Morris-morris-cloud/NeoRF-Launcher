@@ -83,7 +83,10 @@ impl NeoRFAzulMeta {
         Self { http }
     }
 
-    pub async fn packages(&self, query: &NeoRFPackageQuery) -> Result<Vec<NeoRFPackage>, NeoRFError> {
+    pub async fn packages(
+        &self,
+        query: &NeoRFPackageQuery,
+    ) -> Result<Vec<NeoRFPackage>, NeoRFError> {
         let url = query.url();
         let response = self.http.get(&url, None).await?;
         if !response.is_success() {
@@ -95,7 +98,10 @@ impl NeoRFAzulMeta {
         Ok(response.json()?)
     }
 
-    pub async fn package_details(&self, package_uuid: &str) -> Result<NeoRFPackageDetails, NeoRFError> {
+    pub async fn package_details(
+        &self,
+        package_uuid: &str,
+    ) -> Result<NeoRFPackageDetails, NeoRFError> {
         if package_uuid.is_empty()
             || !package_uuid
                 .bytes()

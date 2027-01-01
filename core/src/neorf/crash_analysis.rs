@@ -9,7 +9,9 @@ use serde_json::Value as Json;
 use toml::Value as Toml;
 use zip::ZipArchive;
 
-use crate::api::crash::{NeoRFCrashAnalysis, NeoRFCrashFinding, NeoRFCrashSource, NeoRFCrashSuspect};
+use crate::api::crash::{
+    NeoRFCrashAnalysis, NeoRFCrashFinding, NeoRFCrashSource, NeoRFCrashSuspect,
+};
 
 const NEORF_MAX_TEXT_BYTES: u64 = 8 * 1024 * 1024;
 const NEORF_MAX_METADATA_BYTES: u64 = 2 * 1024 * 1024;
@@ -342,7 +344,10 @@ fn neorf_parse_fabric_json(text: &str, path: &Path, file_name: &str) -> Option<N
         .filter(|name| !name.is_empty())
         .unwrap_or(&id)
         .to_string();
-    let version = value.get("version").and_then(neorf_json_text).unwrap_or_default();
+    let version = value
+        .get("version")
+        .and_then(neorf_json_text)
+        .unwrap_or_default();
     let provides = value
         .get("provides")
         .and_then(Json::as_array)
@@ -478,7 +483,10 @@ fn neorf_parse_mcmod_info(text: &str, path: &Path, file_name: &str) -> Vec<NeoRF
             .filter(|name| !name.is_empty())
             .unwrap_or(&id)
             .to_string();
-        let version = item.get("version").and_then(neorf_json_text).unwrap_or_default();
+        let version = item
+            .get("version")
+            .and_then(neorf_json_text)
+            .unwrap_or_default();
         result.push(NeoRFModEntry {
             file_name: file_name.to_string(),
             file_path: path.to_path_buf(),
@@ -570,7 +578,9 @@ fn neorf_is_framework_class(class_name: &str) -> bool {
         "org.joml.",
     ];
     let lower = class_name.to_lowercase();
-    NEORF_PREFIXES.iter().any(|prefix| lower.starts_with(prefix))
+    NEORF_PREFIXES
+        .iter()
+        .any(|prefix| lower.starts_with(prefix))
 }
 
 fn neorf_stack_classes(text: &str) -> Vec<String> {
@@ -811,8 +821,8 @@ impl<'a> NeoRFAnalyzer<'a> {
             if !left.is_empty() && !right.is_empty() {
                 let left_label = self.label(&left);
                 let right_label = self.label(&right);
-                let evidence =
-                    neorf_line_containing(text, "found conflicting mods").unwrap_or_else(|| {
+                let evidence = neorf_line_containing(text, "found conflicting mods")
+                    .unwrap_or_else(|| {
                         format!("{} conflicts with {}", capture[1].trim(), capture[2].trim())
                     });
                 self.add_finding(
@@ -935,8 +945,9 @@ impl<'a> NeoRFAnalyzer<'a> {
                 let source_label = self.label(&source);
                 let target_label = self.label(&target);
                 let expected = neorf_ref_version(&capture[2]);
-                let evidence = neorf_line_containing(text, "could not resolve valid mod collection")
-                    .unwrap_or_else(|| capture[0].to_string());
+                let evidence =
+                    neorf_line_containing(text, "could not resolve valid mod collection")
+                        .unwrap_or_else(|| capture[0].to_string());
                 let title = if target.eq_ignore_ascii_case("minecraft") {
                     "Minecraft 版本不满足模组要求"
                 } else if neorf_is_builtin_dep(&target) {
@@ -1588,7 +1599,8 @@ impl<'a> NeoRFAnalyzer<'a> {
         let mut details = Vec::new();
         let mut evidence: Vec<String> = Vec::new();
         let mut major: Option<u32> = None;
-        if let Some(capture) = neorf_rx(r"Unsupported class file major version\s+(\d+)").captures(text)
+        if let Some(capture) =
+            neorf_rx(r"Unsupported class file major version\s+(\d+)").captures(text)
             && let Ok(value) = capture[1].parse::<u32>()
         {
             major = Some(value);
@@ -1609,7 +1621,8 @@ impl<'a> NeoRFAnalyzer<'a> {
             ));
             evidence.push(neorf_shorten(capture[0].trim(), NEORF_MAX_EVIDENCE_CHARS));
         }
-        if let Some(capture) = neorf_rx(r"Unsupported major\.minor version\s+(\d+)\.(\d+)").captures(text)
+        if let Some(capture) =
+            neorf_rx(r"Unsupported major\.minor version\s+(\d+)\.(\d+)").captures(text)
             && let Ok(value) = capture[1].parse::<u32>()
         {
             major = Some(value);

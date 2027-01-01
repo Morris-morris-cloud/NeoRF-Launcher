@@ -58,9 +58,9 @@ impl NeoRFAuthlib {
             .authenticate(server, username.trim(), password, &client_token)
             .await?;
         if let Some(profile) = session.selected_profile.clone() {
-            return Ok(NeoRFAuthlibLoginOutcome::NeoRFAccount(Box::new(neorf_account_from(
-                server, &session, &profile,
-            ))));
+            return Ok(NeoRFAuthlibLoginOutcome::NeoRFAccount(Box::new(
+                neorf_account_from(server, &session, &profile),
+            )));
         }
         if session.available_profiles.is_empty() {
             return Err(NeoRFError::InvalidInput(
@@ -120,7 +120,10 @@ impl NeoRFAuthlib {
         Ok(neorf_account_from(server, &merged, &profile))
     }
 
-    pub async fn refresh_server(&self, mut account: NeoRFAccount) -> Result<NeoRFAccount, NeoRFError> {
+    pub async fn refresh_server(
+        &self,
+        mut account: NeoRFAccount,
+    ) -> Result<NeoRFAccount, NeoRFError> {
         let input = account
             .authlib_server
             .as_ref()
@@ -181,7 +184,10 @@ impl NeoRFAuthlib {
             .await?)
     }
 
-    pub async fn refresh_profile(&self, account: &NeoRFAccount) -> Result<NeoRFAccount, NeoRFError> {
+    pub async fn refresh_profile(
+        &self,
+        account: &NeoRFAccount,
+    ) -> Result<NeoRFAccount, NeoRFError> {
         let server = account.authlib_server.as_ref().ok_or_else(|| {
             NeoRFError::InvalidInput("第三方账号缺少服务器元数据，请重新登录".to_owned())
         })?;

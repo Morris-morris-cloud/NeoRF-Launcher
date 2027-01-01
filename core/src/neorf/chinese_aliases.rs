@@ -120,8 +120,8 @@ fn neorf_index() -> &'static NeoRFAliasIndex {
             if names.is_empty() {
                 continue;
             }
-            let main =
-                (!record.main.is_empty() && neorf_contains_han(&record.main)).then_some(record.main);
+            let main = (!record.main.is_empty() && neorf_contains_han(&record.main))
+                .then_some(record.main);
             let position = entries.len();
             by_slug.entry(record.slug.clone()).or_insert(position);
             entries.push(NeoRFAliasEntry {

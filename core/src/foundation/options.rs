@@ -186,7 +186,9 @@ impl NeoRFLaunchOptions {
     pub fn mcp_path(&self) -> Option<PathBuf> {
         let mcp = self.mcp.as_ref()?;
         Some(match &self.instance {
-            Some(instance) => neorf_join_normalized(&self.root.join("instances").join(instance), mcp),
+            Some(instance) => {
+                neorf_join_normalized(&self.root.join("instances").join(instance), mcp)
+            }
             None => neorf_join_normalized(&self.root, mcp),
         })
     }
@@ -250,7 +252,10 @@ mod tests {
 
     #[test]
     fn parses_loader_kinds() {
-        assert_eq!(NeoRFLoaderKind::parse("Forge"), Some(NeoRFLoaderKind::Forge));
+        assert_eq!(
+            NeoRFLoaderKind::parse("Forge"),
+            Some(NeoRFLoaderKind::Forge)
+        );
         assert_eq!(
             NeoRFLoaderKind::parse("legacyfabric"),
             Some(NeoRFLoaderKind::LegacyFabric)
@@ -270,7 +275,10 @@ mod tests {
             neorf_join_normalized(base, "loader/forge"),
             PathBuf::from("/root/loader/forge")
         );
-        assert_eq!(neorf_join_normalized(base, "/abs"), PathBuf::from("/root/abs"));
+        assert_eq!(
+            neorf_join_normalized(base, "/abs"),
+            PathBuf::from("/root/abs")
+        );
     }
 
     #[test]

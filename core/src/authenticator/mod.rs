@@ -130,15 +130,15 @@ impl NeoRFAuthenticator {
             .meta
             .access_token_expires_in
             .is_some_and(|expires_at| {
-                time::neorf_unix_now_millis() < expires_at.saturating_sub(NEORF_REFRESH_MARGIN_MILLIS)
+                time::neorf_unix_now_millis()
+                    < expires_at.saturating_sub(NEORF_REFRESH_MARGIN_MILLIS)
             });
         if token_is_fresh {
             match self.refresh_profile(account).await {
                 Ok(profile) => return Ok(profile),
-                Err(NeoRFError::Minecraft(
-                    super::providers::mojang::NeoRFError::Api(ref error),
-                ))
-                    if error.status == 401 || error.status == 403 => {}
+                Err(NeoRFError::Minecraft(super::providers::mojang::NeoRFError::Api(
+                    ref error,
+                ))) if error.status == 401 || error.status == 403 => {}
                 Err(error) => return Err(error),
             }
         }
@@ -161,7 +161,10 @@ impl NeoRFAuthenticator {
         self.complete(session).await
     }
 
-    pub async fn refresh_profile(&self, account: &NeoRFAccount) -> Result<NeoRFAccount, NeoRFError> {
+    pub async fn refresh_profile(
+        &self,
+        account: &NeoRFAccount,
+    ) -> Result<NeoRFAccount, NeoRFError> {
         let profile = self
             .mojang
             .services()
@@ -180,7 +183,10 @@ impl NeoRFAuthenticator {
         Ok(updated)
     }
 
-    pub async fn complete(&self, session: NeoRFMicrosoftSession) -> Result<NeoRFAccount, NeoRFError> {
+    pub async fn complete(
+        &self,
+        session: NeoRFMicrosoftSession,
+    ) -> Result<NeoRFAccount, NeoRFError> {
         let refresh_token = session
             .refresh_token
             .clone()
@@ -218,7 +224,11 @@ impl NeoRFAuthorizeRequest {
         code.ok_or(NeoRFError::InvalidRedirectUrl)
     }
 
-    pub async fn login(&self, auth: &NeoRFAuthenticator, redirect_url: &str) -> Result<NeoRFAccount, NeoRFError> {
+    pub async fn login(
+        &self,
+        auth: &NeoRFAuthenticator,
+        redirect_url: &str,
+    ) -> Result<NeoRFAccount, NeoRFError> {
         let code = self.extract_code(redirect_url)?;
         auth.login_with_code(&code, &self.redirect_uri, self.code_verifier.as_deref())
             .await
