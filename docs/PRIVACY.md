@@ -1,16 +1,16 @@
-# Privacy Policy
+# 隐私政策
 
-NeoRF Launcher does not include telemetry, analytics, advertising identifiers, or crash reporting. It does not send local game files, instance metadata, account files, or settings to the NeoRF maintainers.
+NeoRF 不包含遥测、统计分析、广告标识或远程崩溃上报，也不会向维护者发送本地游戏文件、实例信息、账号文件或设置。
 
-NeoRF makes network requests only to provide features requested by the user:
+NeoRF 仅在提供用户主动使用的功能时访问网络服务：
 
-- Microsoft, Xbox, and Mojang services for Microsoft account sign-in and Minecraft services.
-- Third-party authentication servers chosen by the user.
-- Minecraft version and loader metadata sources, content catalogs, content download hosts, and mirrors used for installation.
-- GitHub for update checks, release metadata, and update downloads.
+- Microsoft、Xbox 和 Mojang 服务，用于微软账号登录和 Minecraft 相关功能。
+- 用户自行选择的第三方认证服务器。
+- Minecraft 版本和加载器信息、资源目录、资源下载地址及其镜像。
+- GitHub，用于检查更新、读取 Release 信息和下载更新。
 
-These requests necessarily disclose normal connection information such as the user's IP address, matching the policies of those services.
+这些请求会像普通网络访问一样，向对应服务提供 IP 地址等必要的连接信息，并适用对应服务的隐私政策。
 
-Account data, settings, logs, downloaded content, game files, and runtime caches are stored locally in the folder containing `NeoRF.exe`. Account files are stored in a locally protected form.
+账号数据、设置、日志、下载内容、游戏文件和运行时缓存都保存在 `NeoRF.exe` 所在目录。账号文件在本地以受保护的形式保存。
 
-For privacy questions, open an issue at [NeoRF-Studio/NeoRF-Launcher](https://github.com/NeoRF-Studio/NeoRF-Launcher/issues).
+如有隐私相关问题，请在 [GitHub Issues](https://github.com/NeoRF-Studio/NeoRF-Launcher/issues) 中反馈。
